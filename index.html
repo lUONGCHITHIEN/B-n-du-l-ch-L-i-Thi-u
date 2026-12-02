@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -35,6 +34,7 @@ header{height:82px;flex:none;display:flex;align-items:center;gap:16px;padding:8p
 .layerbuttons button.active{background:#0875df;color:#fff}
 .detail{grid-column:2;grid-row:1;overflow:auto;padding:11px;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #173e6c25}
 .hero{height:155px;border-radius:10px;background:linear-gradient(135deg,#dcebf6,#b4cfe4);border:1px dashed #91aec8;display:grid;place-items:center;text-align:center;color:#4b6b88;font-weight:800;font-size:12px;padding:12px;background-size:cover;background-position:center}
+.hero.has-image{border:0}
 .detail h2{font-size:20px;color:#092f67;margin:10px 0 7px}
 .category{display:inline-block;padding:4px 8px;border-radius:15px;background:#e4f6e7;color:#19703a;border:1px solid #a5dcb0;font-size:11px;font-weight:bold;margin:0 4px 8px 0}
 .secondary{background:#e7f1ff;color:#15569e;border-color:#b6d2f3}
@@ -44,13 +44,15 @@ header{height:82px;flex:none;display:flex;align-items:center;gap:16px;padding:8p
 .bottom{grid-column:1/3;grid-row:2;display:grid;grid-template-columns:270px 1fr;gap:13px;padding:10px;overflow:auto;background:#fff;border:2px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #173e6c25}
 .gallery{display:grid;grid-template-columns:1.5fr 1fr;gap:7px;min-height:0}
 .photo{border:1px dashed #a8bfd5;border-radius:9px;background:linear-gradient(135deg,#e2eef7,#c6d9e9);display:grid;place-items:center;text-align:center;color:#5b7690;font-weight:bold;font-size:11px;padding:8px;min-height:0;background-size:cover;background-position:center}
+.photo.has-image{border:0}
 .sidephotos{display:grid;grid-template-rows:1fr 1fr;gap:7px;min-height:0}
 .copy h3{margin:1px 0 7px;font-size:18px;color:#092f67}
 .copy p{font-size:13px;line-height:1.5;margin:0 0 7px;color:#2d455f}
-.pin{width:42px;height:48px;position:relative;filter:drop-shadow(0 2px 3px #0007)}
-.pin .head{width:38px;height:38px;border:3px solid white;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);display:grid;place-items:center}
-.pin .head span{transform:rotate(45deg);font-size:16px;font-weight:900;color:#fff;text-shadow:0 1px 2px #333}
-.pin .tail{position:absolute;left:17px;top:31px;width:7px;height:13px;background:var(--pin);z-index:-1}
+.pin{width:64px;height:72px;position:relative;filter:drop-shadow(0 2px 3px #0007)}
+.pin .head{width:58px;height:58px;border:3px solid white;border-radius:50%;overflow:hidden;position:relative;background:#fff}
+.pin .head img{width:100%;height:100%;object-fit:cover}
+.pin .head span{position:absolute;right:0;bottom:0;background:#0755a6;color:#fff;border:2px solid #fff;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:12px;font-weight:900}
+.pin .tail{position:absolute;left:26px;top:52px;width:12px;height:16px;background:#0755a6;clip-path:polygon(0 0,100% 0,50% 100%)}
 .leaflet-control-scale-line{border:2px solid #153b62!important;border-top:none!important;color:#102b52!important;background:#ffffffdf!important;font-weight:bold;text-shadow:none!important}
 @media(max-width:900px){
 .workspace{grid-template-columns:minmax(0,1fr) 275px}
@@ -81,7 +83,6 @@ header{height:72px;padding:6px 9px}
 </head>
 <body>
 <div class="app">
-
 <header>
  <div class="seal">★</div>
  <div class="agency">ỦY BAN NHÂN DÂN<br>PHƯỜNG LÁI THIÊU</div>
@@ -90,9 +91,7 @@ header{height:72px;padding:6px 9px}
   <p>Khám phá di tích · Văn hóa · Ẩm thực · Làng nghề · Trải nghiệm địa phương</p>
  </div>
 </header>
-
 <main class="main">
-
  <aside class="rail">
   <div class="railbtn">
    <div class="railIcon">♧</div>
@@ -104,9 +103,7 @@ header{height:72px;padding:6px 9px}
    Khám phá<br>phường Lái Thiêu
   </div>
  </aside>
-
  <section class="workspace">
-
   <section class="mapwrap">
    <div id="map"></div>
    <div class="compass">N<span>▲</span></div>
@@ -118,7 +115,6 @@ header{height:72px;padding:6px 9px}
     <button id="fitBoundary">⌖ Toàn địa bàn</button>
    </div>
   </section>
-
   <aside class="detail">
    <div class="hero" id="hero">ẢNH ĐẠI DIỆN ĐỊA ĐIỂM<br>Chờ bổ sung ảnh thực tế</div>
    <h2 id="placeName">Đình Thần Phú Long</h2>
@@ -128,8 +124,8 @@ header{height:72px;padding:6px 9px}
    <div class="info">▦ <b>Thông tin:</b> <span id="era">Chờ bổ sung</span></div>
    <div class="info">✧ <b>Giá trị:</b> <span id="value">Chờ bổ sung</span></div>
    <a class="action" id="directions" target="_blank" rel="noopener">➤ Đường đi tới điểm du lịch</a>
+   <a class="action" id="detailLink" target="_blank" rel="noopener" style="display:none">Xem thông tin đầy đủ trên website phường</a>
   </aside>
-
   <section class="bottom">
    <div class="gallery">
     <div class="photo" id="photoMain">ẢNH ĐỊA ĐIỂM</div>
@@ -144,54 +140,42 @@ header{height:72px;padding:6px 9px}
     <p><b>✿ Hoạt động trải nghiệm:</b> <span id="experience">Chờ bổ sung thông tin hoạt động.</span></p>
    </div>
   </section>
-
  </section>
 </main>
 </div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-
-/* RANH GIỚI PHƯỜNG LÁI THIÊU
-   Dữ liệu địa giới được lấy từ bản đồ địa giới hành chính.
-   Tọa độ được giản lược để giảm dung lượng file. */
-
-const WARD_BOUNDARY = {"type":"Feature","properties":{"name":"Phường Lái Thiêu"},"geometry":{"type":"Polygon","coordinates":[[[106.701028,10.882591],[106.70174,10.880129],[106.702928,10.87745],[106.703047,10.877259],[106.700421,10.876269],[106.698682,10.875671],[106.697203,10.875131],[106.696076,10.874261],[106.694945,10.873507],[106.694632,10.87398],[106.693822,10.874944],[106.693788,10.875006],[106.693608,10.87521],[106.693117,10.875865],[106.692361,10.876776],[106.691864,10.87742],[106.691685,10.877691],[106.691641,10.877843],[106.691483,10.877933],[106.691297,10.878117],[106.690482,10.879222],[106.69026,10.879487],[106.690031,10.879867],[106.689914,10.880132],[106.689722,10.88044],[106.68956,10.880752],[106.689407,10.881005],[106.689354,10.8812],[106.689137,10.881751],[106.68902,10.882257],[106.688993,10.882301],[106.688966,10.882403],[106.688942,10.882507],[106.688873,10.883165],[106.688864,10.883685],[106.688876,10.883939],[106.689007,10.884695],[106.689183,10.885506],[106.689288,10.885797],[106.689531,10.886264],[106.689659,10.886563],[106.689873,10.886948],[106.690312,10.887643],[106.690386,10.887823],[106.690485,10.887991],[106.690803,10.888361],[106.691087,10.888652],[106.691239,10.888781],[106.691329,10.88892],[106.691634,10.88949],[106.691992,10.890031],[106.692046,10.890132],[106.692128,10.890362],[106.69255,10.891095],[106.692916,10.89181],[106.693152,10.892156],[106.693511,10.892826],[106.693922,10.893665],[106.694167,10.894282],[106.694299,10.8948],[106.694392,10.895474],[106.694422,10.895911],[106.694421,10.896291],[106.694395,10.897072],[106.694204,10.898003],[106.69412,10.898801],[106.694075,10.898944],[106.693962,10.899192],[106.693797,10.899828],[106.693513,10.901305],[106.693325,10.901841],[106.693201,10.90245],[106.692988,10.903192],[106.692885,10.903621],[106.692783,10.903897],[106.692791,10.904103],[106.692678,10.904237],[106.692613,10.904458],[106.692404,10.905025],[106.692162,10.905569],[106.692022,10.906043],[106.691864,10.906487],[106.691756,10.906718],[106.691402,10.90771],[106.691261,10.908014],[106.691254,10.908146],[106.691203,10.908314],[106.691147,10.90844],[106.69104,10.908615],[106.690922,10.908901],[106.690784,10.909286],[106.690728,10.909515],[106.690657,10.909718],[106.690457,10.910099],[106.690401,10.91027],[106.690153,10.910809],[106.690091,10.910917],[106.690026,10.910929],[106.690011,10.91103],[106.689727,10.911663],[106.689601,10.912075],[106.689356,10.91253],[106.68893,10.913384],[106.688863,10.913596],[106.688404,10.914745],[106.687701,10.916215],[106.687092,10.917204],[106.686519,10.918197],[106.686352,10.918514],[106.686142,10.919019],[106.685811,10.919527],[106.685667,10.919804],[106.685415,10.92015],[106.685337,10.920315],[106.685297,10.920448],[106.685211,10.920584],[106.684682,10.921024],[106.6843,10.921393],[106.684256,10.921489],[106.683949,10.921862],[106.68368,10.922084],[106.683164,10.922435],[106.682724,10.922694],[106.681831,10.923132],[106.681697,10.923183],[106.681327,10.923272],[106.680818,10.923435],[106.680354,10.924651],[106.680271,10.924965],[106.680266,10.925225],[106.680349,10.925639],[106.680368,10.925885],[106.680451,10.92606],[106.680595,10.926217],[106.680832,10.926399],[106.681112,10.926529],[106.681262,10.926573],[106.681432,10.926682],[106.681645,10.926884],[106.681731,10.927055],[106.681819,10.927528],[106.681832,10.927712],[106.681784,10.928014],[106.681661,10.928471],[106.681656,10.928545],[106.681751,10.929126],[106.681918,10.929687],[106.681986,10.929824],[106.682029,10.929967],[106.683735,10.928954],[106.684366,10.930458],[106.684425,10.930464],[106.684515,10.930549],[106.685712,10.931962],[106.686965,10.932851],[106.687999,10.933667],[106.687901,10.933777],[106.688089,10.93393],[106.688129,10.933999],[106.688102,10.934224],[106.688309,10.934528],[106.688535,10.93456],[106.68855,10.934622],[106.688533,10.934714],[106.688489,10.93477],[106.688862,10.93524],[106.6888,10.935713],[106.689001,10.935734],[106.689275,10.935816],[106.689066,10.936158],[106.689008,10.936119],[106.688913,10.93619],[106.689073,10.93648],[106.689283,10.93672],[106.690501,10.937557],[106.690701,10.937717],[106.690741,10.93777],[106.691937,10.938881],[106.692185,10.939175],[106.693719,10.93827],[106.693877,10.938195],[106.693943,10.938195],[106.694001,10.938213],[106.694457,10.938647],[106.69511,10.939371],[106.69565,10.939215],[106.695962,10.939149],[106.696486,10.938982],[106.696639,10.938974],[106.697613,10.938758],[106.698017,10.938642],[106.698317,10.938579],[106.698806,10.938381],[106.699501,10.938047],[106.700368,10.937721],[106.702239,10.936913],[106.70289,10.936986],[106.703084,10.936405],[106.703489,10.935481],[106.704192,10.935725],[106.704347,10.935235],[106.704597,10.934605],[106.704929,10.934845],[106.705303,10.934401],[106.705485,10.934118],[106.705495,10.934102],[106.705466,10.934059],[106.705549,10.933961],[106.705513,10.933863],[106.705209,10.933543],[106.705405,10.933413],[106.705269,10.933227],[106.706218,10.932877],[106.706465,10.933318],[106.706518,10.933385],[106.707394,10.934299],[106.707763,10.934822],[106.708116,10.934621],[106.708063,10.93353],[106.708168,10.932722],[106.709621,10.932722],[106.709672,10.932144],[106.710475,10.932141],[106.710797,10.932158],[106.711667,10.928673],[106.712296,10.926381],[106.712671,10.925079],[106.713003,10.923838],[106.713327,10.922493],[106.713422,10.921882],[106.713466,10.921355],[106.71348,10.920705],[106.713451,10.919367],[106.713055,10.912187],[106.712775,10.90757],[106.712596,10.904309],[106.712566,10.903846],[106.712457,10.903203],[106.712213,10.902401],[106.711995,10.901914],[106.71169,10.901363],[106.711473,10.901053],[106.71103,10.900323],[106.71078,10.899867],[106.710383,10.899241],[106.709809,10.898474],[106.705066,10.892816],[106.705281,10.892611],[106.705514,10.892439],[106.706086,10.892372],[106.706196,10.892298],[106.70626,10.892206],[106.706432,10.891704],[106.706579,10.891539],[106.706745,10.891465],[106.706929,10.891491],[106.707133,10.891636],[106.707366,10.891936],[106.70744,10.891972],[106.707606,10.891962],[106.707974,10.891787],[106.708774,10.891271],[106.707955,10.88854],[106.707663,10.887392],[106.706881,10.884132],[106.70684,10.883913],[106.705937,10.884182],[106.705642,10.88422],[106.705061,10.884242],[106.704812,10.884216],[106.704583,10.882877],[106.703837,10.883017],[106.7017,10.88375],[106.701028,10.882591]]]}};
+/* RANH GIỚI PHƯỜNG LÁI THIÊU */
+const WARD_BOUNDARY = {"type":"Feature","properties":{"name":"Phường Lái Thiêu"},"geometry":{"type":"Polygon","coordinates":[[[106.701028,10.882591],[106.70174,10.880129],[106.702928,10.87745],[106.703047,10.877259],[106.700421,10.876269],[106.698682,10.875671],[106.697203,10.875131],[106.696076,10.874261],[106.694945,10.873507],[106.694632,10.87398],[106.693822,10.874944],[106.693788,10.875006],[106.693608,10.87521],[106.693117,10.875865],[106.692361,10.876776],[106.691864,10.87742],[106.691685,10.877691],[106.691641,10.877843],[106.691483,10.877933],[106.691297,10.878117],[106.690482,10.879222],[106.69026,10.879487],[106.690031,10.879867],[106.689914,10.880132],[106.689722,10.88044],[106.68956,10.880752],[106.689407,10.881005],[106.689354,10.8812],[106.689137,10.881751],[106.68902,10.882257],[106.688993,10.882301],[106.688966,10.882403],[106.688942,10.882507],[106.688873,10.883165],[106.688864,10.883685],[106.688876,10.883939],[106.689007,10.884695],[106.689183,10.885506],[106.689288,10.885797],[106.689531,10.886264],[106.689659,10.886563],[106.689873,10.886948],[106.690312,10.887643],[106.690386,10.887823],[106.690485,10.887991],[106.690803,10.888361],[106.691087,10.888652],[106.691239,10.888781],[106.691329,10.88892],[106.691634,10.88949],[106.691992,10.890031],[106.692046,10.890132],[106.692128,10.890362],[106.69255,10.891095],[106.692916,10.89181],[106.693152,10.892156],[106.693511,10.892826],[106.693922,10.893665],[106.694167,10.894282],[106.694299,10.8948],[106.694392,10.895474],[106.694422,10.895911],[106.694421,10.896291],[106.694395,10.897072],[106.694204,10.898003],[106.69412,10.898801],[106.694075,10.898944],[106.693962,10.899192],[106.693797,10.899828],[106.693513,10.901305],[106.693325,10.901841],[106.693201,10.90245],[106.692988,10.903192],[106.692885,10.903621],[106.692783,10.903897],[106.692791,10.904103],[106.692678,10.904237],[106.692613,10.904458],[106.692404,10.905025],[106.692162,10.905569],[106.692022,10.906043],[106.691864,10.906487],[106.691756,10.906718],[106.691402,10.90771],[106.691261,10.908014],[106.691254,10.908146],[106.691203,10.908314],[106.691147,10.90844],[106.69104,10.908615],[106.690922,10.908901],[106.690784,10.909286],[106.690728,10.909515],[106.690657,10.909718],[106.690457,10.910099],[106.690401,10.91027],[106.690153,10.910809],[106.690091,10.910917],[106.690026,10.910929],[106.690011,10.91103],[106.689727,10.911663],[106.689601,10.912075],[106.689356,10.91253],[106.68893,10.913384],[106.688863,10.913596],[106.688404,10.914745],[106.687701,10.916215],[106.687092,10.917204],[106.686519,10.918197],[106.686352,10.918514],[106.686142,10.919019],[106.685811,10.919527],[106.685667,10.919804],[106.685415,10.92015],[106.685337,10.920315],[106.685297,10.920448],[106.685211,10.920584],[106.684682,10.921024],[106.6843,10.921393],[106.684256,10.921489],[106.683949,10.921862],[106.68368,10.922084],[106.683164,10.922435],[106.682724,10.922694],[106.681831,10.923132],[106.681697,10.923183],[106.681327,10.923272],[106.680818,10.923435],[106.680354,10.924651],[106.680271,10.924965],[106.680266,10.925225],[106.680349,10.925639],[106.680368,10.925885],[106.680451,10.92606],[106.680595,10.926217],[106.680832,10.926399],[106.681112,10.926529],[106.681262,10.926573],[106.681432,10.926682],[106.681645,10.926884],[106.681731,10.927055],[106.681819,10.927528],[106.681832,10.927712],[106.681784,10.928014],[106.681661,10.928471],[106.681656,10.928545],[106.681751,10.929126],[106.681918,10.929687],[106.681986,10.929824],[106.682029,10.929967],[106.683735,10.928954],[106.684366,10.930458],[106.684425,10.930464],[106.684515,10.930549],[106.685712,10.931962],[106.686965,10.932851],[106.687999,10.933667],[106.687901,10.933777],[106.688089,10.93393],[106.688129,10.933999],[106.688102,10.934224],[106.688309,10.934528],[106.688535,10.93456],[106.68855,10.934622],[106.688533,10.934714],[106.688489,10.93477],[106.688862,10.93524],[106.6888,10.935713],[106.689001,10.935734],[106.689275,10.935816],[106.689066,10.936158],[106.689008,10.936119],[106.688913,10.93619],[106.689073,10.93648],[106.689283,10.93672],[106.690501,10.937557],[106.690701,10.937717],[106.690741,10.93777],[106.691937,10.938881],[106.692185,10.939175],[106.693719,10.93827],[106.693877,10.938195],[106.693943,10.938195],[106.694001,10.938213],[106.694457,10.938647],[106.69511,10.939371],[106.69565,10.939215],[106.695962,10.939149],[106.696486,10.938982],[106.696639,10.938974],[106.697613,10.938758],[106.698017,10.938642],[106.698317,10.938579],[106.698806,10.938381],[106.699501,10.938047],[106.700368,10.937721],[106.702239,10.936913],[106.70289,10.936986],[106.703084,10.936405],[106.703489,10.935481],[106.704192,10.935725],[106.704347,10.935235],[106.704597,10.934605],[106.704929,10.934845],[106.705303,10.934401],[106.705485,10.934118],[106.705495,10.934102],[106.705466,10.934059],[106.705549,10.933961],[106.705513,10.933863],[106.705209,10.933543],[106.705405,10.933413],[106.705269,10.933227],[106.706218,10.932877],[106.706465,10.933318],[106.706518,10.933385],[106.707394,10.934299],[106.707763,10.934822],[106.708116,10.934621],[106.708063,10.93353],[106.708168,10.932722],[106.709621,10.932722],[106.709672,10.932144],[106.710475,10.932141],[106.710797,10.932158],[106.711667,10.928673],[106.712296,10.926381],[106.712671,10.925079],[106.713003,10.923838],[106.713327,10.922493],[106.713422,10.921882],[106.713466,10.921355],[106.71348,10.920705],[106.713451,10.919367],[106.713055,10.912187],[106.712775,10.90757],[106.712596,10.904309],[106.712566,10.903846],[106.712457,10.903203],[106.712213,10.902401],[106.711995,10.901914],[106.71169,10.901363],[106.711473,10.901053],[106.71103,10.900323],[106.71078,10.899867],[106.710383,10.899241],[106.709809,10.898474],[106.705066,10.892816],[106.705281,10.892611],[106.705514,10.892439],[106.706086,10.892372],[106.706196,10.892298],[106.70626,10.892206],[106.706432,10.891704],[106.706579,10.891539],[106.706745,10.891465],[106.706929,10.891491],[106.707133,10.891636],[106.707366,10.891936],[106.70744,10.891972],[106.707606,10.891962],[106.707974,10.891787],[106.708774,10.891271],[106.707955,10.88854],[106.707663,10.887392],[106.706881,10.884132],[106.70684,10.883913],[106.705937,10.884182],[106.705642,10.88422],[106.705061,10.884242],[106.704812,10.884216],[106.704583,10.882877],[106.703837,10.883017],[106.7017,10.88375],[106.701028,10.882591]]] }};
 
 const TOUR_POINTS = [
- {id:1,name:"Đình Thần Phú Long",category:"Di tích – Tín ngưỡng",lat:10.895465781366008,lng:106.69561216797098,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Đình Thần Phú Long sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
- {id:2,name:"Xưởng làm heo đất",category:"Làng nghề – Trải nghiệm",lat:10.893462478277916,lng:106.70096044555588,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Xưởng làm heo đất sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
- {id:3,name:"Vườn Nhà Gốm",category:"Văn hóa – Trải nghiệm",lat:10.903313308195436,lng:106.69616121763619,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Vườn Nhà Gốm sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
- {id:4,name:"Chùa Bà",category:"Tôn giáo – Tín ngưỡng",lat:10.903887754235756,lng:106.69738158979624,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Chùa Bà sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
- {id:5,name:"Đền Bình Nhâm",category:"Di tích – Tín ngưỡng",lat:10.91953244133999,lng:106.69426682216961,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Đền Bình Nhâm sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."}
+{id:1,name:"Đình Thần Phú Long",category:"Di tích lịch sử – văn hóa cấp quốc gia",lat:10.895465781366008,lng:106.69561216797098,address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",era:"Được xếp hạng Di tích Lịch sử – Văn hóa cấp quốc gia năm 2001 theo Quyết định số 53/2001/QĐ-BVHTT ngày 28/12/2001.",value:"Đình Phú Long là công trình kiến trúc nghệ thuật tôn giáo đặc sắc, đồng thời là chứng nhân lịch sử gắn bó với vùng đất Lái Thiêu qua hai cuộc kháng chiến giải phóng dân tộc.",description:"Đình Phú Long không chỉ là một công trình kiến trúc nghệ thuật tôn giáo đặc sắc, mà còn là chứng nhân lịch sử đã đồng hành cùng vùng đất Lái Thiêu qua bao thăng trầm của hai cuộc kháng chiến giải phóng dân tộc. Với những giá trị lịch sử và nghệ thuật tiêu biểu, đình được xếp hạng Di tích Lịch sử – Văn hóa cấp quốc gia thuộc loại hình kiến trúc, nghệ thuật vào năm 2001.",experience:"Tham quan kiến trúc đình, tìm hiểu giá trị lịch sử – văn hóa và không gian thờ tự truyền thống Nam Bộ.",images:[
+"ẢNH_1_BASE64",
+"ẢNH_2_BASE64",
+"ẢNH_3_BASE64",
+"ẢNH_4_BASE64"
+],detailUrl:"https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu/%C4%91%C3%ACnh-ph%C3%BA-long"},
+{id:2,name:"Xưởng làm heo đất",category:"Làng nghề – Trải nghiệm",lat:10.893462478277916,lng:106.70096044555588,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Xưởng làm heo đất sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
+{id:3,name:"Vườn Nhà Gốm",category:"Văn hóa – Trải nghiệm",lat:10.903313308195436,lng:106.69616121763619,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Vườn Nhà Gốm sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
+{id:4,name:"Chùa Bà",category:"Tôn giáo – Tín ngưỡng",lat:10.903887754235756,lng:106.69738158979624,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Chùa Bà sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."},
+{id:5,name:"Đền Bình Nhâm",category:"Di tích – Tín ngưỡng",lat:10.91953244133999,lng:106.69426682216961,address:"Chờ bổ sung",era:"Chờ bổ sung",value:"Chờ bổ sung",description:"Nội dung giới thiệu Đền Bình Nhâm sẽ được bổ sung theo tư liệu cung cấp.",experience:"Chờ bổ sung thông tin hoạt động."}
 ];
 
 const COLORS=["#e5323e","#f39b16","#2da85c","#853fbd","#0879df"];
-
 const map=L.map("map",{zoomControl:false,scrollWheelZoom:true});
-
 const layers={
- street:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,attribution:"© OpenStreetMap"}),
- sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri"}),
- terrain:L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap"})
+street:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,attribution:"© OpenStreetMap"}),
+sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri"}),
+terrain:L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap"})
 };
-
 layers.sat.addTo(map);
 L.control.zoom({position:"bottomright"}).addTo(map);
 L.control.scale({position:"bottomleft",metric:true,imperial:false,maxWidth:140}).addTo(map);
 
 const boundary=L.geoJSON(WARD_BOUNDARY,{
- style:()=>({
-  color:"#ffe000",
-  weight:5,
-  opacity:1,
-  fillColor:"#ffd900",
-  fillOpacity:.08,
-  lineJoin:"round"
- }),
- interactive:false
+style:()=>({color:"#ffe000",weight:5,opacity:1,fillColor:"#ffd900",fillOpacity:.08,lineJoin:"round"}),
+interactive:false
 }).addTo(map);
-
 const wardBounds=boundary.getBounds();
 map.fitBounds(wardBounds,{padding:[25,25]});
 
@@ -199,84 +183,70 @@ const markers={};
 const markerLayer=L.layerGroup().addTo(map);
 
 function markerIcon(p){
- const color=COLORS[p.id-1];
- return L.divIcon({
-  className:"",
-  html:`<div class="pin" style="--pin:${color}">
-   <div class="head" style="background:${color}">
-    <span>${p.id}</span>
-   </div>
-   <div class="tail"></div>
-  </div>`,
-  iconSize:[42,48],
-  iconAnchor:[20,44]
- });
+const color=COLORS[p.id-1];
+if(p.images&&p.images.length){
+return L.divIcon({className:"",html:`<div class="pin"><div class="head"><img src="${p.images[0]}" alt="${p.name}"><span>${p.id}</span></div><div class="tail"></div></div>`,iconSize:[64,72],iconAnchor:[32,68]});
 }
-
-function setText(id,value){
- document.getElementById(id).textContent=value||"Chờ bổ sung";
+return L.divIcon({className:"",html:`<div class="pin"><div class="head" style="background:${color}"><span>${p.id}</span></div><div class="tail" style="background:${color}"></div></div>`,iconSize:[64,72],iconAnchor:[32,68]});
 }
-
+function setText(id,value){document.getElementById(id).textContent=value||"Chờ bổ sung";}
 function selectPlace(p){
- setText("placeName",p.name);
- setText("category",p.category);
- setText("address",p.address);
- setText("era",p.era);
- setText("value",p.value);
- setText("contentTitle",p.name);
- setText("description",p.description);
- setText("experience",p.experience);
-
- document.getElementById("directions").href=
-  `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
-
- document.getElementById("hero").textContent=
-  "ẢNH ĐẠI DIỆN: "+p.name+" — CHỜ BỔ SUNG ẢNH";
-
- document.getElementById("photoMain").textContent=
-  "ẢNH ĐỊA ĐIỂM: "+p.name;
-
- Object.values(markers).forEach(m=>m.setZIndexOffset(0));
- if(markers[p.id])markers[p.id].setZIndexOffset(1000);
+setText("placeName",p.name);
+setText("category",p.category);
+setText("address",p.address);
+setText("era",p.era);
+setText("value",p.value);
+setText("contentTitle",p.name);
+setText("description",p.description);
+setText("experience",p.experience);
+document.getElementById("directions").href=`https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+const hero=document.getElementById("hero");
+const photoMain=document.getElementById("photoMain");
+const photo2=document.getElementById("photo2");
+const photo3=document.getElementById("photo3");
+if(p.images&&p.images.length){
+hero.classList.add("has-image");
+hero.style.backgroundImage=`url('${p.images[0]}')`;
+hero.textContent="";
+[photoMain,photo2,photo3].forEach((el,i)=>{
+el.classList.add("has-image");
+el.style.backgroundImage=`url('${p.images[i+1]||p.images[0]}')`;
+el.textContent="";
+});
+}else{
+hero.classList.remove("has-image");
+hero.style.backgroundImage="";
+hero.textContent="ẢNH ĐẠI DIỆN ĐỊA ĐIỂM — CHỜ BỔ SUNG ẢNH";
+[photoMain,photo2,photo3].forEach((el,i)=>{
+el.classList.remove("has-image");
+el.style.backgroundImage="";
+el.textContent=["ẢNH ĐỊA ĐIỂM: "+p.name,"ẢNH PHỤ 1","ẢNH PHỤ 2"][i];
+});
 }
-
+const detailLink=document.getElementById("detailLink");
+detailLink.style.display=p.detailUrl?"block":"none";
+if(p.detailUrl)detailLink.href=p.detailUrl;
+Object.values(markers).forEach(m=>m.setZIndexOffset(0));
+if(markers[p.id])markers[p.id].setZIndexOffset(1000);
+}
 TOUR_POINTS.forEach(p=>{
- const marker=L.marker(
-  [p.lat,p.lng],
-  {icon:markerIcon(p),title:p.name}
- ).addTo(markerLayer);
-
- marker.bindTooltip(p.name,{
-  direction:"top",
-  offset:[0,-35]
- });
-
- marker.on("click",()=>selectPlace(p));
- markers[p.id]=marker;
+const marker=L.marker([p.lat,p.lng],{icon:markerIcon(p),title:p.name}).addTo(markerLayer);
+marker.bindTooltip(p.name,{direction:"top",offset:[0,-35]});
+marker.on("click",()=>selectPlace(p));
+markers[p.id]=marker;
 });
-
 document.querySelectorAll("[data-layer]").forEach(button=>{
- button.addEventListener("click",()=>{
-  Object.values(layers).forEach(layer=>map.removeLayer(layer));
-  layers[button.dataset.layer].addTo(map);
-
-  document.querySelectorAll("[data-layer]").forEach(b=>
-   b.classList.toggle("active",b===button)
-  );
-
-  boundary.bringToFront();
- });
+button.addEventListener("click",()=>{
+Object.values(layers).forEach(layer=>map.removeLayer(layer));
+layers[button.dataset.layer].addTo(map);
+document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("active",b===button));
+boundary.bringToFront();
 });
-
-document.getElementById("fitBoundary").addEventListener("click",()=>{
- map.fitBounds(wardBounds,{padding:[25,25]});
 });
-
+document.getElementById("fitBoundary").addEventListener("click",()=>map.fitBounds(wardBounds,{padding:[25,25]}));
 selectPlace(TOUR_POINTS[0]);
-
 setTimeout(()=>map.invalidateSize(),300);
 window.addEventListener("resize",()=>map.invalidateSize());
-
 </script>
 </body>
 </html>
