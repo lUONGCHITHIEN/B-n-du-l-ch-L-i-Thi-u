@@ -9,246 +9,830 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;font-family:Arial,sans-serif;color:#102b52}
-body{overflow:hidden;background:#eaf3fc}
-.app{height:100%;display:flex;flex-direction:column}
-
-/* HEADER */
-.topbar{
- height:90px;flex-shrink:0;display:flex;align-items:center;gap:16px;
- padding:10px 22px;color:white;
- background:linear-gradient(110deg,#052e68,#0877d5 58%,#07366f);
- border-bottom:4px solid #24c3ee;
-}
-.brand{
- width:60px;height:60px;border-radius:50%;display:grid;place-items:center;
- background:#c51d2a;border:3px solid #ffdb51;color:#ffdb51;
- font-size:27px;font-weight:bold;
-}
-.agency{font-size:16px;font-weight:bold;line-height:1.4}
-.heading{flex:1;text-align:center}
-.heading h1{font-size:clamp(19px,2.2vw,30px);margin:0;text-transform:uppercase}
-.heading p{font-size:13px;margin:6px 0 0}
-
-/* MAIN */
-.main{flex:1;min-height:0;display:flex}
-
-/* LEFT RAIL */
-.rail{
- width:115px;flex-shrink:0;background:linear-gradient(#073d7c,#052d62);
- color:white;display:flex;flex-direction:column;align-items:center;
- padding:14px 8px;box-shadow:3px 0 12px #0002;
-}
-.rail-action{
- width:100%;height:85px;border-radius:12px;
- background:linear-gradient(135deg,#087ef0,#0753b7);
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;gap:7px;font-size:14px;font-weight:bold;
-}
-.rail-action span{font-size:30px}
-.qr-area{margin-top:auto;text-align:center;font-size:13px;line-height:1.5}
-.qr-placeholder{
- width:82px;height:82px;background:white;color:#111;
- margin:0 auto 8px;border:5px solid white;border-radius:5px;
- display:grid;place-items:center;font-size:11px;font-weight:bold;
+:root {
+  --navy:#06356f;
+  --blue:#0875df;
+  --blue-dark:#0752a6;
+  --cyan:#20c5ed;
+  --ink:#102b52;
+  --line:#d5e8f9;
+  --shadow:0 5px 18px rgba(0,35,80,.20);
 }
 
-/* CONTENT */
-.workspace{
- flex:1;min-width:0;min-height:0;
- display:flex;flex-direction:column;padding:10px;gap:10px;
-}
-.upper{flex:1;min-height:0;display:flex;gap:10px}
-
-/* MAP */
-.map-wrap{
- flex:1;min-width:0;position:relative;overflow:hidden;
- border:3px solid #d9edff;border-radius:15px;
- box-shadow:0 5px 18px #1235;
-}
-#map{width:100%;height:100%}
-.map-label{
- position:absolute;top:12px;left:50%;transform:translateX(-50%);
- z-index:500;background:#073a78e8;color:white;
- padding:8px 14px;border-radius:20px;font-weight:bold;
- white-space:nowrap;pointer-events:none;
+* {
+  box-sizing:border-box;
 }
 
-/* DETAIL */
-.detail-card{
- width:350px;flex-shrink:0;overflow:auto;
- background:white;border:2px solid #d6e9fb;
- border-radius:15px;padding:12px;
- box-shadow:0 5px 18px #1235;
-}
-.hero{
- height:165px;border-radius:10px;
- background:linear-gradient(135deg,#dceaf5,#a9c8df);
- display:grid;place-items:center;text-align:center;
- color:#486987;font-weight:bold;
- background-size:cover;background-position:center;
-}
-.detail-title{
- display:flex;align-items:center;gap:8px;
- margin:10px 0;font-size:21px;font-weight:bold;color:#092e66;
-}
-.category{
- display:inline-block;background:#e3f7e5;color:#16733a;
- border:1px solid #8fd39b;padding:4px 9px;
- border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px;
-}
-.info-row{display:flex;gap:8px;margin:10px 0;font-size:14px;line-height:1.4}
-.info-icon{color:#0874d8;font-size:18px;min-width:20px}
-.directions{
- display:block;text-align:center;text-decoration:none;
- width:100%;padding:12px;margin-top:14px;
- border-radius:9px;background:#0866cf;color:white;
- font-weight:bold;
+html,body {
+  width:100%;
+  height:100%;
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
 }
 
-/* BOTTOM */
-.bottom-panel{
- height:205px;flex-shrink:0;display:grid;
- grid-template-columns:36% 1fr;gap:12px;padding:11px;
- background:white;border:2px solid #d7e9fb;
- border-radius:15px;box-shadow:0 5px 18px #1235;
+body {
+  overflow:hidden;
+  background:#eaf3fc;
 }
-.gallery{display:grid;grid-template-columns:1.6fr 1fr;gap:7px;min-height:0}
-.photo{
- display:grid;place-items:center;text-align:center;
- background:#e4edf6;border:1px dashed #91aec8;
- border-radius:9px;color:#4d6c89;font-size:12px;font-weight:bold;
- background-size:cover;background-position:center;
-}
-.gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:7px;min-height:0}
-.content{overflow:auto;padding:3px 6px}
-.content h2{margin:0 0 9px;font-size:20px;color:#092e66}
-.content p{font-size:14px;line-height:1.45;margin:0 0 9px}
-.experience{font-size:14px;line-height:1.4}
-.experience strong{color:#092e66}
 
-/* MOBILE */
-@media(max-width:850px){
- .detail-card{width:290px}
- .agency{font-size:12px}
+.app {
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
 }
-@media(max-width:650px){
- body{overflow:auto}
- .app{height:auto;min-height:100%}
- .topbar{height:72px;padding:7px}
- .brand{width:43px;height:43px;font-size:20px}
- .agency{display:none}
- .heading h1{font-size:16px}
- .heading p{font-size:10px}
- .rail{width:67px;padding:8px 5px}
- .rail-action{height:65px;font-size:11px}
- .rail-action span{font-size:23px}
- .qr-placeholder{width:48px;height:48px;font-size:8px}
- .qr-area{font-size:10px}
- .workspace{padding:6px}
- .upper{flex:none;flex-direction:column}
- .map-wrap{height:55vh;min-height:350px;flex:none}
- .detail-card{width:100%;flex:none}
- .bottom-panel{height:auto;min-height:300px;flex:none;grid-template-columns:1fr}
- .gallery{height:140px}
+
+/* =========================
+   HEADER
+========================= */
+
+.topbar {
+  height:94px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:8px 22px;
+  color:white;
+  background:
+    linear-gradient(105deg,
+      #003773 0%,
+      #0875cf 48%,
+      #06447f 100%);
+  border-bottom:5px solid var(--cyan);
+  box-shadow:0 4px 15px #001e4d55;
+  position:relative;
+  z-index:20;
+  overflow:hidden;
+}
+
+.brand {
+  width:62px;
+  height:62px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#ffdf54;
+  background:#c51d2a;
+  border:3px solid #ffdc58;
+  font-size:31px;
+  font-weight:900;
+  box-shadow:0 0 0 3px #ffffff44;
+}
+
+.agency {
+  min-width:185px;
+  font-size:15px;
+  font-weight:900;
+  line-height:1.5;
+}
+
+.heading {
+  flex:1;
+  text-align:center;
+  position:relative;
+  z-index:2;
+}
+
+.heading h1 {
+  color:white;
+  font-size:clamp(19px,2.3vw,32px);
+  font-weight:900;
+  margin:0;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  text-shadow:0 2px 5px #00234d;
+}
+
+.heading p {
+  color:white;
+  font-size:13px;
+  font-weight:600;
+  margin:7px 0 0;
+}
+
+.banner-decoration {
+  font-size:43px;
+  opacity:.8;
+  padding:0 12px;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+  flex:1;
+  min-height:0;
+  display:flex;
+}
+
+/* =========================
+   LEFT SIDEBAR
+========================= */
+
+.rail {
+  width:112px;
+  flex-shrink:0;
+  background:linear-gradient(180deg,#073f82,#052b5c);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:13px 8px;
+  box-shadow:3px 0 14px #001c4433;
+  z-index:10;
+}
+
+.rail-action {
+  width:100%;
+  min-height:87px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#0789f5,#0752b7);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  font-size:14px;
+  font-weight:800;
+  box-shadow:0 4px 12px #001b4d55;
+}
+
+.rail-action span {
+  font-size:30px;
+}
+
+.qr-area {
+  margin-top:auto;
+  text-align:center;
+  font-size:13px;
+  line-height:1.45;
+  padding-bottom:7px;
+}
+
+.qr-placeholder {
+  width:82px;
+  height:82px;
+  margin:0 auto 9px;
+  background:white;
+  color:#123;
+  border:5px solid white;
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:900;
+  line-height:1.2;
+}
+
+/* =========================
+   WORKSPACE
+========================= */
+
+.workspace {
+  flex:1;
+  min-width:0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  padding:10px;
+  gap:10px;
+}
+
+.upper {
+  flex:1;
+  min-height:0;
+  display:flex;
+  gap:10px;
+}
+
+/* =========================
+   MAP
+========================= */
+
+.map-wrap {
+  flex:1;
+  min-width:0;
+  min-height:0;
+  position:relative;
+  border:3px solid #d9edff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  background:#dceaf5;
+}
+
+#map {
+  width:100%;
+  height:100%;
+  z-index:1;
+}
+
+.map-label {
+  position:absolute;
+  top:13px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:500;
+  background:#073a78e8;
+  color:white;
+  padding:9px 17px;
+  border-radius:22px;
+  font-weight:900;
+  font-size:14px;
+  white-space:nowrap;
+  pointer-events:none;
+  box-shadow:0 3px 10px #0004;
+}
+
+/* COMPASS */
+
+.compass {
+  position:absolute;
+  top:15px;
+  left:15px;
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:#092e58e8;
+  border:2px solid #ffffffdd;
+  color:white;
+  z-index:500;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-weight:bold;
+  box-shadow:0 3px 10px #0006;
+  pointer-events:none;
+}
+
+.compass .north {
+  font-size:13px;
+}
+
+.compass .arrow {
+  font-size:24px;
+  line-height:20px;
+}
+
+/* MAP CONTROLS */
+
+.leaflet-control-layers {
+  border:2px solid #d9edff!important;
+  border-radius:10px!important;
+  box-shadow:0 3px 12px #0003!important;
+  font-weight:bold;
+}
+
+.leaflet-control-zoom a {
+  color:#0755a9!important;
+  font-weight:bold!important;
+}
+
+.leaflet-control-scale-line {
+  border:2px solid #153b62!important;
+  border-top:none!important;
+  color:#102b52!important;
+  background:#ffffffdf!important;
+  font-weight:bold;
+  text-shadow:none!important;
+}
+
+/* =========================
+   TOUR MARKERS
+========================= */
+
+.tour-marker {
+  background:none;
+  border:none;
+}
+
+.tour-pin {
+  width:40px;
+  height:47px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:5px;
+  color:white;
+  font-weight:900;
+  font-size:16px;
+  filter:drop-shadow(0 3px 4px #0007);
+}
+
+.tour-pin::before {
+  content:"";
+  position:absolute;
+  width:36px;
+  height:36px;
+  top:0;
+  left:2px;
+  border:3px solid white;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  background:var(--pin-color);
+}
+
+.tour-pin span {
+  position:relative;
+  z-index:2;
+  margin-top:5px;
+}
+
+.leaflet-tooltip {
+  border:1px solid #0875df;
+  border-radius:7px;
+  color:#073b78;
+  font-weight:bold;
+  padding:6px 9px;
+}
+
+/* =========================
+   RIGHT DETAIL
+========================= */
+
+.detail-card {
+  width:350px;
+  flex-shrink:0;
+  min-height:0;
+  overflow:auto;
+  background:white;
+  border:2px solid #d6e9fb;
+  border-radius:16px;
+  padding:12px;
+  box-shadow:var(--shadow);
+}
+
+.hero {
+  height:175px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#dceaf5,#a9c8df);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#486987;
+  font-size:13px;
+  font-weight:800;
+  border:1px dashed #8eacc8;
+  background-size:cover;
+  background-position:center;
+}
+
+.detail-title {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:10px 0;
+  font-size:21px;
+  font-weight:900;
+  color:#092e66;
+}
+
+.place-dot {
+  color:#e32636;
+}
+
+.category {
+  display:inline-block;
+  background:#e3f7e5;
+  color:#16733a;
+  border:1px solid #8fd39b;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:800;
+  margin:0 4px 8px 0;
+}
+
+.category.alt {
+  background:#e4f0ff;
+  color:#1557a4;
+  border-color:#9bc5f4;
+}
+
+.info-row {
+  display:flex;
+  gap:9px;
+  margin:11px 0;
+  font-size:14px;
+  line-height:1.45;
+}
+
+.info-icon {
+  color:#0874d8;
+  font-size:18px;
+  min-width:20px;
+}
+
+.info-row strong {
+  color:#123b70;
+}
+
+/* DIRECTIONS */
+
+.directions {
+  display:block;
+  width:100%;
+  margin-top:14px;
+  padding:13px 10px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(90deg,#0878e8,#0755bb);
+  color:white;
+  text-align:center;
+  font-size:15px;
+  font-weight:900;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.directions:hover {
+  background:#06478f;
+}
+
+/* =========================
+   BOTTOM INFORMATION
+========================= */
+
+.bottom-panel {
+  height:210px;
+  flex-shrink:0;
+  display:grid;
+  grid-template-columns:minmax(250px,36%) 1fr;
+  gap:12px;
+  padding:11px;
+  background:white;
+  border:2px solid #d7e9fb;
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  min-width:0;
+  overflow:hidden;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:1.6fr 1fr;
+  gap:7px;
+  min-height:0;
+}
+
+.photo {
+  background:linear-gradient(135deg,#dceaf5,#b8d2e5);
+  border:1px dashed #91aec8;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#4d6c89;
+  font-size:12px;
+  font-weight:800;
+  min-height:0;
+  padding:8px;
+  background-size:cover;
+  background-position:center;
+}
+
+.gallery-side {
+  display:grid;
+  grid-template-rows:1fr 1fr;
+  gap:7px;
+  min-height:0;
+}
+
+.content {
+  min-width:0;
+  overflow:auto;
+  padding:3px 7px;
+}
+
+.content h2 {
+  margin:0 0 9px;
+  font-size:21px;
+  color:#092e66;
+}
+
+.content p {
+  margin:0 0 10px;
+  font-size:14px;
+  line-height:1.5;
+  color:#263d59;
+}
+
+.experience {
+  font-size:14px;
+  line-height:1.5;
+  color:#263d59;
+}
+
+.experience strong {
+  color:#092e66;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1050px) {
+  .detail-card {
+    width:310px;
+  }
+
+  .bottom-panel {
+    grid-template-columns:34% 1fr;
+  }
+
+  .agency {
+    min-width:130px;
+    font-size:12px;
+  }
+}
+
+@media(max-width:700px) {
+
+  body {
+    overflow:auto;
+  }
+
+  .app {
+    height:auto;
+    min-height:100%;
+  }
+
+  .topbar {
+    height:76px;
+    padding:7px 9px;
+    gap:8px;
+  }
+
+  .brand {
+    width:44px;
+    height:44px;
+    font-size:22px;
+  }
+
+  .agency {
+    display:none;
+  }
+
+  .heading h1 {
+    font-size:16px;
+  }
+
+  .heading p {
+    font-size:10px;
+  }
+
+  .banner-decoration {
+    display:none;
+  }
+
+  .main {
+    min-height:calc(100vh - 76px);
+  }
+
+  .rail {
+    width:67px;
+    padding:9px 5px;
+  }
+
+  .rail-action {
+    min-height:68px;
+    font-size:11px;
+  }
+
+  .rail-action span {
+    font-size:24px;
+  }
+
+  .qr-placeholder {
+    width:49px;
+    height:49px;
+    font-size:8px;
+    border-width:3px;
+  }
+
+  .qr-area {
+    font-size:10px;
+  }
+
+  .workspace {
+    padding:6px;
+    gap:7px;
+  }
+
+  .upper {
+    flex:none;
+    flex-direction:column;
+  }
+
+  .map-wrap {
+    height:55vh;
+    min-height:360px;
+    flex:none;
+  }
+
+  .detail-card {
+    width:100%;
+    flex:none;
+  }
+
+  .bottom-panel {
+    height:auto;
+    min-height:330px;
+    flex:none;
+    grid-template-columns:1fr;
+  }
+
+  .gallery {
+    height:145px;
+  }
+
+  .content h2 {
+    font-size:18px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
+<!-- HEADER -->
 <header class="topbar">
- <div class="brand">★</div>
- <div class="agency">ỦY BAN NHÂN DÂN<br>PHƯỜNG LÁI THIÊU</div>
- <div class="heading">
-  <h1>Bản đồ du lịch phường Lái Thiêu</h1>
-  <p>Khám phá di tích · Văn hóa · Ẩm thực · Làng nghề · Trải nghiệm địa phương</p>
- </div>
+
+  <div class="brand">★</div>
+
+  <div class="agency">
+    ỦY BAN NHÂN DÂN<br>
+    PHƯỜNG LÁI THIÊU
+  </div>
+
+  <div class="heading">
+    <h1>BẢN ĐỒ DU LỊCH PHƯỜNG LÁI THIÊU</h1>
+    <p>
+      Khám phá di tích · Văn hóa · Ẩm thực ·
+      Làng nghề · Trải nghiệm địa phương
+    </p>
+  </div>
+
+  <div class="banner-decoration">🌿</div>
+
 </header>
 
 <main class="main">
 
+<!-- LEFT SIDEBAR -->
 <aside class="rail">
- <div class="rail-action">
-  <span>♧</span>
-  Bản đồ tour
- </div>
- <div class="qr-area">
-  <div class="qr-placeholder">QR<br>CHỜ CẬP NHẬT</div>
-  <b>QUÉT QR</b><br>
-  Khám phá<br>phường Lái Thiêu
- </div>
+
+  <div class="rail-action">
+    <span>♧</span>
+    Bản đồ tour
+  </div>
+
+  <div class="qr-area">
+
+    <div class="qr-placeholder" id="qrBox">
+      QR<br>CHỜ CẬP NHẬT
+    </div>
+
+    <strong>QUÉT QR</strong><br>
+    Khám phá<br>
+    phường Lái Thiêu
+
+  </div>
+
 </aside>
 
 <section class="workspace">
 
 <div class="upper">
 
+<!-- MAP -->
 <div class="map-wrap">
- <div id="map"></div>
- <div class="map-label">BẢN ĐỒ DU LỊCH LÁI THIÊU</div>
+
+  <div id="map"></div>
+
+  <div class="map-label">
+    BẢN ĐỒ DU LỊCH LÁI THIÊU
+  </div>
+
+  <div class="compass">
+    <span class="north">N</span>
+    <span class="arrow">▲</span>
+  </div>
+
 </div>
 
+<!-- RIGHT DETAIL -->
 <aside class="detail-card">
 
- <div class="hero" id="heroImage">
-  ẢNH ĐẠI DIỆN ĐỊA ĐIỂM<br>CHỜ BỔ SUNG
- </div>
+  <div class="hero" id="heroImage">
+    ẢNH ĐẠI DIỆN ĐỊA ĐIỂM<br>
+    CHỜ BỔ SUNG HÌNH ẢNH
+  </div>
 
- <div class="detail-title">
-  <span style="color:#e32636">●</span>
-  <span id="placeName">Chọn địa điểm trên bản đồ</span>
- </div>
+  <div class="detail-title">
+    <span class="place-dot">●</span>
+    <span id="placeName">Đình Thần Phú Long</span>
+  </div>
 
- <div>
-  <span class="category" id="placeCategory">Địa điểm du lịch</span>
- </div>
+  <div>
+    <span class="category" id="placeCategory">
+      Di tích – Tín ngưỡng
+    </span>
 
- <div class="info-row">
-  <span class="info-icon">⌖</span>
-  <div><b>Địa chỉ:</b> <span id="placeAddress">Chờ bổ sung</span></div>
- </div>
+    <span class="category alt">
+      Du lịch Lái Thiêu
+    </span>
+  </div>
 
- <div class="info-row">
-  <span class="info-icon">▦</span>
-  <div><b>Thông tin:</b> <span id="placeEra">Chờ bổ sung</span></div>
- </div>
+  <div class="info-row">
+    <span class="info-icon">📍</span>
+    <div>
+      <strong>Địa chỉ:</strong>
+      <span id="placeAddress">Chờ bổ sung</span>
+    </div>
+  </div>
 
- <div class="info-row">
-  <span class="info-icon">✧</span>
-  <div><b>Giá trị:</b> <span id="placeValue">Chờ bổ sung nội dung</span></div>
- </div>
+  <div class="info-row">
+    <span class="info-icon">▦</span>
+    <div>
+      <strong>Thông tin:</strong>
+      <span id="placeEra">Chờ bổ sung</span>
+    </div>
+  </div>
 
- <a class="directions" id="directionsButton" href="#" target="_blank">
-  ➤ Đường đi tới điểm du lịch
- </a>
+  <div class="info-row">
+    <span class="info-icon">✧</span>
+    <div>
+      <strong>Giá trị:</strong>
+      <span id="placeValue">Chờ bổ sung nội dung</span>
+    </div>
+  </div>
+
+  <a
+    class="directions"
+    id="directionsButton"
+    href="#"
+    target="_blank"
+    rel="noopener">
+    ➤ Đường đi tới điểm du lịch
+  </a>
 
 </aside>
+
 </div>
 
+<!-- BOTTOM CONTENT -->
 <section class="bottom-panel">
 
- <div class="gallery">
-  <div class="photo" id="photoMain">ẢNH ĐỊA ĐIỂM</div>
-  <div class="gallery-side">
-   <div class="photo" id="photo2">ẢNH PHỤ 1</div>
-   <div class="photo" id="photo3">ẢNH PHỤ 2</div>
-  </div>
- </div>
+  <div class="gallery">
 
- <div class="content">
-  <h2>▤ Nội dung: <span id="contentTitle">Thông tin địa điểm</span></h2>
-  <p id="contentDescription">
-   Chọn một điểm trên bản đồ để xem nội dung giới thiệu.
-   Thông tin chi tiết sẽ được bổ sung sau.
-  </p>
-  <div class="experience">
-   <strong>✿ Hoạt động trải nghiệm:</strong>
-   <span id="contentExperience">Chờ bổ sung thông tin.</span>
+    <div class="photo" id="photoMain">
+      ẢNH ĐỊA ĐIỂM
+    </div>
+
+    <div class="gallery-side">
+
+      <div class="photo" id="photo2">
+        ẢNH PHỤ 1
+      </div>
+
+      <div class="photo" id="photo3">
+        ẢNH PHỤ 2
+      </div>
+
+    </div>
+
   </div>
- </div>
+
+  <div class="content">
+
+    <h2>
+      ▤ Nội dung:
+      <span id="contentTitle">Đình Thần Phú Long</span>
+    </h2>
+
+    <p id="contentDescription">
+      Nội dung giới thiệu địa điểm du lịch sẽ được cập nhật
+      theo thông tin do đơn vị cung cấp.
+    </p>
+
+    <div class="experience">
+      <strong>✿ Hoạt động trải nghiệm:</strong>
+      <span id="contentExperience">
+        Chờ bổ sung thông tin hoạt động.
+      </span>
+    </div>
+
+  </div>
 
 </section>
 
@@ -260,255 +844,451 @@ body{overflow:hidden;background:#eaf3fc}
 
 <script>
 
-// =================================
-// 1. KHỞI TẠO BẢN ĐỒ
-// =================================
+/* =====================================
+   1. KHỞI TẠO BẢN ĐỒ
+===================================== */
 
-const map = L.map('map',{
- zoomControl:false
+const map = L.map("map", {
+  zoomControl:false
 });
 
-// BẢN ĐỒ ĐƯỜNG PHỐ
+/* BẢN ĐỒ ĐƯỜNG PHỐ */
+
 const street = L.tileLayer(
- 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
- {
-  maxZoom:20,
-  attribution:'© OpenStreetMap'
- }
+  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  {
+    maxZoom:20,
+    attribution:"© OpenStreetMap"
+  }
 );
 
-// BẢN ĐỒ VỆ TINH
+/* BẢN ĐỒ VỆ TINH */
+
 const satellite = L.tileLayer(
- 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
- {
-  maxZoom:19,
-  attribution:'Tiles © Esri'
- }
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  {
+    maxZoom:19,
+    attribution:"Tiles © Esri"
+  }
 );
 
-// MẶC ĐỊNH VỆ TINH
+/* ĐỊA HÌNH */
+
+const terrain = L.tileLayer(
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+  {
+    maxZoom:19,
+    attribution:"Tiles © Esri"
+  }
+);
+
+/* MẶC ĐỊNH VỆ TINH */
+
 satellite.addTo(map);
 
-// ĐIỀU KHIỂN BẢN ĐỒ
-L.control.zoom({position:'bottomright'}).addTo(map);
+/* ZOOM */
 
-L.control.layers({
- 'Vệ tinh':satellite,
- 'Bản đồ đường phố':street
+L.control.zoom({
+  position:"bottomright"
 }).addTo(map);
 
+/* THƯỚC TỶ LỆ */
 
-// =================================
-// 2. DANH SÁCH 5 ĐỊA ĐIỂM GPS
-// =================================
+L.control.scale({
+  position:"bottomleft",
+  metric:true,
+  imperial:false,
+  maxWidth:150
+}).addTo(map);
+
+/* CHỌN LỚP BẢN ĐỒ */
+
+L.control.layers(
+  {
+    "Vệ tinh":satellite,
+    "Bản đồ":street,
+    "Địa hình":terrain
+  },
+  null,
+  {
+    collapsed:true,
+    position:"topright"
+  }
+).addTo(map);
+
+
+/* =====================================
+   2. DỮ LIỆU 5 ĐỊA ĐIỂM
+===================================== */
 
 const TOUR_POINTS = [
 
- {
-  id:1,
-  name:"Đình Thần Phú Long",
-  category:"Di tích – Tín ngưỡng",
-  lat:10.895465781366008,
-  lng:106.69561216797098,
-  address:"Chờ bổ sung",
-  era:"Chờ bổ sung",
-  value:"Chờ bổ sung",
-  description:"Nội dung giới thiệu Đình Thần Phú Long sẽ được cập nhật.",
-  experience:"Chờ bổ sung thông tin hoạt động.",
-  image:"",
-  images:[]
- },
+  {
+    id:1,
+    name:"Đình Thần Phú Long",
+    category:"Di tích – Tín ngưỡng",
 
- {
-  id:2,
-  name:"Xưởng làm heo đất",
-  category:"Làng nghề – Trải nghiệm",
-  lat:10.893462478277916,
-  lng:106.70096044555588,
-  address:"Chờ bổ sung",
-  era:"Chờ bổ sung",
-  value:"Chờ bổ sung",
-  description:"Nội dung giới thiệu xưởng làm heo đất sẽ được cập nhật.",
-  experience:"Chờ bổ sung thông tin hoạt động.",
-  image:"",
-  images:[]
- },
+    lat:10.895465781366008,
+    lng:106.69561216797098,
 
- {
-  id:3,
-  name:"Vườn Nhà Gốm",
-  category:"Văn hóa – Trải nghiệm",
-  lat:10.903313308195436,
-  lng:106.69616121763619,
-  address:"Chờ bổ sung",
-  era:"Chờ bổ sung",
-  value:"Chờ bổ sung",
-  description:"Nội dung giới thiệu Vườn Nhà Gốm sẽ được cập nhật.",
-  experience:"Chờ bổ sung thông tin hoạt động.",
-  image:"",
-  images:[]
- },
+    address:"Chờ bổ sung",
+    era:"Chờ bổ sung",
+    value:"Chờ bổ sung",
 
- {
-  id:4,
-  name:"Chùa Bà",
-  category:"Tôn giáo – Tín ngưỡng",
-  lat:10.903887754235756,
-  lng:106.69738158979624,
-  address:"Chờ bổ sung",
-  era:"Chờ bổ sung",
-  value:"Chờ bổ sung",
-  description:"Nội dung giới thiệu Chùa Bà sẽ được cập nhật.",
-  experience:"Chờ bổ sung thông tin hoạt động.",
-  image:"",
-  images:[]
- },
+    description:
+      "Nội dung giới thiệu Đình Thần Phú Long sẽ được cập nhật.",
 
- {
-  id:5,
-  name:"Đền Bình Nhâm",
-  category:"Di tích – Tín ngưỡng",
-  lat:10.91953244133999,
-  lng:106.69426682216961,
-  address:"Chờ bổ sung",
-  era:"Chờ bổ sung",
-  value:"Chờ bổ sung",
-  description:"Nội dung giới thiệu Đền Bình Nhâm sẽ được cập nhật.",
-  experience:"Chờ bổ sung thông tin hoạt động.",
-  image:"",
-  images:[]
- }
+    experience:
+      "Chờ bổ sung thông tin hoạt động.",
+
+    image:"",
+    images:[]
+  },
+
+  {
+    id:2,
+    name:"Xưởng làm heo đất",
+    category:"Làng nghề – Trải nghiệm",
+
+    lat:10.893462478277916,
+    lng:106.70096044555588,
+
+    address:"Chờ bổ sung",
+    era:"Chờ bổ sung",
+    value:"Chờ bổ sung",
+
+    description:
+      "Nội dung giới thiệu xưởng làm heo đất sẽ được cập nhật.",
+
+    experience:
+      "Chờ bổ sung thông tin hoạt động.",
+
+    image:"",
+    images:[]
+  },
+
+  {
+    id:3,
+    name:"Vườn Nhà Gốm",
+    category:"Văn hóa – Trải nghiệm",
+
+    lat:10.903313308195436,
+    lng:106.69616121763619,
+
+    address:"Chờ bổ sung",
+    era:"Chờ bổ sung",
+    value:"Chờ bổ sung",
+
+    description:
+      "Nội dung giới thiệu Vườn Nhà Gốm sẽ được cập nhật.",
+
+    experience:
+      "Chờ bổ sung thông tin hoạt động.",
+
+    image:"",
+    images:[]
+  },
+
+  {
+    id:4,
+    name:"Chùa Bà",
+    category:"Tôn giáo – Tín ngưỡng",
+
+    lat:10.903887754235756,
+    lng:106.69738158979624,
+
+    address:"Chờ bổ sung",
+    era:"Chờ bổ sung",
+    value:"Chờ bổ sung",
+
+    description:
+      "Nội dung giới thiệu Chùa Bà sẽ được cập nhật.",
+
+    experience:
+      "Chờ bổ sung thông tin hoạt động.",
+
+    image:"",
+    images:[]
+  },
+
+  {
+    id:5,
+    name:"Đền Bình Nhâm",
+    category:"Di tích – Tín ngưỡng",
+
+    lat:10.91953244133999,
+    lng:106.69426682216961,
+
+    address:"Chờ bổ sung",
+    era:"Chờ bổ sung",
+    value:"Chờ bổ sung",
+
+    description:
+      "Nội dung giới thiệu Đền Bình Nhâm sẽ được cập nhật.",
+
+    experience:
+      "Chờ bổ sung thông tin hoạt động.",
+
+    image:"",
+    images:[]
+  }
 
 ];
 
 
-// =================================
-// 3. HIỂN THỊ THÔNG TIN
-// =================================
+/* =====================================
+   3. MÀU MARKER
+===================================== */
+
+const PIN_COLORS = {
+  1:"#e32636",
+  2:"#e99a18",
+  3:"#259b45",
+  4:"#8435c7",
+  5:"#0875df"
+};
+
+
+/* =====================================
+   4. HÀM HIỂN THỊ TEXT
+===================================== */
+
+function setText(id,value,fallback) {
+
+  document.getElementById(id).textContent =
+    value || fallback;
+}
+
+
+/* =====================================
+   5. HÀM HIỂN THỊ HÌNH ẢNH
+===================================== */
+
+function setImage(id,url,label) {
+
+  const el = document.getElementById(id);
+
+  if(url) {
+
+    el.style.backgroundImage =
+      `url("${url}")`;
+
+    el.style.backgroundSize = "cover";
+    el.style.backgroundPosition = "center";
+    el.textContent = "";
+
+  } else {
+
+    el.style.backgroundImage = "";
+    el.textContent = label;
+
+  }
+
+}
+
+
+/* =====================================
+   6. CHỌN ĐỊA ĐIỂM
+===================================== */
+
+function selectPlace(place) {
+
+  setText(
+    "placeName",
+    place.name,
+    "Chưa có tên địa điểm"
+  );
+
+  setText(
+    "placeCategory",
+    place.category,
+    "Địa điểm du lịch"
+  );
+
+  setText(
+    "placeAddress",
+    place.address,
+    "Chờ bổ sung"
+  );
+
+  setText(
+    "placeEra",
+    place.era,
+    "Chờ bổ sung"
+  );
+
+  setText(
+    "placeValue",
+    place.value,
+    "Chờ bổ sung"
+  );
+
+  setText(
+    "contentTitle",
+    place.name,
+    "Thông tin địa điểm"
+  );
+
+  setText(
+    "contentDescription",
+    place.description,
+    "Chưa có nội dung giới thiệu."
+  );
+
+  setText(
+    "contentExperience",
+    place.experience,
+    "Chưa có thông tin trải nghiệm."
+  );
+
+  /* GOOGLE MAPS */
+
+  const link = place.googleMapsUrl ||
+    `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+
+  const button =
+    document.getElementById("directionsButton");
+
+  button.href = link;
+
+  /* ẢNH ĐẠI DIỆN */
+
+  setImage(
+    "heroImage",
+    place.image,
+    "ẢNH ĐẠI DIỆN ĐỊA ĐIỂM\nCHỜ BỔ SUNG HÌNH ẢNH"
+  );
+
+  /* ẢNH PHÍA DƯỚI */
+
+  const imgs = place.images || [];
+
+  setImage(
+    "photoMain",
+    imgs[0] || place.image,
+    "ẢNH ĐỊA ĐIỂM"
+  );
+
+  setImage(
+    "photo2",
+    imgs[1],
+    "ẢNH PHỤ 1"
+  );
+
+  setImage(
+    "photo3",
+    imgs[2],
+    "ẢNH PHỤ 2"
+  );
+
+}
+
+
+/* =====================================
+   7. TẠO MARKER
+===================================== */
 
 let activeMarker = null;
 
-function setText(id,value,fallback){
- document.getElementById(id).textContent=value || fallback;
-}
+const markerLayer =
+  L.layerGroup().addTo(map);
 
-function setImage(id,url,label){
+const markers = [];
 
- const el=document.getElementById(id);
+TOUR_POINTS.forEach(place => {
 
- if(url){
-  el.style.backgroundImage=`url("${url}")`;
-  el.style.backgroundSize="cover";
-  el.style.backgroundPosition="center";
-  el.textContent="";
- }else{
-  el.style.backgroundImage="";
-  el.textContent=label;
- }
+  const icon = L.divIcon({
 
-}
+    className:"tour-marker",
 
-function selectPlace(place){
+    html:`
+      <div class="tour-pin"
+        style="--pin-color:${PIN_COLORS[place.id]}">
+        <span>${place.id}</span>
+      </div>
+    `,
 
- setText("placeName",place.name,"Chưa có tên");
- setText("placeCategory",place.category,"Địa điểm");
- setText("placeAddress",place.address,"Chờ bổ sung");
- setText("placeEra",place.era,"Chờ bổ sung");
- setText("placeValue",place.value,"Chờ bổ sung");
+    iconSize:[40,47],
 
- setText("contentTitle",place.name,"Thông tin địa điểm");
- setText("contentDescription",place.description,"Chưa có nội dung.");
- setText("contentExperience",place.experience,"Chưa có thông tin.");
+    iconAnchor:[20,46]
 
- const url=place.googleMapsUrl ||
-  `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+  });
 
- document.getElementById("directionsButton").href=url;
+  const marker = L.marker(
+    [place.lat,place.lng],
+    {
+      icon:icon,
+      title:place.name
+    }
+  ).addTo(markerLayer);
 
- setImage("heroImage",place.image,"ẢNH ĐẠI DIỆN ĐỊA ĐIỂM - CHỜ BỔ SUNG");
+  marker.bindTooltip(
+    place.name,
+    {
+      direction:"top",
+      offset:[0,-36]
+    }
+  );
 
- setImage("photoMain",place.images[0] || place.image,"ẢNH ĐỊA ĐIỂM");
- setImage("photo2",place.images[1],"ẢNH PHỤ 1");
- setImage("photo3",place.images[2],"ẢNH PHỤ 2");
+  marker.on("click",() => {
 
-}
+    selectPlace(place);
 
+    if(activeMarker) {
+      activeMarker.setZIndexOffset(0);
+    }
 
-// =================================
-// 4. TẠO MARKER CÓ SỐ THỨ TỰ
-// =================================
+    marker.setZIndexOffset(1000);
 
-const markerLayer=L.layerGroup().addTo(map);
+    activeMarker = marker;
 
-TOUR_POINTS.forEach(place=>{
+  });
 
- const icon=L.divIcon({
-
-  className:"tour-marker",
-
-  html:`
-   <div style="
-    width:38px;
-    height:38px;
-    border-radius:50%;
-    background:#0875df;
-    border:3px solid white;
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:17px;
-    font-weight:bold;
-    box-shadow:0 3px 10px #0006;
-   ">${place.id}</div>
-  `,
-
-  iconSize:[38,38],
-  iconAnchor:[19,19]
-
- });
-
- const marker=L.marker(
-  [place.lat,place.lng],
-  {icon:icon}
- ).addTo(markerLayer);
-
- marker.bindTooltip(place.name,{
-  direction:"top"
- });
-
- marker.on("click",()=>{
-
-  selectPlace(place);
-
-  if(activeMarker){
-   activeMarker.setZIndexOffset(0);
-  }
-
-  marker.setZIndexOffset(1000);
-  activeMarker=marker;
-
- });
+  markers.push(marker);
 
 });
 
 
-// =================================
-// 5. HIỂN THỊ ĐỦ 5 ĐIỂM TRÊN MAP
-// =================================
+/* =====================================
+   8. HIỂN THỊ ĐỦ 5 ĐIỂM
+===================================== */
 
-const bounds=L.latLngBounds(
- TOUR_POINTS.map(p=>[p.lat,p.lng])
+const bounds = L.latLngBounds(
+  TOUR_POINTS.map(place => [
+    place.lat,
+    place.lng
+  ])
 );
 
-map.fitBounds(bounds,{
- padding:[60,60],
- maxZoom:16
-});
+map.fitBounds(
+  bounds,
+  {
+    padding:[65,65],
+    maxZoom:16
+  }
+);
 
-// Chọn điểm đầu tiên khi mở website
+
+/* =====================================
+   9. MẶC ĐỊNH CHỌN ĐIỂM ĐẦU TIÊN
+===================================== */
+
 selectPlace(TOUR_POINTS[0]);
 
+
+/* =====================================
+   10. SỬA KÍCH THƯỚC BẢN ĐỒ
+===================================== */
+
+setTimeout(() => {
+  map.invalidateSize();
+},300);
+
+window.addEventListener("resize",() => {
+  map.invalidateSize();
+});
+
 </script>
+
 </body>
 </html>
