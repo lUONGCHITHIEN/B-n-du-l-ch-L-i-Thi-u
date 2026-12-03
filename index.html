@@ -5,332 +5,158 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đồ du lịch phường Lái Thiêu</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-
 <style>
-:root{--blue:#0876c9;--navy:#063c78;--gold:#ffdf22;--line:#bcecff}
+:root{--blue:#075ca8;--deep:#06447f;--gold:#ffdf16;--ink:#12385e;--line:#c8e3f2}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;font-family:Arial,sans-serif;color:#173653;background:#eaf6fc}
-body{overflow:hidden}
-.app{height:100%;display:flex;flex-direction:column;border-top:5px solid #a71e25}
-header{height:86px;flex:none;display:flex;align-items:center;gap:18px;padding:7px 22px;color:#fff;background:linear-gradient(110deg,#00417d,#0879d0 58%,#00417d);border-bottom:4px solid #59d9f4}
-.seal{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d51e2b;border:3px solid #ffdc52;color:#ffe76b;font-size:27px}
-.agency{font-family:"Times New Roman",serif;font-size:16px;font-weight:bold;line-height:1.15;min-width:190px;border-right:1px solid #ffffff80;padding-right:22px}
-.heading{flex:1;text-align:center;padding-right:130px}
-.heading h1{font-family:"Times New Roman",serif;font-size:clamp(22px,2.25vw,34px);margin:0;text-shadow:0 2px 4px #00264e}
-.heading p{font-family:"Times New Roman",serif;font-size:15px;font-style:italic;margin:3px 0 0}
-.main{display:grid;grid-template-columns:140px minmax(420px,1fr) minmax(340px,34%);gap:10px;padding:10px;flex:1;min-height:0}
-.rail,.mapwrap,.detail{border:2px solid var(--line);border-radius:21px;overflow:hidden;box-shadow:0 4px 18px #164e7625}
-
-/* CỘT QR */
-.rail{position:relative;display:flex;align-items:center;flex-direction:column;padding:18px 8px 0;color:#fff;text-align:center;background:linear-gradient(180deg,#00478d,#0879ce 70%,#0055a5)}
-.rail:before{content:"";position:absolute;inset:6px;border:1px solid #52dfff;border-radius:16px;pointer-events:none;box-shadow:0 0 12px #36d9ff70}
-.explore{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:bold;font-style:italic;font-size:27px;line-height:1.05;margin:14px 0 17px;text-shadow:0 2px 5px #002a57;position:relative}
-.explore span{display:block;color:#ffdf2c;font-size:36px;transform:rotate(-5deg)}
-.qr-frame{width:100%;max-width:122px;aspect-ratio:1;background:#fff;border:4px solid white;border-radius:14px;padding:5px;box-shadow:0 0 0 2px #50e5ff,0 0 16px #43dfff;z-index:1}
-.qr-frame img{width:100%;height:100%;display:block;object-fit:contain}
-.scan{font-family:"Times New Roman",serif;background:linear-gradient(#fff04b,#ffbd00);color:#073b79;border:0;border-radius:24px;padding:9px 12px;font-size:16px;font-weight:bold;margin-top:12px;box-shadow:0 4px 9px #002d6b80;cursor:pointer;z-index:1}
-.or{display:flex;align-items:center;gap:6px;width:100%;justify-content:center;margin:9px 0;font-family:"Times New Roman",serif;font-size:17px;font-weight:bold}
-.or:before,.or:after{content:"";height:1px;background:#d7f6ff;flex:1}
-.website{font-family:"Times New Roman",serif;font-size:15px;font-weight:bold;color:#fff;text-decoration:none;border:2px solid #fff;border-radius:24px;padding:9px 5px;width:100%;background:#004a9caa;box-shadow:0 0 12px #64dfff;z-index:1}
-.rail-art{margin-top:auto;width:calc(100% + 16px);height:78px;position:relative;overflow:hidden;background:linear-gradient(180deg,#46b9ed,#0870ad)}
-.rail-art:before{content:"✿ ✿";position:absolute;top:0;left:4px;color:#ff81c1;font-size:24px;text-shadow:0 0 5px #fff}
-.rail-art:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:38px;background:linear-gradient(145deg,transparent 0 20%,#dca34f 21% 27%,#8a3f1b 28% 34%,#e7b75d 35% 42%,#79321b 43% 49%,transparent 50%)}
-
-/* BẢN ĐỒ */
-.mapwrap{position:relative;min-width:0;background:#c6d7e3}
+html,body{margin:0;width:100%;height:100%;font-family:"Times New Roman",serif;color:var(--ink);overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;background:#eaf6fc}
+header{height:76px;flex:0 0 76px;display:flex;align-items:center;padding:7px 22px;color:#fff;background:linear-gradient(105deg,#06477f,#0879c9 58%,#06477f);border-bottom:4px solid #36d2ec;box-shadow:0 3px 12px #002d5b55;z-index:500}
+.seal{width:49px;height:49px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d51e2a;border:2px solid #ffdc48;color:#ffe45d;font-size:27px;margin-right:14px}
+.agency{font-size:14px;line-height:1.12;font-weight:bold;padding-right:22px;border-right:1px solid #ffffff88;white-space:nowrap}
+.heading{flex:1;text-align:center;padding-right:12%}
+.heading h1{font-size:clamp(19px,2.2vw,31px);line-height:1;margin:0;font-weight:bold;text-shadow:0 2px 3px #002b58}
+.heading p{font-style:italic;font-size:13px;margin:5px 0 0}
+main{display:grid;grid-template-columns:136px minmax(360px,1fr) minmax(330px,34%);gap:9px;flex:1;min-height:0;padding:9px 10px 10px}
+.rail{position:relative;overflow:hidden;border:2px solid #7edbf4;border-radius:19px;background:linear-gradient(180deg,#064b89,#087bd0 62%,#07529b);box-shadow:0 4px 14px #174c7133;color:#fff;display:flex;flex-direction:column;align-items:center;padding:17px 7px 12px}
+.rail:before{content:"";position:absolute;inset:5px;border:1px solid #a7e9ff88;border-radius:14px;pointer-events:none}
+.railTitle{font-weight:bold;font-style:italic;text-align:center;font-size:23px;line-height:1.13;text-shadow:0 2px 3px #002d5d;margin:5px 0 14px;position:relative}
+.railTitle span{display:block;color:#ffe52b;font-size:25px;margin-top:3px}
+.qrFrame{width:100%;max-width:112px;aspect-ratio:1;background:#fff;border:4px solid #c8f7ff;border-radius:13px;padding:5px;box-shadow:0 0 12px #65e8ff;position:relative}
+.qrFrame img{width:100%;height:100%;display:block;object-fit:contain}
+.railBtn{width:100%;max-width:112px;border:1px solid #ffec71;border-radius:24px;background:linear-gradient(#ffe94a,#ffbd00);color:#063d70;padding:9px 5px;font:bold 14px "Times New Roman",serif;text-align:center;text-decoration:none;margin-top:10px;box-shadow:0 3px 7px #00284c66;cursor:pointer}
+.or{width:100%;display:flex;align-items:center;gap:5px;justify-content:center;margin:10px 0 1px;font-weight:bold;font-size:15px}
+.or:before,.or:after{content:"";height:1px;background:#ffffffb0;flex:1}
+.websiteBtn{background:linear-gradient(#087bc7,#064b91);color:#fff;border:1px solid #c6f4ff;margin-top:8px;line-height:1.15}
+.railDecor{margin-top:auto;width:100%;height:50px;position:relative;opacity:.9}
+.railDecor:before{content:"✿ ✿";position:absolute;left:0;bottom:20px;color:#ff75c4;font-size:19px;letter-spacing:4px}
+.railDecor:after{content:"";position:absolute;left:-10px;right:-10px;bottom:-13px;height:27px;background:repeating-linear-gradient(135deg,#f7cf4b 0 10px,#884b25 10px 20px,#d18b3c 20px 30px)}
+.mapBox{position:relative;min-width:0;min-height:0;border:3px solid #c6e4f3;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #194d7133;background:#d8e8ee}
 #map{width:100%;height:100%}
-.map-top{position:absolute;z-index:700;top:9px;right:9px;display:flex;gap:4px;padding:5px;background:#fff;border-radius:12px;box-shadow:0 3px 12px #0003}
-.map-top button{border:0;background:#f2f7fc;color:#16416c;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
-.map-top button.active{background:#0878dc;color:#fff}
-.north{position:absolute;z-index:600;top:12px;left:12px;color:#fff;font-weight:bold;text-shadow:0 2px 5px #000;font-size:17px;text-align:center;pointer-events:none}
-.north span{display:block;font-size:32px;line-height:26px}
-.map-status{position:absolute;z-index:600;left:9px;bottom:9px;background:#002f58d9;color:#fff;padding:5px 8px;border-radius:7px;font-size:10px;pointer-events:none}
-
-/* CỘT THÔNG TIN */
-.detail{background:linear-gradient(180deg,#fff,#f5fbff);position:relative;padding:18px 18px 12px;overflow:auto}
-.info-head{display:flex;align-items:flex-start;gap:8px}
-.info-head h2{font-family:"Times New Roman",serif;color:#06447f;font-size:clamp(21px,1.8vw,28px);line-height:1.12;margin:0;flex:1}
-.close{border:0;background:transparent;color:#063b70;font-size:32px;line-height:25px;cursor:pointer;padding:0 2px;display:none}
-.detail.selected .close{display:block}
-.pills{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 15px}
-.pill{border-radius:22px;padding:6px 10px;font-weight:bold;border:1px solid #75d99d;background:#e5fff0;color:#087b36;font-size:11px}
-.pill.blue{border-color:#76caff;background:#e4f5ff;color:#07538f}
-.info-row{font-size:13px;line-height:1.55;margin:12px 0;color:#203b55}
-.info-row b{color:#073d73}
-.info-row .ico{display:inline-block;width:23px}
-.divider{height:1px;background:#9acff0;margin:15px 0}
-.directions{display:block;text-decoration:none;text-align:center;background:linear-gradient(100deg,#087ee5,#0054a8);color:#fff;border-radius:12px;padding:13px 8px;font-family:"Times New Roman",serif;font-size:17px;font-weight:bold;box-shadow:0 4px 10px #0065bb44}
-.detail-art{height:62px;margin:14px -18px -12px;background:linear-gradient(180deg,#dff5ff,#8bd1f0);display:flex;align-items:center;justify-content:center;gap:23px;color:#087bb6;font-size:29px}
-.detail-art small{display:block;font:11px "Times New Roman",serif;letter-spacing:1px;text-align:center}
-
-/* GHIM ĐỊA DANH */
-.photo-marker{width:66px;height:66px;position:relative}
-.photo-marker .circle{width:62px;height:62px;border:4px solid #fff;border-radius:50%;overflow:hidden;background:var(--pin);box-shadow:0 3px 12px #001b3e99;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}
-.photo-marker img{width:100%;height:100%;object-fit:cover;display:block}
-.photo-marker .number{position:absolute;right:-2px;bottom:0;width:21px;height:21px;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:var(--pin);color:white;font-size:10px;font-weight:bold}
-.marker-label{display:inline-block;margin-top:3px;background:var(--pin);color:#fff;border:1.5px solid #fff;border-radius:15px;padding:3px 7px;font-size:10px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 7px #001b3e77}
-.leaflet-marker-icon.site-marker{width:110px!important;text-align:center}
-.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(7,85,166,.2)!important}
-.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#0755a6!important;color:#fff!important;border:2px solid white;font-weight:bold}
-.leaflet-control-scale-line{border:2px solid #153b62!important;border-top:none!important;color:#102b52!important;background:#ffffffdf!important;font-weight:bold;text-shadow:none!important}
-
-@media(max-width:1000px){
- .main{grid-template-columns:130px minmax(300px,1fr) minmax(290px,34%)}
- .agency{min-width:165px;font-size:14px}
- .heading{padding-right:0}
-}
-@media(max-width:760px){
- body{overflow:auto}
- .app{height:auto;min-height:100%}
- header{height:78px;padding:6px 9px}
- .seal{width:42px;height:42px;font-size:21px}
- .agency{display:none}
- .heading h1{font-size:17px}
- .heading p{font-size:11px}
- .main{display:flex;flex-direction:column;padding:7px}
- .rail{min-height:330px;flex:none}
- .mapwrap{height:58vh;min-height:380px;flex:none}
- .detail{min-height:340px;flex:none}
- .rail-art{height:60px}
- .qr-frame{max-width:140px}
-}
+.layers{position:absolute;z-index:700;right:10px;top:9px;display:flex;gap:4px;padding:4px;background:#ffffffed;border-radius:13px;box-shadow:0 2px 8px #1235}
+.layers button{border:0;background:transparent;color:#234c70;padding:8px 10px;border-radius:9px;font:bold 12px "Times New Roman",serif;cursor:pointer}
+.layers button.active{background:#0879cf;color:#fff}
+.boundaryNote{position:absolute;z-index:650;left:9px;bottom:9px;background:#ffffffdf;border:1px solid #c5deed;border-radius:7px;padding:5px 8px;font-size:11px;max-width:230px}
+.infoPanel{min-width:0;min-height:0;overflow:auto;background:#fff;border:2px solid #cce5f3;border-radius:19px;box-shadow:0 5px 18px #194d7133;padding:15px 15px 0;position:relative;display:flex;flex-direction:column}
+.panelTop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.panelTitle{font-size:clamp(20px,1.8vw,25px);line-height:1.1;color:#06477f;margin:0 0 9px;font-weight:bold}
+.closeBtn{display:none;flex:none;border:0;background:#eaf4fb;color:#14517e;border-radius:50%;width:30px;height:30px;font:bold 20px Arial;cursor:pointer}
+.infoPanel.selected .closeBtn{display:block}
+.pill{display:inline-block;background:#e7f6fc;border:1px solid #a9d8eb;border-radius:16px;color:#12608e;padding:5px 10px;font:bold 11px "Times New Roman",serif;margin-bottom:7px}
+.detailRows{font-size:13px;line-height:1.4}
+.detailRows p{margin:8px 0;color:#29445d}
+.detailRows b{color:#06477f}
+.action{display:block;text-align:center;text-decoration:none;color:white;background:linear-gradient(90deg,#087bd8,#0755a6);border-radius:11px;padding:12px 8px;font:bold 15px "Times New Roman",serif;margin:13px 0 11px;box-shadow:0 3px 9px #0874bd55}
+.action:focus,.railBtn:focus{outline:3px solid #ffdf16;outline-offset:2px}
+.introBand{height:57px;flex:none;margin:0 -15px;background:linear-gradient(180deg,#e3f8ff,#9bdcf2);display:flex;align-items:center;justify-content:center;gap:22px;color:#0b6598}
+.introBand span{font-size:23px}
+.introBand small{font-size:11px;letter-spacing:1px;display:block;text-align:center;color:#1b6289}
+.blankArea{flex:1;min-height:70px;background:linear-gradient(#fff,#f9fdff)}
+.heroImage{display:none;width:100%;height:155px;object-fit:cover;border-radius:11px;margin:2px 0 10px}
+.infoPanel.selected .heroImage{display:block}
+.leaflet-control-zoom a{font-family:Arial,sans-serif}
+.leaflet-tooltip{font:bold 12px "Times New Roman",serif;border:1px solid #fff;border-radius:12px;padding:4px 8px;box-shadow:0 2px 7px #0004}
+.photoPin{width:54px;height:66px;position:relative;display:flex;align-items:flex-start;justify-content:center}
+.photoPin .circle{width:52px;height:52px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;font:bold 20px Arial;box-shadow:0 2px 8px #0008}
+.photoPin .number{position:absolute;right:0;bottom:7px;width:19px;height:19px;border-radius:50%;background:var(--pin);border:1px solid white;color:white;font:bold 11px Arial;display:grid;place-items:center}
+.photoPin .name{position:absolute;top:57px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;background:var(--pin);border:1px solid white;border-radius:12px;padding:3px 8px;font:bold 11px "Times New Roman",serif;box-shadow:0 2px 5px #0005}
+@media(max-width:850px){html,body{height:auto;min-height:100%;overflow:auto}.app{height:auto;min-height:100vh}header{height:70px;flex-basis:70px;padding:6px 10px}.seal{width:40px;height:40px;font-size:21px;margin-right:8px}.agency{font-size:10px;padding-right:8px}.heading{padding-right:0}.heading h1{font-size:16px}.heading p{font-size:10px}main{grid-template-columns:86px minmax(0,1fr);grid-template-rows:58vh auto;min-height:calc(100vh - 70px);padding:6px;gap:6px}.rail{grid-column:1;grid-row:1/3;padding:12px 5px}.railTitle{font-size:17px}.railTitle span{font-size:19px}.qrFrame{max-width:74px}.railBtn{font-size:11px;max-width:75px;padding:7px 3px}.mapBox{grid-column:2;grid-row:1;min-height:340px}.infoPanel{grid-column:2;grid-row:2;min-height:330px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
  <div class="seal">★</div>
  <div class="agency">ỦY BAN NHÂN DÂN<br>PHƯỜNG LÁI THIÊU</div>
- <div class="heading">
-  <h1>BẢN ĐỒ DU LỊCH PHƯỜNG LÁI THIÊU</h1>
-  <p>Khám phá di tích · Văn hóa · Làng nghề truyền thống</p>
- </div>
+ <div class="heading"><h1>BẢN ĐỒ DU LỊCH PHƯỜNG LÁI THIÊU</h1><p>Khám phá di tích · Văn hóa · Làng nghề truyền thống</p></div>
 </header>
-
-<main class="main">
-
+<main>
  <aside class="rail">
-  <div class="explore">Khám phá<span>Lái Thiêu</span></div>
-  <div class="qr-frame"><img id="qrImage" alt="Mã QR khám phá Lái Thiêu"></div>
-  <button class="scan" type="button" onclick="window.open(WEBSITE_URL,'_blank')">▦ Quét QR</button>
+  <div class="railTitle">Khám phá<span>Lái Thiêu</span></div>
+  <div class="qrFrame"><img id="qrImage" alt="Mã QR khám phá phường Lái Thiêu"></div>
+  <a class="railBtn" id="qrLink" target="_blank" rel="noopener">▦ Quét QR</a>
   <div class="or">hoặc</div>
-  <a class="website" href="https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu" target="_blank" rel="noopener">◉ Vào website ↗</a>
-  <div class="rail-art"></div>
+  <a class="railBtn websiteBtn" id="websiteLink" target="_blank" rel="noopener">◉ Vào website ↗</a>
+  <div class="railDecor"></div>
  </aside>
-
- <section class="mapwrap">
+ <section class="mapBox">
   <div id="map"></div>
-  <div class="north">N<span>▲</span></div>
-  <div class="map-top">
-   <button id="streetBtn" onclick="setBase('street')">Bản đồ</button>
-   <button id="satBtn" class="active" onclick="setBase('sat')">Vệ tinh</button>
-   <button id="terrainBtn" onclick="setBase('terrain')">Địa hình</button>
+  <div class="layers">
+   <button data-layer="street">Bản đồ</button><button class="active" data-layer="sat">Vệ tinh</button><button data-layer="terrain">Địa hình</button>
   </div>
-  <div id="mapStatus" class="map-status">Đang tải bản đồ...</div>
+  <div class="boundaryNote">Đường viền vàng: ranh giới hành chính phường Lái Thiêu</div>
  </section>
-
- <aside class="detail" id="infoPanel">
-  <div class="info-head">
-   <h2 id="placeTitle">Khám phá phường Lái Thiêu</h2>
-   <button class="close" id="closeInfo" aria-label="Đóng" onclick="showIntro()">×</button>
+ <aside class="infoPanel" id="infoPanel">
+  <div class="panelTop"><h2 class="panelTitle" id="panelTitle">Khám phá phường Lái Thiêu</h2><button class="closeBtn" id="closeDetail" aria-label="Đóng thông tin">×</button></div>
+  <img class="heroImage" id="heroImage" alt="">
+  <div class="pill" id="categoryPill">Du lịch · Văn hóa · Làng nghề</div>
+  <div class="detailRows" id="detailRows">
+   <p>📍 <b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.</p>
+   <p>▤ <b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa, cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.</p>
+   <p>✦ <b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.</p>
   </div>
-  <div class="pills" id="placePills"><span class="pill blue">Du lịch · Văn hóa · Làng nghề</span></div>
-  <div id="placeDetails">
-   <p class="info-row"><span class="ico">📍</span><b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.</p>
-   <p class="info-row"><span class="ico">▤</span><b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa, cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.</p>
-   <p class="info-row"><span class="ico">✦</span><b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.</p>
-  </div>
-  <div class="divider"></div>
-  <a class="directions" id="directionsBtn" href="https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh" target="_blank" rel="noopener">⌖ Mở Google Maps – Chỉ đường đến đây ↗</a>
-  <div class="detail-art"><div>🏺</div><div>🏛<small>DI SẢN · VĂN HÓA · LÁI THIÊU</small></div><div>🌳</div></div>
+  <a class="action" id="directionsBtn" target="_blank" rel="noopener">✥ Mở Google Maps – Chỉ đường đến đây ↗</a>
+  <div class="introBand" id="introBand"><span>🏺</span><span>▤<small>DI SẢN · VĂN HÓA · LÁI THIÊU</small></span><span>🌳</span></div>
+  <div class="blankArea"></div>
  </aside>
-
 </main>
 </div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-
 <script>
-const WEBSITE_URL='https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu';
-
-document.getElementById('qrImage').src=
-'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&data='+
-encodeURIComponent(WEBSITE_URL);
-
-/* RANH GIỚI GEOJSON GỐC */
-const WARD_BOUNDARY = {
-  "type": "Feature",
-  "properties": {
-    "name": "Phường Lái Thiêu"
-  },
-  "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-      [[106.701028,10.882591],[106.70174,10.880129],[106.702928,10.87745],[106.703047,10.877259],[106.700421,10.876269],[106.698682,10.875671],[106.697203,10.875131],[106.696076,10.874261],[106.694945,10.873507],[106.694632,10.87398],[106.693822,10.874944],[106.693788,10.875006],[106.693608,10.87521],[106.693117,10.875865],[106.692361,10.876776],[106.691864,10.87742],[106.691685,10.877691],[106.691641,10.877843],[106.691483,10.877933],[106.691297,10.878117],[106.690482,10.879222],[106.69026,10.879487],[106.690031,10.879867],[106.689914,10.880132],[106.689722,10.88044],[106.68956,10.880752],[106.689321,10.881078],[106.68911,10.88135],[106.688891,10.881622],[106.688682,10.881881],[106.688469,10.882144],[106.688245,10.882415],[106.68803,10.882675],[106.687815,10.882937],[106.687602,10.883197],[106.68739,10.883455],[106.687175,10.883716],[106.686963,10.883975],[106.68675,10.884234],[106.686538,10.884493],[106.686325,10.884752],[106.686112,10.885011],[106.6859,10.88527],[106.685687,10.885529],[106.685475,10.885788],[106.685262,10.886047],[106.68505,10.886306],[106.684837,10.886565],[106.684625,10.886824],[106.684412,10.887083],[106.6842,10.887342],[106.683987,10.887601],[106.683775,10.88786],[106.683562,10.888119],[106.68335,10.888378],[106.683137,10.888637],[106.682925,10.888896],[106.682712,10.889155],[106.6825,10.889414],[106.682287,10.889673],[106.682075,10.889932],[106.681862,10.890191],[106.68165,10.89045],[106.681437,10.890709],[106.681225,10.890968],[106.681012,10.891227],[106.6808,10.891486],[106.680587,10.891745],[106.680375,10.892004],[106.680266,10.892263],[106.6804,10.892522],[106.6806,10.892781],[106.6808,10.89304],[106.681,10.893299],[106.6812,10.893558],[106.6814,10.893817],[106.6816,10.894076],[106.6818,10.894335],[106.682,10.894594],[106.6822,10.894853],[106.6824,10.895112],[106.6826,10.895371],[106.6828,10.89563],[106.683,10.895889],[106.6832,10.896148],[106.6834,10.896407],[106.6836,10.896666],[106.6838,10.896925],[106.684,10.897184],[106.6842,10.897443],[106.6844,10.897702],[106.6846,10.897961],[106.6848,10.89822],[106.685,10.898479],[106.6852,10.898738],[106.6854,10.898997],[106.6856,10.899256],[106.6858,10.899515],[106.686,10.899774],[106.6862,10.900033],[106.6864,10.900292],[106.6866,10.900551],[106.6868,10.90081],[106.687,10.901069],[106.6872,10.901328],[106.6874,10.901587],[106.6876,10.901846],[106.6878,10.902105],[106.688,10.902364],[106.6882,10.902623],[106.6884,10.902882],[106.6886,10.903141],[106.6888,10.9034],[106.689,10.903659],[106.6892,10.903918],[106.6894,10.904177],[106.6896,10.904436],[106.6898,10.904695],[106.69,10.904954],[106.6902,10.905213],[106.6904,10.905472],[106.6906,10.905731],[106.6908,10.90599],[106.691,10.906249],[106.6912,10.906508],[106.6914,10.906767],[106.6916,10.907026],[106.6918,10.907285],[106.692,10.907544],[106.6922,10.907803],[106.6924,10.908062],[106.6926,10.908321],[106.6928,10.90858],[106.693,10.908839],[106.6932,10.909098],[106.6934,10.909357],[106.6936,10.909616],[106.6938,10.909875],[106.694,10.910134],[106.6942,10.910393],[106.6944,10.910652],[106.6946,10.910911],[106.6948,10.91117],[106.695,10.911429],[106.6952,10.911688],[106.6954,10.911947],[106.6956,10.912206],[106.6958,10.912465],[106.696,10.912724],[106.6962,10.912983],[106.6964,10.913242],[106.6966,10.913501],[106.6968,10.91376],[106.697,10.914019],[106.6972,10.914278],[106.6974,10.914537],[106.6976,10.914796],[106.6978,10.915055],[106.698,10.915314],[106.6982,10.915573],[106.6984,10.915832],[106.6986,10.916091],[106.6988,10.91635],[106.699,10.916609],[106.6992,10.916868],[106.6994,10.917127],[106.6996,10.917386],[106.6998,10.917645],[106.7,10.917904],[106.7002,10.918163],[106.7004,10.918422],[106.7006,10.918681],[106.7008,10.91894],[106.701,10.919199],[106.7012,10.919458],[106.7014,10.919717],[106.7016,10.919976],[106.7018,10.920235],[106.702,10.920494],[106.7022,10.920753],[106.7024,10.921012],[106.7026,10.921271],[106.7028,10.92153],[106.703,10.921789],[106.7032,10.922048],[106.7034,10.922307],[106.7036,10.922566],[106.7038,10.922825],[106.704,10.923084],[106.7042,10.923343],[106.7044,10.923602],[106.7046,10.923861],[106.7048,10.92412],[106.705,10.924379],[106.7052,10.924638],[106.7054,10.924897],[106.7056,10.925156],[106.7058,10.925415],[106.706,10.925674],[106.7062,10.925933],[106.7064,10.926192],[106.7066,10.926451],[106.7068,10.92671],[106.707,10.926969],[106.7072,10.927228],[106.7074,10.927487],[106.7076,10.927746],[106.7078,10.928005],[106.708,10.928264],[106.7082,10.928523],[106.7084,10.928782],[106.7086,10.929041],[106.7088,10.9293],[106.709,10.929559],[106.7092,10.929818],[106.7094,10.930077],[106.7096,10.930336],[106.7098,10.930595],[106.710,10.930854],[106.7102,10.931113],[106.7104,10.931372],[106.7106,10.931631],[106.7108,10.93189],[106.711,10.932149],[106.7112,10.932408],[106.7114,10.932667],[106.7116,10.932926],[106.7118,10.933185],[106.712,10.933444],[106.7122,10.933703],[106.7124,10.933962],[106.7126,10.934221],[106.7128,10.93448],[106.713,10.934739],[106.7132,10.934998],[106.7134,10.935257],[106.71348,10.935516],[106.7132,10.935775],[106.7129,10.936034],[106.7125,10.936293],[106.712,10.936552],[106.7115,10.936811],[106.711,10.93707],[106.7105,10.937329],[106.71,10.937588],[106.7095,10.937847],[106.709,10.938106],[106.7085,10.938365],[106.708,10.938624],[106.7075,10.938883],[106.707,10.939142],[106.7065,10.939371],[106.706,10.9391],[106.7055,10.9388],[106.705,10.9385],[106.7045,10.9382],[106.704,10.9379],[106.7035,10.9376],[106.703,10.9373],[106.7025,10.937],[106.702,10.9367],[106.7015,10.9364],[106.701,10.9361],[106.7005,10.9358],[106.7,10.9355],[106.6995,10.9352],[106.699,10.9349],[106.6985,10.9346],[106.698,10.9343],[106.6975,10.934],[106.697,10.9337],[106.6965,10.9334],[106.696,10.9331],[106.6955,10.9328],[106.695,10.9325],[106.6945,10.9322],[106.694,10.9319],[106.6935,10.9316],[106.693,10.9313],[106.6925,10.931],[106.692,10.9307],[106.6915,10.9304],[106.691,10.9301],[106.6905,10.9298],[106.69,10.9295],[106.6895,10.9292],[106.689,10.9289],[106.6885,10.9286],[106.688,10.9283],[106.6875,10.928],[106.687,10.9277],[106.6865,10.9274],[106.686,10.9271],[106.6855,10.9268],[106.685,10.9265],[106.6845,10.9262],[106.684,10.9259],[106.6835,10.9256],[106.683,10.9253],[106.6825,10.925],[106.682,10.9247],[106.6815,10.9244],[106.681,10.9241],[106.6805,10.9238],[106.680266,10.9235],[106.6805,10.9232],[106.681,10.9229],[106.6815,10.9226],[106.682,10.9223],[106.6825,10.922],[106.683,10.9217],[106.6835,10.9214],[106.684,10.9211],[106.6845,10.9208],[106.685,10.9205],[106.6855,10.9202],[106.686,10.9199],[106.6865,10.9196],[106.687,10.9193],[106.6875,10.919],[106.688,10.9187],[106.6885,10.9184],[106.689,10.9181],[106.6895,10.9178],[106.69,10.9175],[106.6905,10.9172],[106.691,10.9169],[106.6915,10.9166],[106.692,10.9163],[106.6925,10.916],[106.693,10.9157],[106.6935,10.9154],[106.694,10.9151],[106.6945,10.9148],[106.695,10.9145],[106.6955,10.9142],[106.696,10.9139],[106.6965,10.9136],[106.697,10.9133],[106.6975,10.913],[106.698,10.9127],[106.6985,10.9124],[106.699,10.9121],[106.6995,10.9118],[106.7,10.9115],[106.7005,10.9112],[106.701,10.9109],[106.7015,10.9106],[106.702,10.9103],[106.7025,10.91],[106.703,10.9097],[106.7035,10.9094],[106.704,10.9091],[106.7045,10.9088],[106.705,10.9085],[106.7055,10.9082],[106.706,10.9079],[106.7065,10.9076],[106.707,10.9073],[106.7075,10.907],[106.708,10.9067],[106.7085,10.9064],[106.709,10.9061],[106.7095,10.9058],[106.71,10.9055],[106.7105,10.9052],[106.711,10.9049],[106.7115,10.9046],[106.712,10.9043],[106.7125,10.904],[106.713,10.9037],[106.71348,10.9034],[106.7132,10.9031],[106.7129,10.9028],[106.7125,10.9025],[106.712,10.9022],[106.7115,10.9019],[106.711,10.9016],[106.7105,10.9013],[106.71,10.901],[106.7095,10.9007],[106.709,10.9004],[106.7085,10.9001],[106.708,10.8998],[106.7075,10.8995],[106.707,10.8992],[106.7065,10.8989],[106.706,10.8986],[106.7055,10.8983],[106.705,10.898],[106.7045,10.8977],[106.704,10.8974],[106.7035,10.8971],[106.703,10.8968],[106.7025,10.8965],[106.702,10.8962],[106.7015,10.8959],[106.701,10.8956],[106.7005,10.8953],[106.7,10.895],[106.6995,10.8947],[106.699,10.8944],[106.6985,10.8941],[106.698,10.8938],[106.6975,10.8935],[106.697,10.8932],[106.6965,10.8929],[106.696,10.8926],[106.6955,10.8923],[106.695,10.892],[106.6945,10.8917],[106.694,10.8914],[106.6935,10.8911],[106.693,10.8908],[106.6925,10.8905],[106.692,10.8902],[106.6915,10.8899],[106.691,10.8896],[106.6905,10.8893],[106.69,10.889],[106.6895,10.8887],[106.689,10.8884],[106.6885,10.8881],[106.688,10.8878],[106.6875,10.8875],[106.687,10.8872],[106.6865,10.8869],[106.686,10.8866],[106.6855,10.8863],[106.685,10.886],[106.6845,10.8857],[106.684,10.8854],[106.6835,10.8851],[106.683,10.8848],[106.6825,10.8845],[106.682,10.8842],[106.6815,10.8839],[106.681,10.8836],[106.6805,10.8833],[106.680266,10.883],[106.6805,10.8827],[106.681,10.8824],[106.6815,10.8821],[106.682,10.8818],[106.6825,10.8815],[106.683,10.8812],[106.6835,10.8809],[106.684,10.8806],[106.6845,10.8803],[106.685,10.88],[106.6855,10.8797],[106.686,10.8794],[106.6865,10.8791],[106.687,10.8788],[106.6875,10.8785],[106.688,10.8782],[106.6885,10.8779],[106.689,10.8776],[106.6895,10.8773],[106.69,10.877],[106.6905,10.8767],[106.691,10.8764],[106.6915,10.8761],[106.692,10.8758],[106.6925,10.8755],[106.693,10.8752],[106.6935,10.8749],[106.694,10.8746],[106.6945,10.8743],[106.695,10.874],[106.6955,10.8737],[106.696076,10.874261],[106.697203,10.875131],[106.698682,10.875671],[106.700421,10.876269],[106.703047,10.877259],[106.702928,10.87745],[106.70174,10.880129],[106.701028,10.882591]]]
-  }
-};
-
-const places=[
- {id:1,name:'Đình Thần Phú Long',lat:10.895465781366008,lng:106.69561216797098,color:'#0879df',image:'assets/dinh-phu-long-1.webp',category:'Di tích lịch sử – văn hóa cấp quốc gia',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Đình Phú Long hình thành khoảng năm 1842 dưới triều vua Thiệu Trị. Năm 1852, đình được vua Tự Đức ban sắc phong Thành Hoàng Bổn Cảnh.',value:'Đình Phú Long là công trình kiến trúc nghệ thuật tôn giáo đặc sắc, đồng thời là chứng nhân lịch sử gắn bó với vùng đất Lái Thiêu qua hai cuộc kháng chiến giải phóng dân tộc. Đình được xếp hạng Di tích Lịch sử – Văn hóa cấp quốc gia năm 2001.',url:'https://www.google.com/maps/dir/?api=1&destination=10.895465781366008,106.69561216797098'},
- {id:2,name:'Xưởng làm heo đất',lat:10.893462478277916,lng:106.70096044555588,color:'#ef8b18',image:'assets/xuong-heo-dat.jpg',category:'Làng nghề – Trải nghiệm',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Không gian giới thiệu nghề làm heo đất – sản phẩm thủ công gắn với đời sống và ký ức của nhiều thế hệ. Du khách có thể tìm hiểu các công đoạn tạo hình, phơi, nung và hoàn thiện sản phẩm.',value:'Góp phần gìn giữ kỹ thuật thủ công, giới thiệu sự khéo léo của người thợ và quảng bá sản phẩm truyền thống địa phương.',url:'https://www.google.com/maps/dir/?api=1&destination=10.893462478277916,106.70096044555588'},
- {id:3,name:'Vườn Nhà Gốm',lat:10.903313308195436,lng:106.69616121763619,color:'#159447',image:'assets/vuon-nha-gom.jpg',category:'Văn hóa – Trải nghiệm',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Không gian gắn với nghệ thuật gốm và các sản phẩm thủ công, giới thiệu vẻ đẹp của chất liệu đất, men và nghệ thuật tạo hình gốm.',value:'Tạo điểm kết nối giữa du khách với nghề gốm, góp phần giới thiệu giá trị thủ công và bản sắc văn hóa địa phương.',url:'https://www.google.com/maps/dir/?api=1&destination=10.903313308195436,106.69616121763619'},
- {id:4,name:'Chùa Bà',lat:10.903887754235756,lng:106.69738158979624,color:'#873bb6',image:'assets/chua-ba.jpg',category:'Tôn giáo – Tín ngưỡng',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Địa điểm sinh hoạt tín ngưỡng gắn với cộng đồng người Hoa và đời sống văn hóa tâm linh tại Lái Thiêu.',value:'Không gian lưu giữ tập quán tín ngưỡng, kiến trúc và sinh hoạt văn hóa cộng đồng qua nhiều thế hệ.',url:'https://www.google.com/maps/dir/?api=1&destination=10.903887754235756,106.69738158979624'},
- {id:5,name:'Đền Bình Nhâm',lat:10.91953244133999,lng:106.69426682216961,color:'#d92727',image:'assets/den-binh-nham.jpg',category:'Di tích – Tín ngưỡng',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Đền Bình Nhâm gắn với sự kiện thành lập Chi bộ Đảng Cộng sản Bình Nhâm vào tháng 8 năm 1930 – một trong những chi bộ Đảng đầu tiên của tỉnh Thủ Dầu Một trước đây.',value:'Địa chỉ giáo dục truyền thống cách mạng, tưởng niệm các anh hùng liệt sĩ và Mẹ Việt Nam anh hùng; được xếp hạng di tích lịch sử – văn hóa năm 2013.',url:'https://www.google.com/maps/dir/?api=1&destination=10.91953244133999,106.69426682216961'}
+"use strict";
+const WEBSITE_URL="https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu";
+document.getElementById("websiteLink").href=WEBSITE_URL;
+document.getElementById("qrLink").href=WEBSITE_URL;
+document.getElementById("qrImage").src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=4&data="+encodeURIComponent(WEBSITE_URL);
+const WARD_BOUNDARY = {"type":"FeatureCollection","name":"ranh_gioi_phuong_lai_thieu","bbox":[106.68026,10.873507,106.71348,10.939371],"features":[{"bbox":[106.68026,10.873507,106.71348,10.939371],"geometry":{"coordinates":[[[[106.701028,10.882591],[106.70174,10.880129],[106.701856,10.879862],[106.7025,10.878392],[106.702928,10.87745],[106.703047,10.877259],[106.700421,10.876269],[106.698682,10.875671],[106.69804,10.875431],[106.697203,10.875131],[106.696076,10.874261],[106.694945,10.873507],[106.69467,10.873922],[106.694632,10.87398],[106.694631,10.873981],[106.694631,10.873981],[106.693822,10.874944],[106.693808,10.87497],[106.6938,10.874985],[106.693788,10.875006],[106.69378,10.875016],[106.693769,10.875026],[106.693755,10.875039],[106.693737,10.875057],[106.69371,10.875087],[106.69367,10.875133],[106.693608,10.87521],[106.693523,10.87532],[106.693434,10.875437],[106.693416,10.875461],[106.693361,10.875533],[106.693309,10.875608],[106.693288,10.875638],[106.69326,10.875677],[106.693207,10.875748],[106.693166,10.875801],[106.693142,10.875833],[106.693117,10.875865],[106.693072,10.875919],[106.693064,10.875929],[106.693013,10.87599],[106.692955,10.876059],[106.692897,10.876129],[106.692888,10.876139],[106.692833,10.876202],[106.692781,10.876262],[106.692744,10.876306],[106.692706,10.876352],[106.692653,10.876417],[106.692583,10.876504],[106.692503,10.876601],[106.692431,10.87669],[106.692361,10.876776],[106.692292,10.876862],[106.692244,10.876924],[106.692212,10.876966],[106.692181,10.877009],[106.692145,10.877058],[106.692106,10.877111],[106.692058,10.877175],[106.692004,10.877245],[106.691955,10.877304],[106.691909,10.877362],[106.691864,10.87742],[106.691834,10.877462],[106.691815,10.877487],[106.691802,10.877505],[106.691793,10.877518],[106.691783,10.87753],[106.691783,10.87753],[106.691769,10.877547],[106.691751,10.877574],[106.69173,10.877611],[106.691712,10.877647],[106.691702,10.877668],[106.691695,10.87768],[106.691685,10.877691],[106.691678,10.877711],[106.691672,10.877764],[106.691641,10.877843],[106.691574,10.877887],[106.691519,10.877906],[106.691483,10.877933],[106.691446,10.87797],[106.691406,10.878009],[106.691365,10.878049],[106.691326,10.878087],[106.691297,10.878117],[106.691283,10.878134],[106.691276,10.878146],[106.691263,10.878167],[106.691235,10.87821],[106.691188,10.878276],[106.691116,10.878371],[106.691027,10.878489],[106.690934,10.87861],[106.690845,10.878728],[106.690778,10.878817],[106.690739,10.878868],[106.690704,10.878915],[106.690651,10.878986],[106.690593,10.879068],[106.690534,10.879151],[106.690482,10.879222],[106.690446,10.879268],[106.690411,10.879312],[106.690385,10.879345],[106.690364,10.87937],[106.690322,10.879419],[106.690317,10.879424],[106.690295,10.879448],[106.690276,10.879466],[106.69026,10.879487],[106.69024,10.87952],[106.690215,10.879566],[106.690184,10.879619],[106.690152,10.879667],[106.690125,10.879708],[106.690103,10.879746],[106.690082,10.879781],[106.690063,10.879812],[106.690046,10.879841],[106.690031,10.879867],[106.690019,10.879891],[106.690008,10.879916],[106.689993,10.87995],[106.689971,10.880007],[106.689943,10.880075],[106.689914,10.880132],[106.689887,10.880172],[106.689863,10.880205],[106.689842,10.880237],[106.689824,10.880266],[106.689812,10.88029],[106.689801,10.88031],[106.689784,10.880339],[106.689757,10.880383],[106.689727,10.880432],[106.689722,10.88044],[106.689703,10.880475],[106.689683,10.880512],[106.689662,10.880553],[106.689641,10.880598],[106.689624,10.880633],[106.689618,10.880644],[106.689589,10.880698],[106.68956,10.880752],[106.689531,10.880799],[106.689507,10.880837],[106.68949,10.880864],[106.689478,10.880882],[106.689468,10.8809],[106.689457,10.880919],[106.689444,10.880939],[106.689427,10.880965],[106.689407,10.881005],[106.689387,10.88106],[106.689371,10.881122],[106.68936,10.881172],[106.689354,10.8812],[106.689346,10.881222],[106.689331,10.881257],[106.689312,10.8813],[106.689291,10.881347],[106.68927,10.881396],[106.68925,10.881444],[106.689229,10.881498],[106.689214,10.881538],[106.689205,10.88156],[106.689186,10.881612],[106.689169,10.881659],[106.68915,10.881713],[106.689137,10.881751],[106.689131,10.881772],[106.689126,10.88179],[106.689123,10.881809],[106.68912,10.881832],[106.689115,10.881857],[106.689106,10.881889],[106.689092,10.881935],[106.689077,10.881986],[106.689066,10.882031],[106.689057,10.882074],[106.68905,10.882113],[106.689044,10.882151],[106.689035,10.882192],[106.689027,10.882229],[106.68902,10.882257],[106.689013,10.882272],[106.689006,10.882281],[106.688999,10.882288],[106.688993,10.882301],[106.688983,10.882336],[106.688966,10.882403],[106.68895,10.88247],[106.688942,10.882507],[106.688939,10.882534],[106.688934,10.882576],[106.68893,10.882635],[106.688925,10.882695],[106.688919,10.88275],[106.688918,10.882757],[106.688914,10.882796],[106.68891,10.882837],[106.688905,10.882884],[106.688899,10.882936],[106.688893,10.882984],[106.688889,10.883026],[106.688884,10.883064],[106.688878,10.883101],[106.688875,10.883136],[106.688873,10.883165],[106.688872,10.883188],[106.688872,10.88321],[106.688871,10.883233],[106.688869,10.883268],[106.688866,10.883329],[106.688864,10.883424],[106.688865,10.883536],[106.688865,10.88361],[106.688864,10.883649],[106.688864,10.883685],[106.688866,10.883754],[106.68887,10.88385],[106.688872,10.883877],[106.688873,10.883913],[106.688876,10.883939],[106.68888,10.883962],[106.688887,10.884012],[106.688899,10.884089],[106.688913,10.884157],[106.688926,10.884209],[106.688937,10.884262],[106.688949,10.884339],[106.688965,10.884441],[106.68898,10.884534],[106.688991,10.884603],[106.689003,10.88467],[106.689007,10.884695],[106.689019,10.884754],[106.689039,10.884855],[106.689059,10.884959],[106.689076,10.885041],[106.689089,10.885095],[106.689097,10.885126],[106.689104,10.88515],[106.689115,10.885199],[106.689132,10.885286],[106.689153,10.885381],[106.689171,10.885457],[106.689179,10.88549],[106.689183,10.885506],[106.689194,10.885543],[106.689205,10.885583],[106.689219,10.885625],[106.689234,10.885667],[106.689252,10.885712],[106.689271,10.885756],[106.689288,10.885797],[106.689305,10.885833],[106.689327,10.88588],[106.689357,10.885941],[106.689385,10.885993],[106.689401,10.886023],[106.689404,10.886029],[106.689412,10.886045],[106.689444,10.886106],[106.689467,10.88615],[106.689481,10.886174],[106.689496,10.886198],[106.689514,10.886229],[106.689531,10.886264],[106.689546,10.886298],[106.689557,10.886325],[106.689563,10.886343],[106.689567,10.886353],[106.689571,10.886364],[106.68958,10.886382],[106.689596,10.88642],[106.689624,10.886486],[106.689659,10.886563],[106.689696,10.886633],[106.689737,10.886705],[106.689778,10.886777],[106.689812,10.886839],[106.689843,10.886897],[106.689873,10.886948],[106.689907,10.887001],[106.689939,10.88705],[106.689959,10.887079],[106.689971,10.887098],[106.68998,10.887114],[106.689991,10.887129],[106.690007,10.887151],[106.690032,10.887193],[106.690067,10.887252],[106.690103,10.887313],[106.690133,10.887362],[106.690171,10.887422],[106.690214,10.887487],[106.690226,10.887505],[106.690276,10.887583],[106.690312,10.887643],[106.690339,10.887697],[106.690359,10.887746],[106.690372,10.887787],[106.690386,10.887823],[106.690414,10.887875],[106.690456,10.887944],[106.690485,10.887991],[106.690502,10.888017],[106.690526,10.88805],[106.690564,10.888097],[106.690606,10.888145],[106.690643,10.888183],[106.690669,10.888207],[106.690683,10.888219],[106.690691,10.888227],[106.6907,10.888237],[106.690713,10.888253],[106.69073,10.888274],[106.690749,10.888295],[106.690767,10.888312],[106.690782,10.888329],[106.690794,10.888347],[106.690803,10.888361],[106.690815,10.888372],[106.690836,10.888388],[106.690855,10.888405],[106.690883,10.888431],[106.690964,10.888518],[106.691044,10.888607],[106.691087,10.888652],[106.691108,10.88867],[106.691124,10.888683],[106.691141,10.888696],[106.691156,10.888709],[106.691168,10.888721],[106.691178,10.888731],[106.691189,10.888739],[106.691204,10.888748],[106.691221,10.888761],[106.691239,10.888781],[106.691256,10.888808],[106.691276,10.888839],[106.691297,10.888871],[106.691316,10.888898],[106.691329,10.88892],[106.691336,10.888936],[106.691343,10.888953],[106.691352,10.888975],[106.691364,10.889001],[106.691377,10.889029],[106.6914,10.889072],[106.691435,10.889136],[106.691472,10.889201],[106.691499,10.889247],[106.691505,10.889258],[106.691526,10.889293],[106.691526,10.889294],[106.691563,10.889359],[106.691597,10.889423],[106.691618,10.889461],[106.691634,10.88949],[106.691662,10.889535],[106.691704,10.889601],[106.691756,10.889679],[106.691825,10.889777],[106.6919,10.889888],[106.691962,10.889981],[106.691992,10.890031],[106.691999,10.890045],[106.692008,10.890076],[106.692012,10.890082],[106.692017,10.890089],[106.692022,10.890096],[106.692026,10.890102],[106.69203,10.890107],[106.692034,10.890113],[106.692039,10.890119],[106.692041,10.890122],[106.692046,10.890132],[106.692055,10.890158],[106.692059,10.890167],[106.692082,10.890238],[106.692092,10.890269],[106.692106,10.890309],[106.69212,10.890347],[106.692128,10.890362],[106.692134,10.890371],[106.692139,10.890377],[106.692141,10.890381],[106.692142,10.890382],[106.692142,10.890383],[106.692144,10.890386],[106.692154,10.890402],[106.692181,10.890445],[106.692221,10.890512],[106.692266,10.890586],[106.692315,10.890669],[106.69236,10.890749],[106.692392,10.89081],[106.692423,10.890868],[106.69246,10.890935],[106.692499,10.891002],[106.69255,10.891095],[106.692613,10.891213],[106.69266,10.891304],[106.692694,10.891373],[106.692744,10.891471],[106.692801,10.891583],[106.692809,10.891597],[106.692858,10.891696],[106.692889,10.891758],[106.692916,10.89181],[106.692949,10.891861],[106.692986,10.891912],[106.693024,10.891961],[106.693033,10.891973],[106.693058,10.892006],[106.693085,10.892046],[106.693111,10.892088],[106.693135,10.892128],[106.693152,10.892156],[106.693164,10.892178],[106.693178,10.892204],[106.693203,10.89225],[106.693244,10.892328],[106.693257,10.892351],[106.693294,10.892419],[106.693344,10.89251],[106.693388,10.892593],[106.693421,10.892656],[106.693422,10.892657],[106.69345,10.89271],[106.693476,10.892758],[106.693497,10.892799],[106.693511,10.892826],[106.69352,10.892848],[106.693532,10.892876],[106.69355,10.892914],[106.693574,10.892964],[106.693605,10.893025],[106.693636,10.893085],[106.693638,10.893089],[106.693661,10.893132],[106.693679,10.893164],[106.693703,10.893208],[106.693737,10.893279],[106.693776,10.89336],[106.693815,10.89344],[106.693845,10.893503],[106.693866,10.893546],[106.69388,10.893575],[106.693893,10.893603],[106.693908,10.893634],[106.693922,10.893665],[106.693944,10.893715],[106.693972,10.893785],[106.693981,10.893808],[106.693994,10.893842],[106.694016,10.8939],[106.694043,10.893978],[106.694045,10.893983],[106.694067,10.894048],[106.694091,10.894107],[106.694114,10.894155],[106.694128,10.894183],[106.694137,10.894205],[106.694151,10.894239],[106.694167,10.894282],[106.694179,10.894315],[106.694188,10.894341],[106.694195,10.894369],[106.694198,10.894379],[106.694214,10.894442],[106.694234,10.894516],[106.694235,10.894523],[106.69425,10.894582],[106.694261,10.894627],[106.694269,10.894663],[106.694279,10.894702],[106.694287,10.894737],[106.694291,10.894761],[106.694294,10.894778],[106.694299,10.8948],[106.694304,10.894836],[106.694313,10.8949],[106.694316,10.89492],[106.694326,10.894982],[106.694333,10.895046],[106.694335,10.895089],[106.694337,10.895125],[106.694341,10.895161],[106.694347,10.895204],[106.694357,10.895263],[106.694369,10.895338],[106.694382,10.895414],[106.694392,10.895474],[106.694398,10.895536],[106.694403,10.895614],[106.694409,10.895695],[106.694415,10.895784],[106.694419,10.895858],[106.694422,10.895911],[106.694423,10.895958],[106.694422,10.896],[106.694419,10.896046],[106.694417,10.896099],[106.694417,10.896156],[106.69442,10.896218],[106.694421,10.896291],[106.694419,10.896392],[106.694413,10.89651],[106.694408,10.896596],[106.694407,10.89666],[106.694407,10.896741],[106.694405,10.896852],[106.694401,10.896967],[106.694401,10.896967],[106.694398,10.89703],[106.694397,10.897052],[106.694395,10.897072],[106.694387,10.897114],[106.694376,10.897177],[106.694368,10.897224],[106.694362,10.897259],[106.694352,10.897313],[106.694338,10.897386],[106.694324,10.897449],[106.694311,10.897505],[106.694294,10.897575],[106.694275,10.897652],[106.694262,10.897708],[106.694249,10.897766],[106.69423,10.897855],[106.694214,10.897941],[106.694204,10.898003],[106.694196,10.898062],[106.694186,10.898141],[106.694176,10.898226],[106.694169,10.898306],[106.694162,10.89838],[106.694157,10.898435],[106.694154,10.898466],[106.694154,10.898482],[106.694154,10.898484],[106.694154,10.8985],[106.694154,10.898513],[106.694154,10.898524],[106.694153,10.898531],[106.694152,10.898534],[106.694152,10.898536],[106.694152,10.898538],[106.694152,10.89854],[106.694151,10.898542],[106.694151,10.898546],[106.694149,10.898555],[106.694149,10.898556],[106.694144,10.898583],[106.694138,10.898635],[106.69413,10.898718],[106.69412,10.898801],[106.694108,10.898856],[106.694093,10.898896],[106.694075,10.898944],[106.694049,10.899003],[106.694017,10.899064],[106.693986,10.899125],[106.693962,10.899192],[106.693944,10.899258],[106.693928,10.899323],[106.69391,10.899394],[106.693891,10.89947],[106.693872,10.899547],[106.693853,10.899621],[106.693834,10.899689],[106.693815,10.899758],[106.693797,10.899828],[106.693781,10.899897],[106.693767,10.899961],[106.693757,10.900009],[106.693752,10.90004],[106.69375,10.90007],[106.693744,10.900115],[106.693731,10.900183],[106.693723,10.900222],[106.693715,10.900264],[106.693701,10.900345],[106.69369,10.900411],[106.69368,10.900457],[106.693668,10.900504],[106.693655,10.900561],[106.693644,10.900612],[106.693633,10.900664],[106.693621,10.900722],[106.693611,10.900775],[106.693599,10.900835],[106.693582,10.900915],[106.693569,10.900991],[106.693556,10.901068],[106.69354,10.901155],[106.693527,10.901233],[106.693513,10.901305],[106.693492,10.901383],[106.693465,10.90146],[106.693443,10.901524],[106.69342,10.901586],[106.693391,10.901659],[106.693365,10.901726],[106.693344,10.901784],[106.693325,10.901841],[106.693306,10.901909],[106.693289,10.901989],[106.693276,10.90206],[106.69327,10.902096],[106.693267,10.902111],[106.693265,10.902123],[106.693263,10.902134],[106.693262,10.902146],[106.693256,10.902172],[106.693245,10.902229],[106.693232,10.902308],[106.693217,10.902385],[106.693201,10.90245],[106.693186,10.902502],[106.693175,10.902539],[106.693161,10.902588],[106.69314,10.902665],[106.69312,10.902748],[106.693099,10.902835],[106.693073,10.902929],[106.693051,10.903003],[106.693048,10.903014],[106.693027,10.903079],[106.693009,10.90313],[106.692988,10.903192],[106.692964,10.903285],[106.692942,10.903383],[106.692929,10.903456],[106.69292,10.903499],[106.692909,10.903535],[106.692897,10.903578],[106.692885,10.903621],[106.692866,10.903678],[106.692841,10.903744],[106.692818,10.903798],[106.692806,10.903829],[106.6928,10.903847],[106.692794,10.903864],[106.692789,10.903881],[106.692783,10.903897],[106.69278,10.903911],[106.692779,10.903924],[106.69278,10.903938],[106.692781,10.903951],[106.692783,10.903961],[106.692794,10.904017],[106.692791,10.904103],[106.692769,10.904134],[106.692746,10.904165],[106.692707,10.904191],[106.6927,10.904198],[106.692692,10.904207],[106.692685,10.904222],[106.692678,10.904237],[106.69267,10.904264],[106.692669,10.904268],[106.692658,10.90431],[106.692658,10.904311],[106.692639,10.904374],[106.692613,10.904458],[106.692576,10.904563],[106.692531,10.904675],[106.692489,10.904779],[106.692456,10.904869],[106.692433,10.904942],[106.692416,10.904993],[106.692404,10.905025],[106.692395,10.905045],[106.69238,10.905078],[106.692352,10.90514],[106.692319,10.905217],[106.692307,10.905246],[106.692289,10.905289],[106.69226,10.905355],[106.692229,10.905422],[106.692194,10.905493],[106.692162,10.905569],[106.692133,10.90565],[106.692112,10.905718],[106.692102,10.905755],[106.692098,10.905776],[106.692091,10.905801],[106.69208,10.905835],[106.692068,10.905878],[106.692065,10.90589],[106.692054,10.90593],[106.692039,10.905986],[106.692022,10.906043],[106.692002,10.906098],[106.691981,10.906153],[106.69196,10.906204],[106.691942,10.906247],[106.69193,10.906277],[106.691921,10.906299],[106.691914,10.906317],[106.691909,10.906331],[106.691905,10.906345],[106.691898,10.906368],[106.69189,10.906402],[106.691879,10.906444],[106.691864,10.906487],[106.691855,10.906508],[106.691848,10.906525],[106.69183,10.90656],[106.691811,10.906602],[106.691793,10.906646],[106.691779,10.906676],[106.691768,10.906694],[106.691761,10.906705],[106.691756,10.906718],[106.691746,10.906745],[106.691729,10.906796],[106.691704,10.906868],[106.691667,10.906973],[106.691614,10.907125],[106.691551,10.907302],[106.691489,10.907476],[106.691438,10.907618],[106.691402,10.90771],[106.691373,10.907778],[106.691356,10.907819],[106.691346,10.907841],[106.691319,10.9079],[106.691296,10.907947],[106.691283,10.907972],[106.691281,10.907976],[106.691261,10.908014],[106.69126,10.908032],[106.691257,10.908096],[106.691256,10.908121],[106.691254,10.908146],[106.691249,10.908166],[106.691242,10.90819],[106.691233,10.908217],[106.691225,10.908243],[106.691217,10.908273],[106.691203,10.908314],[106.691177,10.908374],[106.691147,10.90844],[106.691118,10.908492],[106.691091,10.90853],[106.691077,10.908552],[106.69107,10.908562],[106.691056,10.908586],[106.691042,10.908611],[106.69104,10.908615],[106.691016,10.908669],[106.690984,10.908745],[106.690952,10.908824],[106.690922,10.908901],[106.690897,10.908968],[106.690868,10.909044],[106.690828,10.909155],[106.690785,10.909284],[106.690784,10.909286],[106.690754,10.909395],[106.690738,10.909466],[106.690731,10.9095],[106.690728,10.909515],[106.690722,10.909535],[106.690704,10.909587],[106.690676,10.909666],[106.690657,10.909718],[106.690646,10.909743],[106.69063,10.909778],[106.690606,10.90983],[106.690581,10.909874],[106.690552,10.909924],[106.690518,10.909989],[106.690492,10.910041],[106.690472,10.910072],[106.690457,10.910099],[106.690448,10.910127],[106.690444,10.910153],[106.69044,10.910172],[106.690433,10.910194],[106.690418,10.91023],[106.690401,10.91027],[106.690386,10.910304],[106.690372,10.910335],[106.690361,10.910359],[106.690352,10.910381],[106.690341,10.910404],[106.690329,10.910432],[106.690323,10.910443],[106.690313,10.910463],[106.690291,10.910508],[106.690281,10.910531],[106.690262,10.910572],[106.690231,10.910639],[106.690209,10.910688],[106.6902,10.91071],[106.690173,10.910768],[106.690153,10.910809],[106.690135,10.910842],[106.690123,10.910864],[106.690091,10.910917],[106.690054,10.910921],[106.690044,10.910922],[106.690033,10.910924],[106.690026,10.910929],[106.690022,10.910943],[106.69002,10.910973],[106.690017,10.911005],[106.690011,10.91103],[106.690001,10.911053],[106.689993,10.911069],[106.689985,10.911091],[106.689958,10.911153],[106.689904,10.911278],[106.689847,10.911406],[106.689815,10.911476],[106.689802,10.911503],[106.689793,10.911521],[106.689784,10.91154],[106.689777,10.911557],[106.68977,10.911572],[106.689762,10.911586],[106.689758,10.911599],[106.689754,10.91161],[106.689747,10.911622],[106.689739,10.911635],[106.689733,10.911648],[106.689727,10.911663],[106.689719,10.911687],[106.689708,10.911725],[106.689697,10.911765],[106.689687,10.911799],[106.689676,10.91184],[106.689661,10.911903],[106.689642,10.911971],[106.689636,10.911988],[106.689622,10.912027],[106.689601,10.912075],[106.689581,10.912117],[106.689558,10.912162],[106.68953,10.912218],[106.689505,10.912265],[106.689499,10.912276],[106.689474,10.912323],[106.689449,10.912369],[106.689418,10.912421],[106.689393,10.912465],[106.689374,10.912499],[106.689356,10.91253],[106.689333,10.912575],[106.689293,10.912655],[106.689238,10.912767],[106.689193,10.912862],[106.689157,10.912939],[106.689111,10.913034],[106.689054,10.913146],[106.68901,10.913226],[106.68898,10.913281],[106.688954,10.913333],[106.68893,10.913384],[106.688909,10.91344],[106.688892,10.913497],[106.688878,10.913548],[106.688863,10.913596],[106.688844,10.913645],[106.688839,10.913658],[106.688821,10.913701],[106.688792,10.913767],[106.688759,10.913845],[106.688731,10.91392],[106.688714,10.91397],[106.688702,10.914004],[106.688686,10.914045],[106.688665,10.914096],[106.688634,10.914171],[106.688596,10.914262],[106.688573,10.914321],[106.688562,10.914348],[106.688551,10.914376],[106.688533,10.914421],[106.688499,10.914503],[106.688457,10.914609],[106.688426,10.914689],[106.688404,10.914745],[106.68838,10.9148],[106.688354,10.914856],[106.688325,10.914916],[106.68829,10.914988],[106.688288,10.914992],[106.68824,10.915092],[106.688189,10.915202],[106.688134,10.915319],[106.688065,10.915461],[106.687989,10.915617],[106.687921,10.91576],[106.687855,10.9159],[106.687787,10.916041],[106.687743,10.916131],[106.687735,10.916148],[106.687701,10.916215],[106.687674,10.916262],[106.687654,10.916293],[106.687651,10.916297],[106.687634,10.916321],[106.687607,10.916364],[106.687604,10.916369],[106.687561,10.916439],[106.6875,10.916538],[106.687433,10.916647],[106.687351,10.916783],[106.687259,10.916937],[106.687175,10.91707],[106.687092,10.917204],[106.687,10.917365],[106.686912,10.917523],[106.68683,10.917667],[106.686751,10.917807],[106.686671,10.917944],[106.686591,10.918075],[106.686519,10.918197],[106.686452,10.918316],[106.686394,10.918425],[106.686352,10.918514],[106.686325,10.91858],[106.686298,10.918646],[106.686264,10.918731],[106.686228,10.918827],[106.686189,10.918924],[106.686142,10.919019],[106.686135,10.91903],[106.686094,10.919101],[106.68605,10.919167],[106.686008,10.91923],[106.685962,10.919298],[106.685917,10.919364],[106.685868,10.919436],[106.685811,10.919527],[106.685758,10.919619],[106.685722,10.919692],[106.685696,10.919751],[106.685667,10.919804],[106.685632,10.919857],[106.685585,10.919917],[106.685526,10.919991],[106.685464,10.920075],[106.685415,10.92015],[106.685388,10.920204],[106.685365,10.920254],[106.685337,10.920315],[106.685321,10.920364],[106.685314,10.920402],[106.685301,10.920439],[106.685297,10.920448],[106.685261,10.920513],[106.685211,10.920584],[106.685184,10.920611],[106.685145,10.920651],[106.68506,10.92072],[106.684975,10.920785],[106.684906,10.920837],[106.684848,10.920879],[106.684795,10.920926],[106.68474,10.920976],[106.684682,10.921024],[106.684626,10.921076],[106.684572,10.92113],[106.68451,10.92119],[106.684456,10.921242],[106.6843,10.921393],[106.684279,10.921441],[106.684271,10.921461],[106.684256,10.921489],[106.684223,10.92153],[106.68416,10.921603],[106.684084,10.921701],[106.684013,10.921794],[106.683949,10.921862],[106.683884,10.921919],[106.683823,10.921972],[106.683762,10.922024],[106.68368,10.922084],[106.683579,10.922153],[106.683482,10.92222],[106.68338,10.922291],[106.683267,10.922367],[106.683164,10.922435],[106.683072,10.922492],[106.682983,10.922546],[106.682894,10.922599],[106.682807,10.922649],[106.682724,10.922694],[106.682643,10.922736],[106.682562,10.922778],[106.682481,10.922819],[106.682399,10.92286],[106.682316,10.9229],[106.682247,10.922933],[106.682205,10.922953],[106.682164,10.922974],[106.682131,10.92299],[106.682095,10.923007],[106.682008,10.923048],[106.681929,10.923084],[106.681876,10.92311],[106.681831,10.923132],[106.681772,10.923157],[106.681697,10.923183],[106.681614,10.923207],[106.681606,10.923209],[106.681542,10.923225],[106.681492,10.923236],[106.681447,10.923244],[106.681447,10.923245],[106.681391,10.923256],[106.681327,10.923272],[106.681264,10.923291],[106.681207,10.923312],[106.68115,10.923333],[106.681086,10.923354],[106.681012,10.923377],[106.680925,10.923402],[106.680829,10.923431],[106.680818,10.923435],[106.680423,10.924471],[106.68038,10.924585],[106.680354,10.924651],[106.680346,10.924679],[106.680334,10.92472],[106.680322,10.92476],[106.680314,10.924799],[106.680305,10.924837],[106.680295,10.924873],[106.680286,10.924909],[106.680277,10.924939],[106.680271,10.924965],[106.680268,10.924988],[106.680266,10.92501],[106.680264,10.925031],[106.680264,10.925037],[106.680264,10.925052],[106.680263,10.925074],[106.680262,10.925096],[106.68026,10.925124],[106.68026,10.925158],[106.680263,10.925194],[106.680266,10.925225],[106.680267,10.925232],[106.680273,10.925276],[106.680283,10.925328],[106.680295,10.925385],[106.680308,10.925444],[106.680321,10.925502],[106.680332,10.925553],[106.680339,10.925588],[106.680345,10.925614],[106.680349,10.925639],[106.680351,10.925666],[106.680353,10.925699],[106.680355,10.925739],[106.680356,10.925773],[106.680358,10.925803],[106.680363,10.925833],[106.680365,10.925859],[106.680365,10.92586],[106.680368,10.925885],[106.680375,10.925914],[106.680387,10.925943],[106.680402,10.925973],[106.680415,10.926],[106.680429,10.926027],[106.680451,10.92606],[106.680476,10.926092],[106.680504,10.926123],[106.680531,10.926154],[106.680562,10.926186],[106.680595,10.926217],[106.680636,10.926251],[106.68068,10.926286],[106.680719,10.926315],[106.680757,10.926344],[106.680799,10.926375],[106.680832,10.926399],[106.680862,10.926418],[106.6809,10.926438],[106.680945,10.926458],[106.680989,10.926477],[106.681028,10.926493],[106.681059,10.926506],[106.681088,10.926518],[106.681112,10.926529],[106.681134,10.926537],[106.681155,10.926542],[106.681175,10.926545],[106.681184,10.926547],[106.681198,10.92655],[106.68123,10.926559],[106.681262,10.926573],[106.681287,10.926585],[106.681311,10.926598],[106.68134,10.926615],[106.681371,10.926636],[106.681403,10.92666],[106.681432,10.926682],[106.681462,10.926706],[106.681495,10.926732],[106.681528,10.92676],[106.681537,10.926769],[106.681559,10.92679],[106.681589,10.926821],[106.681619,10.926853],[106.681645,10.926884],[106.681668,10.926917],[106.681688,10.926952],[106.681705,10.926987],[106.681719,10.927021],[106.681731,10.927055],[106.681741,10.927093],[106.681751,10.927142],[106.681763,10.927199],[106.681773,10.927254],[106.681784,10.927309],[106.681794,10.927368],[106.681803,10.927424],[106.681811,10.927476],[106.681819,10.927528],[106.681826,10.927581],[106.681832,10.927632],[106.681833,10.927676],[106.681833,10.927683],[106.681832,10.927712],[106.68183,10.927748],[106.681826,10.927785],[106.681818,10.927833],[106.681807,10.927892],[106.681796,10.927953],[106.681784,10.928014],[106.681772,10.92807],[106.68176,10.928123],[106.681756,10.928142],[106.681749,10.928173],[106.681736,10.928222],[106.681722,10.928269],[106.681708,10.928316],[106.681694,10.928361],[106.681681,10.928403],[106.68167,10.928439],[106.681661,10.928471],[106.681657,10.928505],[106.681656,10.928545],[106.681661,10.928581],[106.681669,10.928609],[106.681677,10.928634],[106.681683,10.928664],[106.681685,10.928703],[106.681688,10.928745],[106.681693,10.928786],[106.681699,10.928826],[106.681705,10.928867],[106.68171,10.928908],[106.681714,10.928944],[106.681717,10.928975],[106.681719,10.928984],[106.681719,10.928992],[106.681724,10.929013],[106.681731,10.92904],[106.68173,10.92904],[106.681735,10.92906],[106.68174,10.929082],[106.681746,10.929104],[106.681751,10.929126],[106.681754,10.929133],[106.681759,10.929151],[106.681771,10.929185],[106.681784,10.929226],[106.681794,10.929263],[106.681802,10.929295],[106.681814,10.929332],[106.681829,10.929375],[106.681841,10.929408],[106.681849,10.929431],[106.681857,10.929456],[106.681867,10.929487],[106.681873,10.929514],[106.68188,10.929544],[106.681891,10.929588],[106.681904,10.92964],[106.681906,10.929646],[106.681918,10.929687],[106.681934,10.929728],[106.681952,10.929762],[106.681971,10.929792],[106.681986,10.929824],[106.681997,10.929854],[106.682007,10.929882],[106.682016,10.929908],[106.682024,10.929934],[106.682028,10.929959],[106.682029,10.929967],[106.682059,10.929954],[106.682136,10.929908],[106.682266,10.929831],[106.682857,10.929477],[106.683706,10.928968],[106.683735,10.928954],[106.683808,10.929128],[106.684366,10.930458],[106.68437,10.930459],[106.684425,10.930464],[106.684508,10.930555],[106.684515,10.930549],[106.685592,10.931821],[106.685712,10.931962],[106.686167,10.932275],[106.686766,10.932706],[106.686965,10.932851],[106.687424,10.933208],[106.687946,10.933629],[106.687999,10.933667],[106.687901,10.933777],[106.687909,10.933785],[106.687958,10.93383],[106.688027,10.933881],[106.688056,10.933903],[106.688089,10.93393],[106.688099,10.933948],[106.688119,10.933981],[106.688129,10.933999],[106.688132,10.934009],[106.688125,10.934092],[106.688124,10.934102],[106.68812,10.934132],[106.688108,10.934181],[106.688101,10.934213],[106.688102,10.934224],[106.688131,10.93427],[106.688208,10.934383],[106.688309,10.934528],[106.688535,10.93456],[106.68855,10.934622],[106.688545,10.934651],[106.68854,10.934671],[106.688533,10.934714],[106.688512,10.934742],[106.688497,10.93476],[106.688489,10.93477],[106.688504,10.93479],[106.688628,10.934945],[106.688672,10.935002],[106.688788,10.935146],[106.688862,10.93524],[106.688864,10.935246],[106.688862,10.93527],[106.688832,10.935477],[106.688824,10.935532],[106.688822,10.935548],[106.6888,10.935713],[106.688811,10.935718],[106.688898,10.935732],[106.68891,10.935728],[106.689001,10.935734],[106.689106,10.935764],[106.689195,10.935789],[106.689202,10.935792],[106.689275,10.935816],[106.689275,10.935832],[106.689188,10.935967],[106.689066,10.936158],[106.689008,10.936119],[106.688925,10.936181],[106.688913,10.93619],[106.689005,10.936357],[106.689073,10.93648],[106.68922,10.936647],[106.689283,10.93672],[106.689539,10.936895],[106.68972,10.937016],[106.689775,10.937056],[106.690035,10.937234],[106.690341,10.937447],[106.690428,10.937507],[106.690476,10.93754],[106.690501,10.937557],[106.690502,10.937558],[106.690575,10.937617],[106.690673,10.937695],[106.690701,10.937717],[106.690722,10.937743],[106.690741,10.93777],[106.691193,10.93819],[106.691304,10.938291],[106.691397,10.938377],[106.691937,10.938881],[106.691939,10.938884],[106.691976,10.938921],[106.692061,10.939017],[106.692076,10.939033],[106.69211,10.939075],[106.692185,10.939175],[106.692197,10.939169],[106.692332,10.93909],[106.693463,10.938421],[106.693642,10.938316],[106.693719,10.93827],[106.693877,10.938195],[106.693943,10.938195],[106.694001,10.938213],[106.69404,10.938248],[106.694192,10.938397],[106.694233,10.938441],[106.694249,10.938458],[106.69425,10.938457],[106.694457,10.938647],[106.694587,10.938791],[106.694614,10.93882],[106.69511,10.939371],[106.695125,10.939366],[106.695531,10.939249],[106.69565,10.939215],[106.6957,10.939204],[106.695804,10.939183],[106.695962,10.939149],[106.695984,10.939142],[106.696118,10.939099],[106.696257,10.939054],[106.696447,10.938994],[106.696486,10.938982],[106.696514,10.938976],[106.696548,10.938978],[106.696591,10.938983],[106.696639,10.938974],[106.696757,10.938948],[106.696845,10.938927],[106.697001,10.938888],[106.697098,10.938864],[106.697239,10.938833],[106.697439,10.938795],[106.697455,10.938791],[106.697613,10.938758],[106.697793,10.938711],[106.697975,10.938661],[106.698017,10.938642],[106.698224,10.93859],[106.698264,10.938582],[106.698307,10.93858],[106.698317,10.938579],[106.698405,10.938545],[106.698594,10.938471],[106.698726,10.938416],[106.698806,10.938381],[106.698979,10.9383],[106.699081,10.938248],[106.699204,10.938187],[106.699284,10.938147],[106.699349,10.938112],[106.699501,10.938047],[106.700368,10.937721],[106.701385,10.937274],[106.702239,10.936913],[106.70274,10.936969],[106.70289,10.936986],[106.703016,10.93661],[106.703084,10.936405],[106.703174,10.936197],[106.703405,10.935663],[106.703489,10.935481],[106.70386,10.935617],[106.703884,10.935626],[106.704168,10.935718],[106.704192,10.935725],[106.704204,10.935685],[106.704347,10.935235],[106.704575,10.934655],[106.704587,10.934627],[106.70459,10.934619],[106.704597,10.934605],[106.704616,10.934619],[106.704929,10.934845],[106.704965,10.9348],[106.704982,10.934779],[106.705076,10.934667],[106.705302,10.934402],[106.705303,10.934401],[106.705485,10.934118],[106.705495,10.934102],[106.705466,10.934059],[106.70547,10.934054],[106.705549,10.933961],[106.705513,10.933863],[106.705209,10.933543],[106.705405,10.933413],[106.705284,10.933247],[106.705283,10.933246],[106.705269,10.933227],[106.70527,10.933226],[106.705296,10.933211],[106.705428,10.933169],[106.70549,10.933149],[106.705512,10.933142],[106.706084,10.932926],[106.706163,10.932901],[106.706193,10.932887],[106.706197,10.932886],[106.706218,10.932877],[106.706248,10.93293],[106.70631,10.933039],[106.70636,10.933128],[106.706395,10.933191],[106.706465,10.933318],[106.706518,10.933385],[106.706722,10.933599],[106.707311,10.934216],[106.707394,10.934299],[106.707763,10.934822],[106.708116,10.934621],[106.708106,10.934399],[106.708063,10.93353],[106.708168,10.932722],[106.708188,10.93272],[106.708807,10.932721],[106.709621,10.932722],[106.709672,10.932144],[106.709998,10.932145],[106.710116,10.932143],[106.710475,10.932141],[106.710768,10.932155],[106.710797,10.932158],[106.711095,10.930963],[106.711465,10.92946],[106.711667,10.928673],[106.711747,10.928396],[106.711838,10.928061],[106.711849,10.92802],[106.712172,10.926835],[106.712296,10.926381],[106.712671,10.925079],[106.712897,10.924235],[106.71295,10.924037],[106.712968,10.92397],[106.712986,10.923902],[106.713003,10.923838],[106.713185,10.923086],[106.713327,10.922493],[106.713422,10.921882],[106.713466,10.921355],[106.713471,10.921118],[106.71348,10.920705],[106.713451,10.919367],[106.713387,10.918334],[106.713316,10.916831],[106.71324,10.915547],[106.713055,10.912187],[106.713009,10.911438],[106.713006,10.911378],[106.712835,10.908547],[106.712813,10.908116],[106.712775,10.90757],[106.712728,10.906694],[106.712694,10.906126],[106.712657,10.9054],[106.71262,10.904823],[106.712596,10.904309],[106.712566,10.903846],[106.71251,10.903469],[106.712457,10.903203],[106.712333,10.90278],[106.712213,10.902401],[106.711995,10.901914],[106.711821,10.901598],[106.71169,10.901363],[106.711473,10.901053],[106.711269,10.900717],[106.71103,10.900323],[106.71078,10.899867],[106.710383,10.899241],[106.71009,10.898839],[106.709809,10.898474],[106.709013,10.897536],[106.708349,10.89674],[106.707495,10.895716],[106.706753,10.894824],[106.705574,10.893407],[106.705107,10.892864],[106.705066,10.892816],[106.705281,10.892611],[106.705304,10.892594],[106.705514,10.892439],[106.705644,10.892432],[106.705864,10.892391],[106.706086,10.892372],[106.706196,10.892298],[106.70626,10.892206],[106.706293,10.892122],[106.706342,10.891996],[106.706432,10.891704],[106.706579,10.891539],[106.706745,10.891465],[106.706929,10.891491],[106.707133,10.891636],[106.707181,10.891698],[106.707273,10.891818],[106.707366,10.891936],[106.70744,10.891972],[106.707606,10.891962],[106.707974,10.891787],[106.708774,10.891271],[106.708687,10.890979],[106.708256,10.889532],[106.707955,10.88854],[106.707663,10.887392],[106.706881,10.884132],[106.70684,10.883913],[106.705937,10.884182],[106.705642,10.88422],[106.705061,10.884242],[106.704812,10.884216],[106.704583,10.882877],[106.703837,10.883017],[106.7017,10.88375],[106.701283,10.883031],[106.701028,10.882591]]]],"type":"MultiPolygon"},"id":"diaphanhanhchinhcapxa_2025.33","properties":{"a01_tinh":"diaphanhanhchinhcaptinh_sn.49","a02_xa":"diaphanhanhchinhcapxa_2025.33","a03_ten":"Phường Lái Thiêu","a04_tentinh":"Thành phố Hồ Chí Minh","a05_truocsn":"Phường Bình Nhâm, Phường Lái Thiêu, Phường Vĩnh Phú","a06_trungtamhc":"Khu phố chợ, phường Lái Thiêu, TP Thuận An, tỉnh Bình Dương cũ","a07_dt":"15.46","a08_ds":"118852","a09_dthoai":null,"a10_web":null},"type":"Feature"}]};
+const PLACES=[
+ {id:1,name:"Đình Thần Phú Long",category:"Di tích lịch sử – văn hóa",lat:10.895465781366008,lng:106.69561216797098,color:"#087bdc",address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",info:"Đình được hình thành khoảng năm 1842 dưới triều vua Thiệu Trị. Năm 1852, đình được vua Tự Đức sắc phong Thành Hoàng Bổn Cảnh.",value:"Công trình mang giá trị lịch sử, kiến trúc và tín ngưỡng dân gian; được xếp hạng di tích lịch sử – văn hóa cấp quốc gia năm 2001.",search:"Đình Thần Phú Long, Lái Thiêu"},
+ {id:2,name:"Xưởng làm heo đất",category:"Làng nghề – Trải nghiệm",lat:10.893462478277916,lng:106.70096044555588,color:"#f39818",address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",info:"Không gian tìm hiểu nghề tạo hình heo đất truyền thống, từ khâu tạo dáng, phơi, nung đến trang trí sản phẩm.",value:"Góp phần gìn giữ nghề thủ công, giới thiệu nét sáng tạo của người thợ và tạo trải nghiệm văn hóa cho du khách.",search:"Xưởng làm heo đất, Lái Thiêu"},
+ {id:3,name:"Vườn Nhà Gốm",category:"Văn hóa – Trải nghiệm",lat:10.903313308195436,lng:106.69616121763619,color:"#2c9b5b",address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",info:"Không gian giới thiệu các sản phẩm gốm và nét đặc trưng của văn hóa gốm Lái Thiêu.",value:"Tôn vinh nghề gốm truyền thống, kết nối di sản thủ công với hoạt động tham quan và trải nghiệm.",search:"Vườn Nhà Gốm, Lái Thiêu"},
+ {id:4,name:"Chùa Bà",category:"Tôn giáo – Tín ngưỡng",lat:10.903887754235756,lng:106.69738158979624,color:"#8a4bb5",address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",info:"Địa điểm sinh hoạt tín ngưỡng gắn với tục thờ Thiên Hậu và đời sống văn hóa của cộng đồng cư dân địa phương.",value:"Là không gian văn hóa – tâm linh có ý nghĩa trong đời sống cộng đồng và góp phần tạo nên bản sắc văn hóa Lái Thiêu.",search:"Chùa Bà, Lái Thiêu"},
+ {id:5,name:"Đền Bình Nhâm",category:"Di tích lịch sử – văn hóa",lat:10.91953244133999,lng:106.69426682216961,color:"#d52b35",address:"Phường Lái Thiêu, Thành phố Hồ Chí Minh",info:"Đây là địa chỉ gắn với sự kiện thành lập Chi bộ Đảng Cộng sản Bình Nhâm vào tháng 8 năm 1930 – một trong những chi bộ Đảng đầu tiên của tỉnh Thủ Dầu Một trước đây.",value:"Địa chỉ giáo dục truyền thống cách mạng, tưởng niệm các anh hùng liệt sĩ và Bà mẹ Việt Nam anh hùng; được công nhận di tích lịch sử – văn hóa cấp tỉnh năm 2013.",search:"Đền Bình Nhâm, Lái Thiêu"}
 ];
-
-const map=L.map('map',{zoomControl:true,scrollWheelZoom:true});
-
-const base={
- street:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
- sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}),
- terrain:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap'})
+const map=L.map("map",{zoomControl:true,scrollWheelZoom:true});
+const baseLayers={
+ street:L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,attribution:"© OpenStreetMap"}),
+ sat:L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Tiles © Esri"}),
+ terrain:L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:"© OpenTopoMap"})
 };
-
-base.sat.addTo(map);
-
-L.control.scale({
- position:'bottomleft',
- metric:true,
- imperial:false
-}).addTo(map);
-
-const boundary=L.geoJSON(WARD_BOUNDARY,{
- style:{
-  color:'#ffdf22',
-  weight:4,
-  opacity:1,
-  fillColor:'#ffdf22',
-  fillOpacity:.035,
-  lineJoin:'round'
- },
- interactive:false
-}).addTo(map);
-
-map.fitBounds(boundary.getBounds(),{padding:[22,22]});
-
-document.getElementById('mapStatus').textContent=
-'Ranh giới phường Lái Thiêu';
-
-function setBase(type){
- Object.values(base).forEach(layer=>map.removeLayer(layer));
- base[type].addTo(map);
-
- document.querySelectorAll('.map-top button')
- .forEach(b=>b.classList.remove('active'));
-
- document.getElementById(
-  type==='sat'?'satBtn':
-  type==='street'?'streetBtn':'terrainBtn'
- ).classList.add('active');
-
- boundary.bringToFront();
-}
-
-function pinIcon(p){
- const html=`
-  <div class="photo-marker" style="--pin:${p.color}">
-   <div class="circle">
-    <img src="${p.image}" alt="${p.name}"
-     onerror="this.remove();this.parentElement.textContent='${p.id}'">
-   </div>
-   <span class="number">${p.id}</span>
-  </div>
-  <div class="marker-label" style="background:${p.color}">
-   ${p.name}
-  </div>`;
-
- return L.divIcon({
-  className:'site-marker',
-  html:html,
-  iconSize:[110,90],
-  iconAnchor:[55,76]
- });
-}
-
-const clusters=L.markerClusterGroup({
- maxClusterRadius:38,
- disableClusteringAtZoom:17,
- spiderfyOnMaxZoom:true,
- showCoverageOnHover:false,
- zoomToBoundsOnClick:true,
- spiderfyDistanceMultiplier:1.8
-}).addTo(map);
-
-places.forEach(p=>{
- const marker=L.marker(
-  [p.lat,p.lng],
-  {icon:pinIcon(p),title:p.name}
- );
-
- marker.on('click',()=>showPlace(p));
- marker.bindTooltip(p.name,{direction:'top',sticky:true});
- clusters.addLayer(marker);
-});
-
-function showPlace(p){
- const panel=document.getElementById('infoPanel');
- panel.classList.add('selected');
-
- document.getElementById('placeTitle').textContent=p.name;
-
- document.getElementById('placePills').innerHTML=`
-  <span class="pill">${p.category}</span>
-  <span class="pill blue">Du lịch Lái Thiêu</span>`;
-
- document.getElementById('placeDetails').innerHTML=`
-  <p class="info-row">
-   <span class="ico">📍</span>
-   <b>Địa chỉ:</b> ${p.address}
-  </p>
-  <p class="info-row">
-   <span class="ico">▤</span>
-   <b>Thông tin:</b> ${p.info}
-  </p>
-  <p class="info-row">
-   <span class="ico">✦</span>
-   <b>Giá trị:</b> ${p.value}
-  </p>`;
-
- document.getElementById('directionsBtn').href=p.url;
-
- map.flyTo([p.lat,p.lng],17,{duration:.65});
-}
-
+baseLayers.sat.addTo(map);
+const boundary=L.geoJSON(WARD_BOUNDARY,{style:()=>({color:"#ffdf16",weight:4,opacity:1,fillColor:"#ffdf16",fillOpacity:.035,lineJoin:"round"}),interactive:false}).addTo(map);
+const markers=[];
+function pinIcon(place){return L.divIcon({className:"",html:`<div class="photoPin" style="--pin:${place.color}"><div class="circle" style="background:${place.color}">${place.id}</div><div class="number">${place.id}</div><div class="name" style="background:${place.color}">${place.name}</div></div>`,iconSize:[100,80],iconAnchor:[50,52]});}
 function showIntro(){
- document.getElementById('infoPanel').classList.remove('selected');
-
- document.getElementById('placeTitle').textContent=
- 'Khám phá phường Lái Thiêu';
-
- document.getElementById('placePills').innerHTML=
- '<span class="pill blue">Du lịch · Văn hóa · Làng nghề</span>';
-
- document.getElementById('placeDetails').innerHTML=`
-  <p class="info-row">
-   <span class="ico">📍</span>
-   <b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.
-  </p>
-  <p class="info-row">
-   <span class="ico">▤</span>
-   <b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa,
-   cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.
-  </p>
-  <p class="info-row">
-   <span class="ico">✦</span>
-   <b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.
-  </p>`;
-
- document.getElementById('directionsBtn').href=
- 'https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh';
+ const panel=document.getElementById("infoPanel");panel.classList.remove("selected");
+ document.getElementById("panelTitle").textContent="Khám phá phường Lái Thiêu";
+ document.getElementById("categoryPill").textContent="Du lịch · Văn hóa · Làng nghề";
+ document.getElementById("heroImage").removeAttribute("src");
+ document.getElementById("detailRows").innerHTML='<p>📍 <b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.</p><p>▤ <b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa, cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.</p><p>✦ <b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.</p>';
+ document.getElementById("directionsBtn").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Phường Lái Thiêu, Thành phố Hồ Chí Minh");
+ document.getElementById("introBand").style.display="flex";
 }
-
-window.addEventListener('resize',()=>map.invalidateSize());
-setTimeout(()=>map.invalidateSize(),250);
+function showPlace(place){
+ const panel=document.getElementById("infoPanel");panel.classList.add("selected");
+ document.getElementById("panelTitle").textContent=place.name;
+ document.getElementById("categoryPill").textContent=place.category;
+ document.getElementById("detailRows").innerHTML=`<p>📍 <b>Địa chỉ:</b> ${place.address}</p><p>▤ <b>Thông tin:</b> ${place.info}</p><p>✦ <b>Giá trị:</b> ${place.value}</p>`;
+ document.getElementById("directionsBtn").href="https://www.google.com/maps/dir/?api=1&destination="+place.lat+","+place.lng;
+ document.getElementById("introBand").style.display="none";
+}
+PLACES.forEach(place=>{
+ const marker=L.marker([place.lat,place.lng],{icon:pinIcon(place),title:place.name,zIndexOffset:100}).addTo(map);
+ marker.on("click",()=>showPlace(place));markers.push(marker);
+});
+document.getElementById("closeDetail").addEventListener("click",showIntro);
+document.querySelectorAll("[data-layer]").forEach(btn=>btn.addEventListener("click",()=>{
+ Object.values(baseLayers).forEach(layer=>map.removeLayer(layer));
+ baseLayers[btn.dataset.layer].addTo(map);
+ document.querySelectorAll("[data-layer]").forEach(b=>b.classList.toggle("active",b===btn));
+ boundary.bringToFront();
+}));
+const bounds=boundary.getBounds();
+if(bounds.isValid())map.fitBounds(bounds,{padding:[18,18]});
+showIntro();
+setTimeout(()=>map.invalidateSize(),300);
 </script>
 </body>
 </html>
