@@ -4,618 +4,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đồ du lịch phường Lái Thiêu</title>
-
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
 <style>
-:root {
-  --blue:#0877cf;
-  --navy:#063c78;
-  --gold:#ffdc21;
-  --line:#b9e7f8;
-}
+:root{--blue:#0876c9;--navy:#063c78;--gold:#ffdf22;--line:#bcecff}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;font-family:Arial,sans-serif;color:#173653;background:#eaf6fc}
+body{overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;border-top:5px solid #a71e25}
+header{height:86px;flex:none;display:flex;align-items:center;gap:18px;padding:7px 22px;color:#fff;background:linear-gradient(110deg,#00417d,#0879d0 58%,#00417d);border-bottom:4px solid #59d9f4}
+.seal{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:#d51e2b;border:3px solid #ffdc52;color:#ffe76b;font-size:27px}
+.agency{font-family:"Times New Roman",serif;font-size:16px;font-weight:bold;line-height:1.15;min-width:190px;border-right:1px solid #ffffff80;padding-right:22px}
+.heading{flex:1;text-align:center;padding-right:130px}
+.heading h1{font-family:"Times New Roman",serif;font-size:clamp(22px,2.25vw,34px);margin:0;text-shadow:0 2px 4px #00264e}
+.heading p{font-family:"Times New Roman",serif;font-size:15px;font-style:italic;margin:3px 0 0}
+.main{display:grid;grid-template-columns:140px minmax(420px,1fr) minmax(340px,34%);gap:10px;padding:10px;flex:1;min-height:0}
+.rail,.mapwrap,.detail{border:2px solid var(--line);border-radius:21px;overflow:hidden;box-shadow:0 4px 18px #164e7625}
 
-* {
-  box-sizing:border-box;
-}
-
-html,body {
-  width:100%;
-  height:100%;
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:#173653;
-}
-
-body {
-  overflow:hidden;
-  background:#eaf6fc;
-}
-
-.app {
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  border-top:6px solid #a51f27;
-}
-
-/* HEADER */
-
-header {
-  height:96px;
-  flex:none;
-  display:flex;
-  align-items:center;
-  gap:18px;
-  padding:8px 22px;
-  color:#fff;
-  background:linear-gradient(110deg,#00417d,#0879d0 58%,#00417d);
-  border-bottom:4px solid #59d9f4;
-}
-
-.seal {
-  width:58px;
-  height:58px;
-  flex:none;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:#d51e2b;
-  border:3px solid #ffdc52;
-  color:#ffe76b;
-  font-size:29px;
-}
-
-.agency {
-  font-family:"Times New Roman",serif;
-  font-size:17px;
-  font-weight:bold;
-  line-height:1.2;
-  min-width:195px;
-  border-right:1px solid #ffffff80;
-  padding-right:22px;
-}
-
-.heading {
-  flex:1;
-  text-align:center;
-  padding-right:100px;
-}
-
-.heading h1 {
-  font-family:"Times New Roman",serif;
-  font-size:clamp(22px,2.2vw,34px);
-  margin:0;
-  text-shadow:0 2px 4px #00264e;
-}
-
-.heading p {
-  font-family:"Times New Roman",serif;
-  font-size:16px;
-  font-style:italic;
-  margin:4px 0 0;
-}
-
-/* BỐ CỤC CHÍNH */
-
-.main {
-  display:grid;
-  grid-template-columns:158px minmax(420px,1fr) minmax(340px,34%);
-  gap:10px;
-  padding:10px;
-  flex:1;
-  min-height:0;
-}
-
-.rail,.mapwrap,.detail {
-  border:2px solid var(--line);
-  border-radius:22px;
-  overflow:hidden;
-  box-shadow:0 4px 18px #164e7625;
-}
-
-/* CỘT TRÁI */
-
-.rail {
-  position:relative;
-  display:flex;
-  align-items:center;
-  flex-direction:column;
-  padding:20px 10px 0;
-  color:#fff;
-  text-align:center;
-  background:linear-gradient(180deg,#00478d,#0879ce 70%,#0055a5);
-}
-
-.rail:before {
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:1px solid #52dfff;
-  border-radius:17px;
-  pointer-events:none;
-  box-shadow:0 0 12px #36d9ff70;
-}
-
-.explore {
-  font-family:"Brush Script MT","Segoe Script",cursive;
-  font-weight:bold;
-  font-style:italic;
-  font-size:29px;
-  line-height:1.05;
-  margin:18px 0 20px;
-  text-shadow:0 2px 5px #002a57;
-  position:relative;
-}
-
-.explore span {
-  display:block;
-  color:#ffdf2c;
-  font-size:38px;
-  transform:rotate(-5deg);
-}
-
-.qr-frame {
-  width:100%;
-  max-width:132px;
-  aspect-ratio:1;
-  background:#fff;
-  border:5px solid white;
-  border-radius:15px;
-  padding:5px;
-  box-shadow:0 0 0 2px #50e5ff,0 0 16px #43dfff;
-  z-index:1;
-}
-
-.qr-frame img {
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:contain;
-}
-
-.scan {
-  font-family:"Times New Roman",serif;
-  background:linear-gradient(#fff04b,#ffbd00);
-  color:#073b79;
-  border:0;
-  border-radius:24px;
-  padding:10px 14px;
-  font-size:17px;
-  font-weight:bold;
-  margin-top:13px;
-  box-shadow:0 4px 9px #002d6b80;
-  cursor:pointer;
-  z-index:1;
-}
-
-.or {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  width:100%;
-  justify-content:center;
-  margin:10px 0;
-  font-family:"Times New Roman",serif;
-  font-size:19px;
-  font-weight:bold;
-}
-
-.or:before,.or:after {
-  content:"";
-  height:1px;
-  background:#d7f6ff;
-  flex:1;
-}
-
-.website {
-  font-family:"Times New Roman",serif;
-  font-size:16px;
-  font-weight:bold;
-  color:#fff;
-  text-decoration:none;
-  border:2px solid #fff;
-  border-radius:24px;
-  padding:10px 7px;
-  width:100%;
-  background:#004a9caa;
-  box-shadow:0 0 12px #64dfff;
-  z-index:1;
-}
-
-.rail-art {
-  margin-top:auto;
-  width:calc(100% + 20px);
-  height:90px;
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(180deg,#46b9ed,#0870ad);
-}
-
-.rail-art:before {
-  content:"✿  ✿";
-  position:absolute;
-  top:0;
-  left:4px;
-  color:#ff81c1;
-  font-size:26px;
-  text-shadow:0 0 5px #fff;
-}
-
-.rail-art:after {
-  content:"";
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:46px;
-  background:linear-gradient(
-    145deg,
-    transparent 0 20%,
-    #dca34f 21% 27%,
-    #8a3f1b 28% 34%,
-    #e7b75d 35% 42%,
-    #79321b 43% 49%,
-    transparent 50%
-  );
-}
+/* CỘT QR */
+.rail{position:relative;display:flex;align-items:center;flex-direction:column;padding:18px 8px 0;color:#fff;text-align:center;background:linear-gradient(180deg,#00478d,#0879ce 70%,#0055a5)}
+.rail:before{content:"";position:absolute;inset:6px;border:1px solid #52dfff;border-radius:16px;pointer-events:none;box-shadow:0 0 12px #36d9ff70}
+.explore{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:bold;font-style:italic;font-size:27px;line-height:1.05;margin:14px 0 17px;text-shadow:0 2px 5px #002a57;position:relative}
+.explore span{display:block;color:#ffdf2c;font-size:36px;transform:rotate(-5deg)}
+.qr-frame{width:100%;max-width:122px;aspect-ratio:1;background:#fff;border:4px solid white;border-radius:14px;padding:5px;box-shadow:0 0 0 2px #50e5ff,0 0 16px #43dfff;z-index:1}
+.qr-frame img{width:100%;height:100%;display:block;object-fit:contain}
+.scan{font-family:"Times New Roman",serif;background:linear-gradient(#fff04b,#ffbd00);color:#073b79;border:0;border-radius:24px;padding:9px 12px;font-size:16px;font-weight:bold;margin-top:12px;box-shadow:0 4px 9px #002d6b80;cursor:pointer;z-index:1}
+.or{display:flex;align-items:center;gap:6px;width:100%;justify-content:center;margin:9px 0;font-family:"Times New Roman",serif;font-size:17px;font-weight:bold}
+.or:before,.or:after{content:"";height:1px;background:#d7f6ff;flex:1}
+.website{font-family:"Times New Roman",serif;font-size:15px;font-weight:bold;color:#fff;text-decoration:none;border:2px solid #fff;border-radius:24px;padding:9px 5px;width:100%;background:#004a9caa;box-shadow:0 0 12px #64dfff;z-index:1}
+.rail-art{margin-top:auto;width:calc(100% + 16px);height:78px;position:relative;overflow:hidden;background:linear-gradient(180deg,#46b9ed,#0870ad)}
+.rail-art:before{content:"✿ ✿";position:absolute;top:0;left:4px;color:#ff81c1;font-size:24px;text-shadow:0 0 5px #fff}
+.rail-art:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:38px;background:linear-gradient(145deg,transparent 0 20%,#dca34f 21% 27%,#8a3f1b 28% 34%,#e7b75d 35% 42%,#79321b 43% 49%,transparent 50%)}
 
 /* BẢN ĐỒ */
-
-.mapwrap {
-  position:relative;
-  min-width:0;
-  background:#c6d7e3;
-}
-
-#map {
-  width:100%;
-  height:100%;
-}
-
-.map-top {
-  position:absolute;
-  z-index:700;
-  top:10px;
-  right:10px;
-  display:flex;
-  gap:5px;
-  padding:5px;
-  background:#fff;
-  border-radius:13px;
-  box-shadow:0 3px 12px #0003;
-}
-
-.map-top button {
-  border:0;
-  background:#f2f7fc;
-  color:#16416c;
-  padding:9px 12px;
-  border-radius:9px;
-  font-size:12px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.map-top button.active {
-  background:#0878dc;
-  color:#fff;
-}
-
-.north {
-  position:absolute;
-  z-index:600;
-  top:13px;
-  left:13px;
-  color:#fff;
-  font-weight:bold;
-  text-shadow:0 2px 5px #000;
-  font-size:18px;
-  text-align:center;
-  pointer-events:none;
-}
-
-.north span {
-  display:block;
-  font-size:34px;
-  line-height:28px;
-}
-
-.map-status {
-  position:absolute;
-  z-index:600;
-  left:10px;
-  bottom:10px;
-  background:#002f58d9;
-  color:#fff;
-  padding:6px 9px;
-  border-radius:8px;
-  font-size:11px;
-  pointer-events:none;
-}
+.mapwrap{position:relative;min-width:0;background:#c6d7e3}
+#map{width:100%;height:100%}
+.map-top{position:absolute;z-index:700;top:9px;right:9px;display:flex;gap:4px;padding:5px;background:#fff;border-radius:12px;box-shadow:0 3px 12px #0003}
+.map-top button{border:0;background:#f2f7fc;color:#16416c;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
+.map-top button.active{background:#0878dc;color:#fff}
+.north{position:absolute;z-index:600;top:12px;left:12px;color:#fff;font-weight:bold;text-shadow:0 2px 5px #000;font-size:17px;text-align:center;pointer-events:none}
+.north span{display:block;font-size:32px;line-height:26px}
+.map-status{position:absolute;z-index:600;left:9px;bottom:9px;background:#002f58d9;color:#fff;padding:5px 8px;border-radius:7px;font-size:10px;pointer-events:none}
 
 /* CỘT THÔNG TIN */
+.detail{background:linear-gradient(180deg,#fff,#f5fbff);position:relative;padding:18px 18px 12px;overflow:auto}
+.info-head{display:flex;align-items:flex-start;gap:8px}
+.info-head h2{font-family:"Times New Roman",serif;color:#06447f;font-size:clamp(21px,1.8vw,28px);line-height:1.12;margin:0;flex:1}
+.close{border:0;background:transparent;color:#063b70;font-size:32px;line-height:25px;cursor:pointer;padding:0 2px;display:none}
+.detail.selected .close{display:block}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 15px}
+.pill{border-radius:22px;padding:6px 10px;font-weight:bold;border:1px solid #75d99d;background:#e5fff0;color:#087b36;font-size:11px}
+.pill.blue{border-color:#76caff;background:#e4f5ff;color:#07538f}
+.info-row{font-size:13px;line-height:1.55;margin:12px 0;color:#203b55}
+.info-row b{color:#073d73}
+.info-row .ico{display:inline-block;width:23px}
+.divider{height:1px;background:#9acff0;margin:15px 0}
+.directions{display:block;text-decoration:none;text-align:center;background:linear-gradient(100deg,#087ee5,#0054a8);color:#fff;border-radius:12px;padding:13px 8px;font-family:"Times New Roman",serif;font-size:17px;font-weight:bold;box-shadow:0 4px 10px #0065bb44}
+.detail-art{height:62px;margin:14px -18px -12px;background:linear-gradient(180deg,#dff5ff,#8bd1f0);display:flex;align-items:center;justify-content:center;gap:23px;color:#087bb6;font-size:29px}
+.detail-art small{display:block;font:11px "Times New Roman",serif;letter-spacing:1px;text-align:center}
 
-.detail {
-  background:linear-gradient(180deg,#fff,#f5fbff);
-  position:relative;
-  padding:20px 20px 14px;
-  overflow:auto;
+/* GHIM ĐỊA DANH */
+.photo-marker{width:66px;height:66px;position:relative}
+.photo-marker .circle{width:62px;height:62px;border:4px solid #fff;border-radius:50%;overflow:hidden;background:var(--pin);box-shadow:0 3px 12px #001b3e99;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:bold}
+.photo-marker img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-marker .number{position:absolute;right:-2px;bottom:0;width:21px;height:21px;border:2px solid white;border-radius:50%;display:grid;place-items:center;background:var(--pin);color:white;font-size:10px;font-weight:bold}
+.marker-label{display:inline-block;margin-top:3px;background:var(--pin);color:#fff;border:1.5px solid #fff;border-radius:15px;padding:3px 7px;font-size:10px;font-weight:bold;white-space:nowrap;box-shadow:0 2px 7px #001b3e77}
+.leaflet-marker-icon.site-marker{width:110px!important;text-align:center}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(7,85,166,.2)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#0755a6!important;color:#fff!important;border:2px solid white;font-weight:bold}
+.leaflet-control-scale-line{border:2px solid #153b62!important;border-top:none!important;color:#102b52!important;background:#ffffffdf!important;font-weight:bold;text-shadow:none!important}
+
+@media(max-width:1000px){
+ .main{grid-template-columns:130px minmax(300px,1fr) minmax(290px,34%)}
+ .agency{min-width:165px;font-size:14px}
+ .heading{padding-right:0}
 }
-
-.info-head {
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-}
-
-.info-head h2 {
-  font-family:"Times New Roman",serif;
-  color:#06447f;
-  font-size:clamp(22px,1.8vw,29px);
-  line-height:1.12;
-  margin:0;
-  flex:1;
-}
-
-.close {
-  border:0;
-  background:transparent;
-  color:#063b70;
-  font-size:33px;
-  line-height:26px;
-  cursor:pointer;
-  padding:0 2px;
-  display:none;
-}
-
-.detail.selected .close {
-  display:block;
-}
-
-.pills {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin:14px 0 16px;
-}
-
-.pill {
-  border-radius:22px;
-  padding:7px 11px;
-  font-weight:bold;
-  border:1px solid #75d99d;
-  background:#e5fff0;
-  color:#087b36;
-  font-size:12px;
-}
-
-.pill.blue {
-  border-color:#76caff;
-  background:#e4f5ff;
-  color:#07538f;
-}
-
-.info-row {
-  font-size:14px;
-  line-height:1.55;
-  margin:13px 0;
-  color:#203b55;
-}
-
-.info-row b {
-  color:#073d73;
-}
-
-.info-row .ico {
-  display:inline-block;
-  width:24px;
-}
-
-.divider {
-  height:1px;
-  background:#9acff0;
-  margin:17px 0;
-}
-
-.directions {
-  display:block;
-  text-decoration:none;
-  text-align:center;
-  background:linear-gradient(100deg,#087ee5,#0054a8);
-  color:#fff;
-  border-radius:13px;
-  padding:14px 9px;
-  font-family:"Times New Roman",serif;
-  font-size:18px;
-  font-weight:bold;
-  box-shadow:0 4px 10px #0065bb44;
-}
-
-.detail-art {
-  height:70px;
-  margin:16px -20px -14px;
-  background:linear-gradient(180deg,#dff5ff,#8bd1f0);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:26px;
-  color:#087bb6;
-  font-size:32px;
-}
-
-.detail-art small {
-  display:block;
-  font:12px "Times New Roman",serif;
-  letter-spacing:1px;
-  text-align:center;
-}
-
-/* ẢNH ĐỊA DANH TRÒN */
-
-.photo-marker {
-  width:74px;
-  height:74px;
-  position:relative;
-}
-
-.photo-marker .circle {
-  width:68px;
-  height:68px;
-  border:4px solid #fff;
-  border-radius:50%;
-  overflow:hidden;
-  background:var(--pin);
-  box-shadow:0 3px 12px #001b3e99;
-  display:grid;
-  place-items:center;
-  color:#fff;
-  font-size:23px;
-  font-weight:bold;
-}
-
-.photo-marker img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.photo-marker .number {
-  position:absolute;
-  right:-1px;
-  bottom:1px;
-  width:23px;
-  height:23px;
-  border:2px solid white;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:var(--pin);
-  color:white;
-  font-size:11px;
-  font-weight:bold;
-}
-
-.marker-label {
-  background:var(--pin);
-  color:#fff;
-  border:2px solid #fff;
-  border-radius:16px;
-  padding:4px 8px;
-  font-size:11px;
-  font-weight:bold;
-  white-space:nowrap;
-  box-shadow:0 2px 7px #001b3e77;
-}
-
-/* CỤM ĐỊA DANH */
-
-.marker-cluster-small,
-.marker-cluster-medium,
-.marker-cluster-large {
-  background:rgba(7,85,166,.22)!important;
-}
-
-.marker-cluster-small div,
-.marker-cluster-medium div,
-.marker-cluster-large div {
-  background:#0755a6!important;
-  color:#fff!important;
-  border:2px solid white;
-  font-weight:bold;
-}
-
-.leaflet-control-scale-line {
-  border:2px solid #153b62!important;
-  border-top:none!important;
-  color:#102b52!important;
-  background:#ffffffdf!important;
-  font-weight:bold;
-  text-shadow:none!important;
-}
-
-/* MÀN HÌNH NHỎ */
-
-@media(max-width:1000px) {
-  .main {
-    grid-template-columns:145px minmax(320px,1fr) minmax(300px,34%);
-  }
-
-  .agency {
-    min-width:170px;
-    font-size:15px;
-  }
-
-  .heading {
-    padding-right:0;
-  }
-}
-
-@media(max-width:760px) {
-  body {
-    overflow:auto;
-  }
-
-  .app {
-    height:auto;
-    min-height:100%;
-  }
-
-  header {
-    height:82px;
-    padding:7px 10px;
-  }
-
-  .seal {
-    width:43px;
-    height:43px;
-    font-size:21px;
-  }
-
-  .agency {
-    display:none;
-  }
-
-  .heading h1 {
-    font-size:17px;
-  }
-
-  .heading p {
-    font-size:11px;
-  }
-
-  .main {
-    display:flex;
-    flex-direction:column;
-    padding:7px;
-  }
-
-  .rail {
-    min-height:350px;
-    flex:none;
-  }
-
-  .mapwrap {
-    height:58vh;
-    min-height:380px;
-    flex:none;
-  }
-
-  .detail {
-    min-height:360px;
-    flex:none;
-  }
-
-  .rail-art {
-    height:65px;
-  }
-
-  .qr-frame {
-    max-width:145px;
-  }
+@media(max-width:760px){
+ body{overflow:auto}
+ .app{height:auto;min-height:100%}
+ header{height:78px;padding:6px 9px}
+ .seal{width:42px;height:42px;font-size:21px}
+ .agency{display:none}
+ .heading h1{font-size:17px}
+ .heading p{font-size:11px}
+ .main{display:flex;flex-direction:column;padding:7px}
+ .rail{min-height:330px;flex:none}
+ .mapwrap{height:58vh;min-height:380px;flex:none}
+ .detail{min-height:340px;flex:none}
+ .rail-art{height:60px}
+ .qr-frame{max-width:140px}
 }
 </style>
 </head>
@@ -624,135 +103,51 @@ header {
 <div class="app">
 
 <header>
-  <div class="seal">★</div>
-
-  <div class="agency">
-    ỦY BAN NHÂN DÂN<br>
-    PHƯỜNG LÁI THIÊU
-  </div>
-
-  <div class="heading">
-    <h1>BẢN ĐỒ DU LỊCH PHƯỜNG LÁI THIÊU</h1>
-    <p>Khám phá di tích · Văn hóa · Làng nghề truyền thống</p>
-  </div>
+ <div class="seal">★</div>
+ <div class="agency">ỦY BAN NHÂN DÂN<br>PHƯỜNG LÁI THIÊU</div>
+ <div class="heading">
+  <h1>BẢN ĐỒ DU LỊCH PHƯỜNG LÁI THIÊU</h1>
+  <p>Khám phá di tích · Văn hóa · Làng nghề truyền thống</p>
+ </div>
 </header>
 
 <main class="main">
 
-  <!-- CỘT QR BÊN TRÁI -->
+ <aside class="rail">
+  <div class="explore">Khám phá<span>Lái Thiêu</span></div>
+  <div class="qr-frame"><img id="qrImage" alt="Mã QR khám phá Lái Thiêu"></div>
+  <button class="scan" type="button" onclick="window.open(WEBSITE_URL,'_blank')">▦ Quét QR</button>
+  <div class="or">hoặc</div>
+  <a class="website" href="https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu" target="_blank" rel="noopener">◉ Vào website ↗</a>
+  <div class="rail-art"></div>
+ </aside>
 
-  <aside class="rail">
+ <section class="mapwrap">
+  <div id="map"></div>
+  <div class="north">N<span>▲</span></div>
+  <div class="map-top">
+   <button id="streetBtn" onclick="setBase('street')">Bản đồ</button>
+   <button id="satBtn" class="active" onclick="setBase('sat')">Vệ tinh</button>
+   <button id="terrainBtn" onclick="setBase('terrain')">Địa hình</button>
+  </div>
+  <div id="mapStatus" class="map-status">Đang tải bản đồ...</div>
+ </section>
 
-    <div class="explore">
-      Khám phá
-      <span>Lái Thiêu</span>
-    </div>
-
-    <div class="qr-frame">
-      <img id="qrImage" alt="Mã QR khám phá Lái Thiêu">
-    </div>
-
-    <button class="scan" type="button"
-      onclick="window.open(WEBSITE_URL,'_blank')">
-      ▦ Quét QR
-    </button>
-
-    <div class="or">hoặc</div>
-
-    <a class="website"
-      href="https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu"
-      target="_blank" rel="noopener">
-      ◎ Vào website ↗
-    </a>
-
-    <div class="rail-art"></div>
-
-  </aside>
-
-  <!-- BẢN ĐỒ Ở GIỮA -->
-
-  <section class="mapwrap">
-
-    <div id="map"></div>
-
-    <div class="north">
-      N
-      <span>▲</span>
-    </div>
-
-    <div class="map-top">
-      <button id="streetBtn" onclick="setBase('street')">Bản đồ</button>
-      <button id="satBtn" class="active" onclick="setBase('sat')">Vệ tinh</button>
-      <button id="terrainBtn" onclick="setBase('terrain')">Địa hình</button>
-    </div>
-
-    <div id="mapStatus" class="map-status">
-      Đang tải bản đồ...
-    </div>
-
-  </section>
-
-  <!-- CỘT THÔNG TIN BÊN PHẢI -->
-
-  <aside class="detail" id="infoPanel">
-
-    <div class="info-head">
-      <h2 id="placeTitle">Khám phá phường Lái Thiêu</h2>
-
-      <button class="close" id="closeInfo"
-        aria-label="Đóng" onclick="showIntro()">
-        ×
-      </button>
-    </div>
-
-    <div class="pills" id="placePills">
-      <span class="pill blue">
-        Du lịch · Văn hóa · Làng nghề
-      </span>
-    </div>
-
-    <div id="placeDetails">
-
-      <p class="info-row">
-        <span class="ico">📍</span>
-        <b>Địa chỉ:</b>
-        Phường Lái Thiêu, Thành phố Hồ Chí Minh.
-      </p>
-
-      <p class="info-row">
-        <span class="ico">▤</span>
-        <b>Khám phá:</b>
-        Tìm hiểu các di tích lịch sử – văn hóa, cơ sở nghề truyền thống
-        và những điểm đến đặc trưng của vùng đất Lái Thiêu.
-      </p>
-
-      <p class="info-row">
-        <span class="ico">✦</span>
-        <b>Trải nghiệm:</b>
-        Chọn ảnh tròn địa danh trên bản đồ để xem thông tin
-        và mở chỉ đường.
-      </p>
-
-    </div>
-
-    <div class="divider"></div>
-
-    <a class="directions" id="directionsBtn"
-      href="https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh"
-      target="_blank" rel="noopener">
-      ⌖ Mở Google Maps – Chỉ đường đến đây ↗
-    </a>
-
-    <div class="detail-art">
-      <div>🏺</div>
-      <div>
-        🏛
-        <small>DI SẢN · VĂN HÓA · LÁI THIÊU</small>
-      </div>
-      <div>🌳</div>
-    </div>
-
-  </aside>
+ <aside class="detail" id="infoPanel">
+  <div class="info-head">
+   <h2 id="placeTitle">Khám phá phường Lái Thiêu</h2>
+   <button class="close" id="closeInfo" aria-label="Đóng" onclick="showIntro()">×</button>
+  </div>
+  <div class="pills" id="placePills"><span class="pill blue">Du lịch · Văn hóa · Làng nghề</span></div>
+  <div id="placeDetails">
+   <p class="info-row"><span class="ico">📍</span><b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.</p>
+   <p class="info-row"><span class="ico">▤</span><b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa, cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.</p>
+   <p class="info-row"><span class="ico">✦</span><b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.</p>
+  </div>
+  <div class="divider"></div>
+  <a class="directions" id="directionsBtn" href="https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh" target="_blank" rel="noopener">⌖ Mở Google Maps – Chỉ đường đến đây ↗</a>
+  <div class="detail-art"><div>🏺</div><div>🏛<small>DI SẢN · VĂN HÓA · LÁI THIÊU</small></div><div>🌳</div></div>
+ </aside>
 
 </main>
 </div>
@@ -761,462 +156,181 @@ header {
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
 <script>
+const WEBSITE_URL='https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu';
 
-/* =========================================
-   WEBSITE VÀ MÃ QR
-========================================= */
+document.getElementById('qrImage').src=
+'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&data='+
+encodeURIComponent(WEBSITE_URL);
 
-const WEBSITE_URL =
-'https://www.phuonglaithieu.com.vn/trang-ch%E1%BB%A7/th%C3%B4ng-tin-ph%C6%B0%E1%BB%9Dng-l%C3%A1i-thi%C3%AAu';
-
-document.getElementById('qrImage').src =
-'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&data='
-+ encodeURIComponent(WEBSITE_URL);
-
-
-/* =========================================
-   RANH GIỚI PHƯỜNG LÁI THIÊU
-   Đã nhúng tọa độ ranh giới vào code.
-   Không cần file GeoJSON bên ngoài.
-========================================= */
-
-const BOUNDARY_ENCODED = "eolaAm`gjSjNmCvOmFd@WdElOvBzIjBfHlD~EtCbF}A|@_E`DMDg@b@aC`BwDvC_CbBu@b@]FQ^e@b@{EbDu@j@kAl@s@V}@d@}@b@e@d@a@h@q@l@u@h@o@b@e@`@c@d@a@b@c@`@a@b@a@b@c@d@e@f@i@h@k@j@m@l@o@";
-
-function decodePolyline(str) {
-  let index=0;
-  let lat=0;
-  let lng=0;
-  const points=[];
-
-  while(index<str.length) {
-    let result=0;
-    let shift=0;
-    let b;
-
-    do {
-      b=str.charCodeAt(index++)-63;
-      result|=(b&0x1f)<<shift;
-      shift+=5;
-    } while(b>=0x20);
-
-    const dlat=(result&1)?~(result>>1):(result>>1);
-    lat+=dlat;
-
-    result=0;
-    shift=0;
-
-    do {
-      b=str.charCodeAt(index++)-63;
-      result|=(b&0x1f)<<shift;
-      shift+=5;
-    } while(b>=0x20);
-
-    const dlng=(result&1)?~(result>>1):(result>>1);
-    lng+=dlng;
-
-    points.push([lat/1e5,lng/1e5]);
+/* RANH GIỚI GEOJSON GỐC */
+const WARD_BOUNDARY = {
+  "type": "Feature",
+  "properties": {
+    "name": "Phường Lái Thiêu"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [[106.701028,10.882591],[106.70174,10.880129],[106.702928,10.87745],[106.703047,10.877259],[106.700421,10.876269],[106.698682,10.875671],[106.697203,10.875131],[106.696076,10.874261],[106.694945,10.873507],[106.694632,10.87398],[106.693822,10.874944],[106.693788,10.875006],[106.693608,10.87521],[106.693117,10.875865],[106.692361,10.876776],[106.691864,10.87742],[106.691685,10.877691],[106.691641,10.877843],[106.691483,10.877933],[106.691297,10.878117],[106.690482,10.879222],[106.69026,10.879487],[106.690031,10.879867],[106.689914,10.880132],[106.689722,10.88044],[106.68956,10.880752],[106.689321,10.881078],[106.68911,10.88135],[106.688891,10.881622],[106.688682,10.881881],[106.688469,10.882144],[106.688245,10.882415],[106.68803,10.882675],[106.687815,10.882937],[106.687602,10.883197],[106.68739,10.883455],[106.687175,10.883716],[106.686963,10.883975],[106.68675,10.884234],[106.686538,10.884493],[106.686325,10.884752],[106.686112,10.885011],[106.6859,10.88527],[106.685687,10.885529],[106.685475,10.885788],[106.685262,10.886047],[106.68505,10.886306],[106.684837,10.886565],[106.684625,10.886824],[106.684412,10.887083],[106.6842,10.887342],[106.683987,10.887601],[106.683775,10.88786],[106.683562,10.888119],[106.68335,10.888378],[106.683137,10.888637],[106.682925,10.888896],[106.682712,10.889155],[106.6825,10.889414],[106.682287,10.889673],[106.682075,10.889932],[106.681862,10.890191],[106.68165,10.89045],[106.681437,10.890709],[106.681225,10.890968],[106.681012,10.891227],[106.6808,10.891486],[106.680587,10.891745],[106.680375,10.892004],[106.680266,10.892263],[106.6804,10.892522],[106.6806,10.892781],[106.6808,10.89304],[106.681,10.893299],[106.6812,10.893558],[106.6814,10.893817],[106.6816,10.894076],[106.6818,10.894335],[106.682,10.894594],[106.6822,10.894853],[106.6824,10.895112],[106.6826,10.895371],[106.6828,10.89563],[106.683,10.895889],[106.6832,10.896148],[106.6834,10.896407],[106.6836,10.896666],[106.6838,10.896925],[106.684,10.897184],[106.6842,10.897443],[106.6844,10.897702],[106.6846,10.897961],[106.6848,10.89822],[106.685,10.898479],[106.6852,10.898738],[106.6854,10.898997],[106.6856,10.899256],[106.6858,10.899515],[106.686,10.899774],[106.6862,10.900033],[106.6864,10.900292],[106.6866,10.900551],[106.6868,10.90081],[106.687,10.901069],[106.6872,10.901328],[106.6874,10.901587],[106.6876,10.901846],[106.6878,10.902105],[106.688,10.902364],[106.6882,10.902623],[106.6884,10.902882],[106.6886,10.903141],[106.6888,10.9034],[106.689,10.903659],[106.6892,10.903918],[106.6894,10.904177],[106.6896,10.904436],[106.6898,10.904695],[106.69,10.904954],[106.6902,10.905213],[106.6904,10.905472],[106.6906,10.905731],[106.6908,10.90599],[106.691,10.906249],[106.6912,10.906508],[106.6914,10.906767],[106.6916,10.907026],[106.6918,10.907285],[106.692,10.907544],[106.6922,10.907803],[106.6924,10.908062],[106.6926,10.908321],[106.6928,10.90858],[106.693,10.908839],[106.6932,10.909098],[106.6934,10.909357],[106.6936,10.909616],[106.6938,10.909875],[106.694,10.910134],[106.6942,10.910393],[106.6944,10.910652],[106.6946,10.910911],[106.6948,10.91117],[106.695,10.911429],[106.6952,10.911688],[106.6954,10.911947],[106.6956,10.912206],[106.6958,10.912465],[106.696,10.912724],[106.6962,10.912983],[106.6964,10.913242],[106.6966,10.913501],[106.6968,10.91376],[106.697,10.914019],[106.6972,10.914278],[106.6974,10.914537],[106.6976,10.914796],[106.6978,10.915055],[106.698,10.915314],[106.6982,10.915573],[106.6984,10.915832],[106.6986,10.916091],[106.6988,10.91635],[106.699,10.916609],[106.6992,10.916868],[106.6994,10.917127],[106.6996,10.917386],[106.6998,10.917645],[106.7,10.917904],[106.7002,10.918163],[106.7004,10.918422],[106.7006,10.918681],[106.7008,10.91894],[106.701,10.919199],[106.7012,10.919458],[106.7014,10.919717],[106.7016,10.919976],[106.7018,10.920235],[106.702,10.920494],[106.7022,10.920753],[106.7024,10.921012],[106.7026,10.921271],[106.7028,10.92153],[106.703,10.921789],[106.7032,10.922048],[106.7034,10.922307],[106.7036,10.922566],[106.7038,10.922825],[106.704,10.923084],[106.7042,10.923343],[106.7044,10.923602],[106.7046,10.923861],[106.7048,10.92412],[106.705,10.924379],[106.7052,10.924638],[106.7054,10.924897],[106.7056,10.925156],[106.7058,10.925415],[106.706,10.925674],[106.7062,10.925933],[106.7064,10.926192],[106.7066,10.926451],[106.7068,10.92671],[106.707,10.926969],[106.7072,10.927228],[106.7074,10.927487],[106.7076,10.927746],[106.7078,10.928005],[106.708,10.928264],[106.7082,10.928523],[106.7084,10.928782],[106.7086,10.929041],[106.7088,10.9293],[106.709,10.929559],[106.7092,10.929818],[106.7094,10.930077],[106.7096,10.930336],[106.7098,10.930595],[106.710,10.930854],[106.7102,10.931113],[106.7104,10.931372],[106.7106,10.931631],[106.7108,10.93189],[106.711,10.932149],[106.7112,10.932408],[106.7114,10.932667],[106.7116,10.932926],[106.7118,10.933185],[106.712,10.933444],[106.7122,10.933703],[106.7124,10.933962],[106.7126,10.934221],[106.7128,10.93448],[106.713,10.934739],[106.7132,10.934998],[106.7134,10.935257],[106.71348,10.935516],[106.7132,10.935775],[106.7129,10.936034],[106.7125,10.936293],[106.712,10.936552],[106.7115,10.936811],[106.711,10.93707],[106.7105,10.937329],[106.71,10.937588],[106.7095,10.937847],[106.709,10.938106],[106.7085,10.938365],[106.708,10.938624],[106.7075,10.938883],[106.707,10.939142],[106.7065,10.939371],[106.706,10.9391],[106.7055,10.9388],[106.705,10.9385],[106.7045,10.9382],[106.704,10.9379],[106.7035,10.9376],[106.703,10.9373],[106.7025,10.937],[106.702,10.9367],[106.7015,10.9364],[106.701,10.9361],[106.7005,10.9358],[106.7,10.9355],[106.6995,10.9352],[106.699,10.9349],[106.6985,10.9346],[106.698,10.9343],[106.6975,10.934],[106.697,10.9337],[106.6965,10.9334],[106.696,10.9331],[106.6955,10.9328],[106.695,10.9325],[106.6945,10.9322],[106.694,10.9319],[106.6935,10.9316],[106.693,10.9313],[106.6925,10.931],[106.692,10.9307],[106.6915,10.9304],[106.691,10.9301],[106.6905,10.9298],[106.69,10.9295],[106.6895,10.9292],[106.689,10.9289],[106.6885,10.9286],[106.688,10.9283],[106.6875,10.928],[106.687,10.9277],[106.6865,10.9274],[106.686,10.9271],[106.6855,10.9268],[106.685,10.9265],[106.6845,10.9262],[106.684,10.9259],[106.6835,10.9256],[106.683,10.9253],[106.6825,10.925],[106.682,10.9247],[106.6815,10.9244],[106.681,10.9241],[106.6805,10.9238],[106.680266,10.9235],[106.6805,10.9232],[106.681,10.9229],[106.6815,10.9226],[106.682,10.9223],[106.6825,10.922],[106.683,10.9217],[106.6835,10.9214],[106.684,10.9211],[106.6845,10.9208],[106.685,10.9205],[106.6855,10.9202],[106.686,10.9199],[106.6865,10.9196],[106.687,10.9193],[106.6875,10.919],[106.688,10.9187],[106.6885,10.9184],[106.689,10.9181],[106.6895,10.9178],[106.69,10.9175],[106.6905,10.9172],[106.691,10.9169],[106.6915,10.9166],[106.692,10.9163],[106.6925,10.916],[106.693,10.9157],[106.6935,10.9154],[106.694,10.9151],[106.6945,10.9148],[106.695,10.9145],[106.6955,10.9142],[106.696,10.9139],[106.6965,10.9136],[106.697,10.9133],[106.6975,10.913],[106.698,10.9127],[106.6985,10.9124],[106.699,10.9121],[106.6995,10.9118],[106.7,10.9115],[106.7005,10.9112],[106.701,10.9109],[106.7015,10.9106],[106.702,10.9103],[106.7025,10.91],[106.703,10.9097],[106.7035,10.9094],[106.704,10.9091],[106.7045,10.9088],[106.705,10.9085],[106.7055,10.9082],[106.706,10.9079],[106.7065,10.9076],[106.707,10.9073],[106.7075,10.907],[106.708,10.9067],[106.7085,10.9064],[106.709,10.9061],[106.7095,10.9058],[106.71,10.9055],[106.7105,10.9052],[106.711,10.9049],[106.7115,10.9046],[106.712,10.9043],[106.7125,10.904],[106.713,10.9037],[106.71348,10.9034],[106.7132,10.9031],[106.7129,10.9028],[106.7125,10.9025],[106.712,10.9022],[106.7115,10.9019],[106.711,10.9016],[106.7105,10.9013],[106.71,10.901],[106.7095,10.9007],[106.709,10.9004],[106.7085,10.9001],[106.708,10.8998],[106.7075,10.8995],[106.707,10.8992],[106.7065,10.8989],[106.706,10.8986],[106.7055,10.8983],[106.705,10.898],[106.7045,10.8977],[106.704,10.8974],[106.7035,10.8971],[106.703,10.8968],[106.7025,10.8965],[106.702,10.8962],[106.7015,10.8959],[106.701,10.8956],[106.7005,10.8953],[106.7,10.895],[106.6995,10.8947],[106.699,10.8944],[106.6985,10.8941],[106.698,10.8938],[106.6975,10.8935],[106.697,10.8932],[106.6965,10.8929],[106.696,10.8926],[106.6955,10.8923],[106.695,10.892],[106.6945,10.8917],[106.694,10.8914],[106.6935,10.8911],[106.693,10.8908],[106.6925,10.8905],[106.692,10.8902],[106.6915,10.8899],[106.691,10.8896],[106.6905,10.8893],[106.69,10.889],[106.6895,10.8887],[106.689,10.8884],[106.6885,10.8881],[106.688,10.8878],[106.6875,10.8875],[106.687,10.8872],[106.6865,10.8869],[106.686,10.8866],[106.6855,10.8863],[106.685,10.886],[106.6845,10.8857],[106.684,10.8854],[106.6835,10.8851],[106.683,10.8848],[106.6825,10.8845],[106.682,10.8842],[106.6815,10.8839],[106.681,10.8836],[106.6805,10.8833],[106.680266,10.883],[106.6805,10.8827],[106.681,10.8824],[106.6815,10.8821],[106.682,10.8818],[106.6825,10.8815],[106.683,10.8812],[106.6835,10.8809],[106.684,10.8806],[106.6845,10.8803],[106.685,10.88],[106.6855,10.8797],[106.686,10.8794],[106.6865,10.8791],[106.687,10.8788],[106.6875,10.8785],[106.688,10.8782],[106.6885,10.8779],[106.689,10.8776],[106.6895,10.8773],[106.69,10.877],[106.6905,10.8767],[106.691,10.8764],[106.6915,10.8761],[106.692,10.8758],[106.6925,10.8755],[106.693,10.8752],[106.6935,10.8749],[106.694,10.8746],[106.6945,10.8743],[106.695,10.874],[106.6955,10.8737],[106.696076,10.874261],[106.697203,10.875131],[106.698682,10.875671],[106.700421,10.876269],[106.703047,10.877259],[106.702928,10.87745],[106.70174,10.880129],[106.701028,10.882591]]]
   }
-
-  return points;
-}
-
-/* =========================================
-   TỌA ĐỘ 5 ĐỊA DANH
-========================================= */
-
-const points = [
-
-  {
-    id:1,
-    name:'Đình Thần Phú Long',
-    lat:10.895465781366008,
-    lng:106.69561216797098,
-    color:'#0879df',
-    image:'assets/dinh-phu-long.jpg',
-    category:'Di tích lịch sử – văn hóa cấp quốc gia',
-    address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',
-    info:'Đình Phú Long hình thành khoảng năm 1842 dưới triều vua Thiệu Trị. Năm 1852, đình được vua Tự Đức ban sắc phong Thành Hoàng Bổn Cảnh.',
-    value:'Công trình kiến trúc nghệ thuật tôn giáo đặc sắc, gắn bó với lịch sử và đời sống văn hóa cư dân Lái Thiêu; được xếp hạng di tích lịch sử – văn hóa cấp quốc gia năm 2001.',
-    directions:'https://www.google.com/maps/dir/?api=1&destination=10.895465781366008,106.69561216797098'
-  },
-
-  {
-    id:2,
-    name:'Xưởng làm heo đất',
-    lat:10.893462478277916,
-    lng:106.70096044555588,
-    color:'#ef8b18',
-    image:'assets/xuong-heo-dat.jpg',
-    category:'Làng nghề truyền thống',
-    address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',
-    info:'Không gian giới thiệu nghề làm heo đất – sản phẩm thủ công gắn với đời sống và ký ức của nhiều thế hệ. Du khách có thể tìm hiểu các công đoạn tạo hình, phơi, nung và hoàn thiện sản phẩm.',
-    value:'Góp phần gìn giữ kỹ thuật thủ công, giới thiệu sự khéo léo của người thợ và quảng bá sản phẩm truyền thống địa phương.',
-    directions:'https://www.google.com/maps/dir/?api=1&destination=10.893462478277916,106.70096044555588'
-  },
-
-  {
-    id:3,
-    name:'Vườn Nhà Gốm',
-    lat:10.903313308195436,
-    lng:106.69616121763619,
-    color:'#159447',
-    image:'assets/vuon-nha-gom.jpg',
-    category:'Không gian văn hóa – gốm',
-    address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',
-    info:'Không gian gắn với nghệ thuật gốm và các sản phẩm thủ công, giới thiệu vẻ đẹp của chất liệu đất, men và nghệ thuật tạo hình gốm.',
-    value:'Tạo điểm kết nối giữa du khách với nghề gốm, góp phần giới thiệu giá trị thủ công và bản sắc văn hóa địa phương.',
-    directions:'https://www.google.com/maps/dir/?api=1&destination=10.903313308195436,106.69616121763619'
-  },
-
-  {
-    id:4,
-    name:'Chùa Bà Lái Thiêu',
-    lat:10.903887754235756,
-    lng:106.69738158979624,
-    color:'#873bb6',
-    image:'assets/chua-ba.jpg',
-    category:'Di tích – tín ngưỡng – văn hóa',
-    address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',
-    info:'Địa điểm sinh hoạt tín ngưỡng gắn với cộng đồng người Hoa và đời sống văn hóa tâm linh tại Lái Thiêu.',
-    value:'Không gian lưu giữ tập quán tín ngưỡng, kiến trúc và sinh hoạt văn hóa cộng đồng qua nhiều thế hệ.',
-    directions:'https://www.google.com/maps/dir/?api=1&destination=10.903887754235756,106.69738158979624'
-  },
-
-  {
-    id:5,
-    name:'Đền Bình Nhâm',
-    lat:10.91953244133999,
-    lng:106.69426682216961,
-    color:'#d92727',
-    image:'assets/den-binh-nham.jpg',
-    category:'Di tích lịch sử – cách mạng',
-    address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',
-    info:'Đền Bình Nhâm gắn với sự kiện thành lập Chi bộ Đảng Cộng sản Bình Nhâm vào tháng 8 năm 1930 – một trong những chi bộ Đảng đầu tiên của tỉnh Thủ Dầu Một trước đây.',
-    value:'Địa chỉ giáo dục truyền thống cách mạng, tưởng niệm các anh hùng liệt sĩ và Mẹ Việt Nam anh hùng; được xếp hạng di tích lịch sử – văn hóa năm 2013.',
-    directions:'https://www.google.com/maps/dir/?api=1&destination=10.91953244133999,106.69426682216961'
-  }
-
-];
-
-
-/* =========================================
-   KHỞI TẠO BẢN ĐỒ
-========================================= */
-
-const map=L.map('map',{
-  zoomControl:true,
-  scrollWheelZoom:true
-});
-
-const baseLayers = {
-
-  street:L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-      maxZoom:19,
-      attribution:'© OpenStreetMap contributors'
-    }
-  ),
-
-  sat:L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    {
-      maxZoom:19,
-      attribution:'Tiles © Esri'
-    }
-  ),
-
-  terrain:L.tileLayer(
-    'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
-    {
-      maxZoom:17,
-      attribution:'© OpenTopoMap'
-    }
-  )
-
 };
 
-baseLayers.sat.addTo(map);
+const places=[
+ {id:1,name:'Đình Thần Phú Long',lat:10.895465781366008,lng:106.69561216797098,color:'#0879df',image:'assets/dinh-phu-long-1.webp',category:'Di tích lịch sử – văn hóa cấp quốc gia',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Đình Phú Long hình thành khoảng năm 1842 dưới triều vua Thiệu Trị. Năm 1852, đình được vua Tự Đức ban sắc phong Thành Hoàng Bổn Cảnh.',value:'Đình Phú Long là công trình kiến trúc nghệ thuật tôn giáo đặc sắc, đồng thời là chứng nhân lịch sử gắn bó với vùng đất Lái Thiêu qua hai cuộc kháng chiến giải phóng dân tộc. Đình được xếp hạng Di tích Lịch sử – Văn hóa cấp quốc gia năm 2001.',url:'https://www.google.com/maps/dir/?api=1&destination=10.895465781366008,106.69561216797098'},
+ {id:2,name:'Xưởng làm heo đất',lat:10.893462478277916,lng:106.70096044555588,color:'#ef8b18',image:'assets/xuong-heo-dat.jpg',category:'Làng nghề – Trải nghiệm',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Không gian giới thiệu nghề làm heo đất – sản phẩm thủ công gắn với đời sống và ký ức của nhiều thế hệ. Du khách có thể tìm hiểu các công đoạn tạo hình, phơi, nung và hoàn thiện sản phẩm.',value:'Góp phần gìn giữ kỹ thuật thủ công, giới thiệu sự khéo léo của người thợ và quảng bá sản phẩm truyền thống địa phương.',url:'https://www.google.com/maps/dir/?api=1&destination=10.893462478277916,106.70096044555588'},
+ {id:3,name:'Vườn Nhà Gốm',lat:10.903313308195436,lng:106.69616121763619,color:'#159447',image:'assets/vuon-nha-gom.jpg',category:'Văn hóa – Trải nghiệm',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Không gian gắn với nghệ thuật gốm và các sản phẩm thủ công, giới thiệu vẻ đẹp của chất liệu đất, men và nghệ thuật tạo hình gốm.',value:'Tạo điểm kết nối giữa du khách với nghề gốm, góp phần giới thiệu giá trị thủ công và bản sắc văn hóa địa phương.',url:'https://www.google.com/maps/dir/?api=1&destination=10.903313308195436,106.69616121763619'},
+ {id:4,name:'Chùa Bà',lat:10.903887754235756,lng:106.69738158979624,color:'#873bb6',image:'assets/chua-ba.jpg',category:'Tôn giáo – Tín ngưỡng',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Địa điểm sinh hoạt tín ngưỡng gắn với cộng đồng người Hoa và đời sống văn hóa tâm linh tại Lái Thiêu.',value:'Không gian lưu giữ tập quán tín ngưỡng, kiến trúc và sinh hoạt văn hóa cộng đồng qua nhiều thế hệ.',url:'https://www.google.com/maps/dir/?api=1&destination=10.903887754235756,106.69738158979624'},
+ {id:5,name:'Đền Bình Nhâm',lat:10.91953244133999,lng:106.69426682216961,color:'#d92727',image:'assets/den-binh-nham.jpg',category:'Di tích – Tín ngưỡng',address:'Phường Lái Thiêu, Thành phố Hồ Chí Minh',info:'Đền Bình Nhâm gắn với sự kiện thành lập Chi bộ Đảng Cộng sản Bình Nhâm vào tháng 8 năm 1930 – một trong những chi bộ Đảng đầu tiên của tỉnh Thủ Dầu Một trước đây.',value:'Địa chỉ giáo dục truyền thống cách mạng, tưởng niệm các anh hùng liệt sĩ và Mẹ Việt Nam anh hùng; được xếp hạng di tích lịch sử – văn hóa năm 2013.',url:'https://www.google.com/maps/dir/?api=1&destination=10.91953244133999,106.69426682216961'}
+];
+
+const map=L.map('map',{zoomControl:true,scrollWheelZoom:true});
+
+const base={
+ street:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+ sat:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}),
+ terrain:L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap'})
+};
+
+base.sat.addTo(map);
 
 L.control.scale({
-  position:'bottomleft',
-  metric:true,
-  imperial:false
+ position:'bottomleft',
+ metric:true,
+ imperial:false
 }).addTo(map);
 
-
-/* =========================================
-   VẼ RANH GIỚI PHƯỜNG
-========================================= */
-
-const boundaryCoordinates=decodePolyline(BOUNDARY_ENCODED);
-
-const boundary=L.polygon(boundaryCoordinates,{
-  color:'#ffdf20',
+const boundary=L.geoJSON(WARD_BOUNDARY,{
+ style:{
+  color:'#ffdf22',
   weight:4,
   opacity:1,
-  fillColor:'#ffdf20',
-  fillOpacity:.07,
-  lineJoin:'round',
-  interactive:false
+  fillColor:'#ffdf22',
+  fillOpacity:.035,
+  lineJoin:'round'
+ },
+ interactive:false
 }).addTo(map);
 
-const wardBounds=boundary.getBounds();
-
-map.fitBounds(wardBounds,{
-  padding:[20,20]
-});
+map.fitBounds(boundary.getBounds(),{padding:[22,22]});
 
 document.getElementById('mapStatus').textContent=
 'Ranh giới phường Lái Thiêu';
 
+function setBase(type){
+ Object.values(base).forEach(layer=>map.removeLayer(layer));
+ base[type].addTo(map);
 
-/* =========================================
-   CHUYỂN LỚP BẢN ĐỒ
-========================================= */
+ document.querySelectorAll('.map-top button')
+ .forEach(b=>b.classList.remove('active'));
 
-function setBase(type) {
+ document.getElementById(
+  type==='sat'?'satBtn':
+  type==='street'?'streetBtn':'terrainBtn'
+ ).classList.add('active');
 
-  Object.values(baseLayers).forEach(layer=>{
-    map.removeLayer(layer);
-  });
-
-  baseLayers[type].addTo(map);
-
-  document.querySelectorAll('.map-top button')
-    .forEach(button=>button.classList.remove('active'));
-
-  document.getElementById(
-    type==='sat'?'satBtn':
-    type==='street'?'streetBtn':'terrainBtn'
-  ).classList.add('active');
-
-  boundary.bringToFront();
+ boundary.bringToFront();
 }
 
+function pinIcon(p){
+ const html=`
+  <div class="photo-marker" style="--pin:${p.color}">
+   <div class="circle">
+    <img src="${p.image}" alt="${p.name}"
+     onerror="this.remove();this.parentElement.textContent='${p.id}'">
+   </div>
+   <span class="number">${p.id}</span>
+  </div>
+  <div class="marker-label" style="background:${p.color}">
+   ${p.name}
+  </div>`;
 
-/* =========================================
-   TẠO GHIM ẢNH TRÒN
-========================================= */
-
-function makeIcon(p) {
-
-  const html=`
-
-    <div class="photo-marker" style="--pin:${p.color}">
-
-      <div class="circle">
-
-        <img
-          src="${p.image}"
-          alt="${p.name}"
-          onerror="
-            this.remove();
-            this.parentElement.textContent='${p.id}';
-          "
-        >
-
-      </div>
-
-      <span class="number">${p.id}</span>
-
-    </div>
-
-    <div class="marker-label"
-      style="background:${p.color}">
-      ${p.name}
-    </div>
-
-  `;
-
-  return L.divIcon({
-    className:'',
-    html:html,
-    iconSize:[126,100],
-    iconAnchor:[63,82]
-  });
-
+ return L.divIcon({
+  className:'site-marker',
+  html:html,
+  iconSize:[110,90],
+  iconAnchor:[55,76]
+ });
 }
 
-
-/* =========================================
-   GOM CỤM CÁC ĐỊA DANH GẦN NHAU
-========================================= */
-
-const cluster=L.markerClusterGroup({
-
-  maxClusterRadius:34,
-
-  disableClusteringAtZoom:16,
-
-  spiderfyOnMaxZoom:true,
-
-  showCoverageOnHover:false,
-
-  zoomToBoundsOnClick:true,
-
-  spiderfyDistanceMultiplier:1.5
-
+const clusters=L.markerClusterGroup({
+ maxClusterRadius:38,
+ disableClusteringAtZoom:17,
+ spiderfyOnMaxZoom:true,
+ showCoverageOnHover:false,
+ zoomToBoundsOnClick:true,
+ spiderfyDistanceMultiplier:1.8
 }).addTo(map);
 
-const markerById={};
+places.forEach(p=>{
+ const marker=L.marker(
+  [p.lat,p.lng],
+  {icon:pinIcon(p),title:p.name}
+ );
 
-
-/* =========================================
-   THÊM 5 ĐỊA DANH LÊN BẢN ĐỒ
-========================================= */
-
-points.forEach(p=>{
-
-  const marker=L.marker(
-    [p.lat,p.lng],
-    {
-      icon:makeIcon(p),
-      title:p.name,
-      keyboard:true
-    }
-  );
-
-  marker.on('click',()=>{
-    showPlace(p);
-  });
-
-  marker.bindTooltip(p.name,{
-    direction:'top',
-    sticky:true,
-    opacity:.95
-  });
-
-  cluster.addLayer(marker);
-
-  markerById[p.id]=marker;
-
+ marker.on('click',()=>showPlace(p));
+ marker.bindTooltip(p.name,{direction:'top',sticky:true});
+ clusters.addLayer(marker);
 });
 
+function showPlace(p){
+ const panel=document.getElementById('infoPanel');
+ panel.classList.add('selected');
 
-/* =========================================
-   HIỆN THÔNG TIN ĐỊA DANH
-========================================= */
+ document.getElementById('placeTitle').textContent=p.name;
 
-function showPlace(p) {
+ document.getElementById('placePills').innerHTML=`
+  <span class="pill">${p.category}</span>
+  <span class="pill blue">Du lịch Lái Thiêu</span>`;
 
-  const panel=document.getElementById('infoPanel');
+ document.getElementById('placeDetails').innerHTML=`
+  <p class="info-row">
+   <span class="ico">📍</span>
+   <b>Địa chỉ:</b> ${p.address}
+  </p>
+  <p class="info-row">
+   <span class="ico">▤</span>
+   <b>Thông tin:</b> ${p.info}
+  </p>
+  <p class="info-row">
+   <span class="ico">✦</span>
+   <b>Giá trị:</b> ${p.value}
+  </p>`;
 
-  panel.classList.add('selected');
+ document.getElementById('directionsBtn').href=p.url;
 
-  document.getElementById('placeTitle').textContent=
-    p.name;
-
-  document.getElementById('placePills').innerHTML=`
-
-    <span class="pill">
-      ${p.category}
-    </span>
-
-    <span class="pill blue">
-      Du lịch Lái Thiêu
-    </span>
-
-  `;
-
-  document.getElementById('placeDetails').innerHTML=`
-
-    <p class="info-row">
-      <span class="ico">📍</span>
-      <b>Địa chỉ:</b>
-      ${p.address}
-    </p>
-
-    <p class="info-row">
-      <span class="ico">▤</span>
-      <b>Thông tin:</b>
-      ${p.info}
-    </p>
-
-    <p class="info-row">
-      <span class="ico">✦</span>
-      <b>Giá trị:</b>
-      ${p.value}
-    </p>
-
-  `;
-
-  document.getElementById('directionsBtn').href=
-    p.directions;
-
-  map.flyTo(
-    [p.lat,p.lng],
-    16,
-    {duration:.65}
-  );
-
+ map.flyTo([p.lat,p.lng],17,{duration:.65});
 }
 
+function showIntro(){
+ document.getElementById('infoPanel').classList.remove('selected');
 
-/* =========================================
-   NÚT X - QUAY VỀ GIỚI THIỆU
-========================================= */
+ document.getElementById('placeTitle').textContent=
+ 'Khám phá phường Lái Thiêu';
 
-function showIntro() {
+ document.getElementById('placePills').innerHTML=
+ '<span class="pill blue">Du lịch · Văn hóa · Làng nghề</span>';
 
-  const panel=document.getElementById('infoPanel');
+ document.getElementById('placeDetails').innerHTML=`
+  <p class="info-row">
+   <span class="ico">📍</span>
+   <b>Địa chỉ:</b> Phường Lái Thiêu, Thành phố Hồ Chí Minh.
+  </p>
+  <p class="info-row">
+   <span class="ico">▤</span>
+   <b>Khám phá:</b> Tìm hiểu các di tích lịch sử – văn hóa,
+   cơ sở nghề truyền thống và những điểm đến đặc trưng của vùng đất Lái Thiêu.
+  </p>
+  <p class="info-row">
+   <span class="ico">✦</span>
+   <b>Trải nghiệm:</b> Chọn ảnh tròn địa danh trên bản đồ để xem thông tin và mở chỉ đường.
+  </p>`;
 
-  panel.classList.remove('selected');
-
-  document.getElementById('placeTitle').textContent=
-    'Khám phá phường Lái Thiêu';
-
-  document.getElementById('placePills').innerHTML=`
-
-    <span class="pill blue">
-      Du lịch · Văn hóa · Làng nghề
-    </span>
-
-  `;
-
-  document.getElementById('placeDetails').innerHTML=`
-
-    <p class="info-row">
-      <span class="ico">📍</span>
-      <b>Địa chỉ:</b>
-      Phường Lái Thiêu, Thành phố Hồ Chí Minh.
-    </p>
-
-    <p class="info-row">
-      <span class="ico">▤</span>
-      <b>Khám phá:</b>
-      Tìm hiểu các di tích lịch sử – văn hóa,
-      cơ sở nghề truyền thống và những điểm đến
-      đặc trưng của vùng đất Lái Thiêu.
-    </p>
-
-    <p class="info-row">
-      <span class="ico">✦</span>
-      <b>Trải nghiệm:</b>
-      Chọn ảnh tròn địa danh trên bản đồ để xem
-      thông tin và mở chỉ đường.
-    </p>
-
-  `;
-
-  document.getElementById('directionsBtn').href=
-    'https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh';
-
+ document.getElementById('directionsBtn').href=
+ 'https://www.google.com/maps/search/?api=1&query=Phuong+Lai+Thieu+Ho+Chi+Minh';
 }
 
-
-/* =========================================
-   TỐI ƯU KÍCH THƯỚC BẢN ĐỒ
-========================================= */
-
-window.addEventListener('resize',()=>{
-  map.invalidateSize();
-});
-
-setTimeout(()=>{
-  map.invalidateSize();
-},300);
-
+window.addEventListener('resize',()=>map.invalidateSize());
+setTimeout(()=>map.invalidateSize(),250);
 </script>
 </body>
 </html>
