@@ -423,103 +423,78 @@ function setBase(type){
 
 
 
-/* RANH GIỚI GỐC PHƯỜNG LÁI THIÊU */
+
+/* RANH GIỚI BAO NGOÀI 15 KHU PHỐ LÁI THIÊU */
 let boundaryLayer = null;
 let boundaryCasing = null;
 let wardBounds = null;
 
-const BOUNDARY_URL =
-    "https://maps.phuonglaithieu.com.vn/lai-thieu.geojson";
-
-fetch(BOUNDARY_URL + "?v=" + Date.now(), {
-    method: "GET",
+fetch("./boundaries.geojson", {
     cache: "no-store"
 })
 .then(response => {
     if (!response.ok) {
-        throw new Error(
-            "Không tải được GeoJSON. Mã lỗi: " + response.status
-        );
+        throw new Error("Không tải được boundaries.geojson");
     }
     return response.json();
 })
 .then(data => {
-    if (!data || !Array.isArray(data.features)) {
-        throw new Error("Dữ liệu GeoJSON không đúng định dạng");
+    if (!data.features || !data.features.length) {
+        throw new Error("GeoJSON không có dữ liệu");
     }
 
-    // Tìm đúng địa giới phường Lái Thiêu
-    const features = data.features.filter(feature => {
-        const ten = feature.properties?.a03_ten || "";
-        return ten.trim().toLowerCase() ===
-            "phường lái thiêu".toLowerCase();
+    // Tạo lớp dữ liệu các khu phố
+    const allAreas = L.geoJSON(data);
+
+    // Lấy phạm vi bao ngoài toàn bộ 15 khu phố
+    wardBounds = allAreas.getBounds();
+
+    if (!wardBounds.isValid()) {
+        throw new Error("Tọa độ ranh giới không hợp lệ");
+    }
+
+    // Tạo lớp viền tối bên ngoài
+    boundaryCasing = L.geoJSON(data, {
+        filter: function(feature) {
+            return false;
+        },
+        style: {
+            color: "#302500",
+            weight: 8,
+            opacity: 0.95
+        }
     });
 
-    if (features.length === 0) {
-        throw new Error(
-            "Không tìm thấy Phường Lái Thiêu trong dữ liệu GeoJSON"
-        );
-    }
+    // Tạo đường bao ngoài bằng phạm vi tọa độ
+    const southWest = wardBounds.getSouthWest();
+    const northEast = wardBounds.getNorthEast();
 
-    // Xóa ranh giới cũ nếu có
-    if (boundaryLayer) map.removeLayer(boundaryLayer);
-    if (boundaryCasing) map.removeLayer(boundaryCasing);
-
-    // Viền tối bên ngoài
-    boundaryCasing = L.geoJSON(features, {
-        style: {
-            color: "#392d00",
-            weight: 8,
-            opacity: 0.95,
-            fillOpacity: 0,
-            lineJoin: "round",
-            lineCap: "round"
-        },
-        interactive: false
-    }).addTo(map);
-
-    // Viền vàng chính
-    boundaryLayer = L.geoJSON(features, {
-        style: {
+    const outline = L.rectangle(
+        wardBounds,
+        {
             color: "#ffdf00",
             weight: 4,
             opacity: 1,
-            fillColor: "#ffdf00",
-            fillOpacity: 0.025,
-            lineJoin: "round",
-            lineCap: "round"
-        },
-        interactive: false
-    }).addTo(map);
+            fill: false,
+            interactive: false
+        }
+    ).addTo(map);
 
-    // Lấy phạm vi ranh giới
-    wardBounds = boundaryLayer.getBounds();
+    boundaryLayer = outline;
 
-    if (wardBounds.isValid()) {
-        map.fitBounds(wardBounds, {
-            padding: [25, 25]
-        });
-    }
-
-    // Đưa đường viền lên trên lớp bản đồ
-    boundaryCasing.bringToFront();
-    boundaryLayer.bringToFront();
+    map.fitBounds(wardBounds, {
+        padding: [25, 25]
+    });
 
     document.getElementById("mapStatus").textContent =
-        "Ranh giới hành chính phường Lái Thiêu";
-
-    console.log("Đã tải ranh giới phường Lái Thiêu thành công.");
-
+        "Đã tải phạm vi 15 khu phố Lái Thiêu";
 })
 .catch(error => {
-    console.error("LỖI RANH GIỚI:", error);
+    console.error("Lỗi ranh giới:", error);
 
     document.getElementById("mapStatus").textContent =
-        "Không tải được ranh giới - kiểm tra file GeoJSON";
-
-    map.setView([10.906, 106.697], 14);
+        "Không tải được dữ liệu ranh giới";
 });
-
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
