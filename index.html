@@ -424,10 +424,11 @@ function setBase(type){
 
 
 
-/* =========================================
+/* ==========================================
    RANH GIỚI PHƯỜNG LÁI THIÊU
-   ĐỌC TỪ FILE ward-outline.geojson
-   ========================================= */
+   Lấy hình dạng từ OpenStreetMap Relation
+   Chỉ vẽ viền vàng bên ngoài
+   ========================================== */
 
 let boundaryLayer = null;
 let wardBounds = null;
@@ -440,37 +441,53 @@ async function loadWardBoundary() {
             status.textContent = "Đang tải ranh giới phường Lái Thiêu...";
         }
 
-        const response = await fetch("./ward-outline.geojson", {
-            cache: "no-store"
-        });
+        const query =
+            '[out:json][timeout:60];relation(13470501);out geom;';
+
+        const response = await fetch(
+            "https://overpass-api.de/api/interpreter?data=" +
+            encodeURIComponent(query)
+        );
 
         if (!response.ok) {
-            throw new Error("HTTP " + response.status);
+            throw new Error("Không lấy được dữ liệu OSM: HTTP " + response.status);
         }
 
-        const geojson = await response.json();
+        const osmData = await response.json();
 
-        if (!geojson.features || geojson.features.length === 0) {
-            throw new Error("File GeoJSON không có dữ liệu");
+        if (!osmData.elements || !osmData.elements.length) {
+            throw new Error("Không tìm thấy dữ liệu ranh giới");
         }
 
-        // Xóa ranh giới cũ nếu đã tồn tại
+        // Chuyển dữ liệu OSM sang GeoJSON
+        const geojson = osmtogeojson(osmData);
+
+        // Chọn đúng đối tượng relation
+        const features = geojson.features.filter(feature =>
+            feature.properties &&
+            feature.properties.type === "relation" &&
+            Number(feature.properties.id) === 13470501
+        );
+
+        if (!features.length) {
+            throw new Error("Không tìm thấy Polygon của phường");
+        }
+
+        // Xóa đường ranh cũ
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        // Vẽ đường bao vàng theo tọa độ GeoJSON
-        boundaryLayer = L.geoJSON(geojson, {
-            style: function () {
-                return {
-                    color: "#ffdf00",
-                    weight: 4,
-                    opacity: 1,
-                    fill: false,
-                    fillOpacity: 0,
-                    lineJoin: "round",
-                    lineCap: "round"
-                };
+        // Vẽ đường bao vàng
+        boundaryLayer = L.geoJSON(features, {
+            style: {
+                color: "#ffdf00",
+                weight: 4,
+                opacity: 1,
+                fill: false,
+                fillOpacity: 0,
+                lineJoin: "round",
+                lineCap: "round"
             },
             interactive: false
         }).addTo(map);
@@ -486,14 +503,16 @@ async function loadWardBoundary() {
         boundaryLayer.bringToFront();
 
         if (status) {
-            status.textContent = "Đã tải ranh giới phường Lái Thiêu";
+            status.textContent =
+                "Đã tải đường viền ranh giới Lái Thiêu";
         }
 
     } catch (error) {
-        console.error("Lỗi tải ranh giới:", error);
+        console.error("Lỗi ranh giới:", error);
 
         if (status) {
-            status.textContent = "Lỗi tải ranh giới: " + error.message;
+            status.textContent =
+                "Lỗi tải ranh giới: " + error.message;
         }
     }
 }
