@@ -300,7 +300,7 @@ html,body{
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
 <script>
 "use strict";
 
@@ -420,56 +420,86 @@ function setBase(type){
 
  if(boundaryLayer) boundaryLayer.bringToFront();
 }
-
-
-
-
-
-/* CHỈ VẼ VIỀN NGOÀI ĐỊA BÀN LÁI THIÊU */
+/* GỘP 15 KHU PHỐ - CHỈ HIỂN THỊ ĐƯỜNG BAO NGOÀI */
 let boundaryLayer = null;
+let wardBounds = null;
 
-const outerBoundary = {
-    "type": "Feature",
-    "properties": {
-        "name": "Địa bàn Lái Thiêu - ranh tham khảo"
-    },
-    "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-            [106.69612008718514, 10.876407136323156],
-            [106.68535404001115, 10.925924886793004],
-            [106.69985178855553, 10.934938506778733],
-            [106.71109283788044, 10.918472457880995],
-            [106.7083366614026, 10.907390927850985],
-            [106.69612008718514, 10.876407136323156]
-        ]]
+fetch("./boundaries.geojson", { cache: "no-store" })
+.then(response => {
+    if (!response.ok) {
+        throw new Error("HTTP " + response.status);
     }
-};
+    return response.json();
+})
+.then(data => {
+    if (!data.features || data.features.length === 0) {
+        throw new Error("GeoJSON không có dữ liệu");
+    }
 
-boundaryLayer = L.geoJSON(outerBoundary, {
-    style: {
-        color: "#ffdf00",
-        weight: 4,
-        opacity: 1,
-        fillOpacity: 0,
-        lineJoin: "round"
-    },
-    interactive: false
-}).addTo(map);
+    if (typeof turf === "undefined") {
+        throw new Error("Chưa tải được thư viện Turf");
+    }
 
-const wardBounds = boundaryLayer.getBounds();
+    // Lấy các vùng khu phố hợp lệ
+    const polygons = data.features.filter(feature =>
+        feature.geometry &&
+        (
+            feature.geometry.type === "Polygon" ||
+            feature.geometry.type === "MultiPolygon"
+        )
+    );
 
-if (wardBounds.isValid()) {
-    map.fitBounds(wardBounds, {
-        padding: [25, 25]
-    });
-}
+    if (polygons.length === 0) {
+        throw new Error("Không tìm thấy vùng Polygon");
+    }
 
-boundaryLayer.bringToFront();
+    // Gộp lần lượt 15 khu phố
+    let merged = polygons[0];
 
-document.getElementById("mapStatus").textContent =
-    "Ranh giới bao quanh địa bàn Lái Thiêu";
+    for (let i = 1; i < polygons.length; i++) {
+        try {
+            const result = turf.union(merged, polygons[i]);
 
+            if (result) {
+                merged = result;
+            }
+        } catch (error) {
+            console.warn("Không gộp được khu phố:", i + 1, error);
+        }
+    }
+
+    // Chỉ vẽ đường bao ngoài, không vẽ từng khu phố
+    boundaryLayer = L.geoJSON(merged, {
+        style: {
+            color: "#ffdf00",
+            weight: 4,
+            opacity: 1,
+            fillOpacity: 0,
+            lineJoin: "round",
+            lineCap: "round"
+        },
+        interactive: false
+    }).addTo(map);
+
+    wardBounds = boundaryLayer.getBounds();
+
+    if (wardBounds.isValid()) {
+        map.fitBounds(wardBounds, {
+            padding: [25, 25]
+        });
+    }
+
+    boundaryLayer.bringToFront();
+
+    document.getElementById("mapStatus").textContent =
+        "Đã gộp ranh giới 15 khu phố thành đường bao ngoài";
+})
+.catch(error => {
+    console.error("Lỗi ranh giới:", error);
+
+    document.getElementById("mapStatus").textContent =
+        "Lỗi ranh giới: " + error.message;
+});
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
  const html=`
