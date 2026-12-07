@@ -423,19 +423,22 @@ function setBase(type){
 
 
 
-/* =====================================
-   VIỀN VÀNG ĐƯỜNG RANH PHƯỜNG LÁI THIÊU
-   Chỉ vẽ đường bao ngoài
-   ===================================== */
+
+/* =========================================
+   RANH GIỚI PHƯỜNG LÁI THIÊU
+   ĐỌC TỪ FILE ward-outline.geojson
+   ========================================= */
 
 let boundaryLayer = null;
 let wardBounds = null;
 
-async function loadWardOutline() {
+async function loadWardBoundary() {
     const status = document.getElementById("mapStatus");
 
     try {
-        status.textContent = "Đang tải đường ranh phường Lái Thiêu...";
+        if (status) {
+            status.textContent = "Đang tải ranh giới phường Lái Thiêu...";
+        }
 
         const response = await fetch("./ward-outline.geojson", {
             cache: "no-store"
@@ -447,26 +450,27 @@ async function loadWardOutline() {
 
         const geojson = await response.json();
 
-        if (
-            !geojson.features ||
-            geojson.features.length === 0
-        ) {
+        if (!geojson.features || geojson.features.length === 0) {
             throw new Error("File GeoJSON không có dữ liệu");
         }
 
+        // Xóa ranh giới cũ nếu đã tồn tại
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
+        // Vẽ đường bao vàng theo tọa độ GeoJSON
         boundaryLayer = L.geoJSON(geojson, {
-            style: {
-                color: "#ffdf00",
-                weight: 4,
-                opacity: 1,
-                fill: false,
-                fillOpacity: 0,
-                lineJoin: "round",
-                lineCap: "round"
+            style: function () {
+                return {
+                    color: "#ffdf00",
+                    weight: 4,
+                    opacity: 1,
+                    fill: false,
+                    fillOpacity: 0,
+                    lineJoin: "round",
+                    lineCap: "round"
+                };
             },
             interactive: false
         }).addTo(map);
@@ -481,18 +485,20 @@ async function loadWardOutline() {
 
         boundaryLayer.bringToFront();
 
-        status.textContent =
-            "Đã hiển thị đường viền vàng địa giới phường Lái Thiêu";
+        if (status) {
+            status.textContent = "Đã tải ranh giới phường Lái Thiêu";
+        }
 
     } catch (error) {
-        console.error("Lỗi ranh giới:", error);
+        console.error("Lỗi tải ranh giới:", error);
 
-        status.textContent =
-            "Lỗi tải ranh giới: " + error.message;
+        if (status) {
+            status.textContent = "Lỗi tải ranh giới: " + error.message;
+        }
     }
 }
 
-loadWardOutline();
+loadWardBoundary();
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
