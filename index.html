@@ -422,11 +422,8 @@ function setBase(type){
 }
 
 
-/* ==========================================
-   RANH GIỚI PHƯỜNG LÁI THIÊU
-   Lấy hình dạng từ OpenStreetMap Relation
-   Chỉ vẽ viền vàng bên ngoài
-   ========================================== */
+
+/* TẢI RANH GIỚI LÁI THIÊU - CÓ MÁY CHỦ DỰ PHÒNG */
 
 let boundaryLayer = null;
 let wardBounds = null;
@@ -434,33 +431,69 @@ let wardBounds = null;
 async function loadWardBoundary() {
     const status = document.getElementById("mapStatus");
 
+    const query =
+        '[out:json][timeout:45];relation(13470501);out geom;';
+
+    const servers = [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter"
+    ];
+
     try {
         if (status) {
             status.textContent = "Đang tải ranh giới phường Lái Thiêu...";
         }
 
-        const query =
-            '[out:json][timeout:60];relation(13470501);out geom;';
+        let osmData = null;
+        let lastError = null;
 
-        const response = await fetch(
-            "https://overpass-api.de/api/interpreter?data=" +
-            encodeURIComponent(query)
-        );
+        for (const server of servers) {
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(
+                    () => controller.abort(),
+                    20000
+                );
 
-        if (!response.ok) {
-            throw new Error("Không lấy được dữ liệu OSM: HTTP " + response.status);
+                const response = await fetch(server, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: "data=" + encodeURIComponent(query),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeout);
+
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                osmData = await response.json();
+
+                if (osmData.elements && osmData.elements.length) {
+                    break;
+                }
+
+                throw new Error("Máy chủ không trả dữ liệu");
+
+            } catch (error) {
+                lastError = error;
+                console.warn("Máy chủ lỗi:", server, error);
+            }
         }
 
-        const osmData = await response.json();
-
-        if (!osmData.elements || !osmData.elements.length) {
-            throw new Error("Không tìm thấy dữ liệu ranh giới");
+        if (!osmData || !osmData.elements || !osmData.elements.length) {
+            throw lastError || new Error("Không có dữ liệu ranh giới");
         }
 
-        // Chuyển dữ liệu OSM sang GeoJSON
+        if (typeof osmtogeojson !== "function") {
+            throw new Error("Chưa tải được thư viện osmtogeojson");
+        }
+
         const geojson = osmtogeojson(osmData);
 
-        // Chọn đúng đối tượng relation
         const features = geojson.features.filter(feature =>
             feature.properties &&
             feature.properties.type === "relation" &&
@@ -468,15 +501,13 @@ async function loadWardBoundary() {
         );
 
         if (!features.length) {
-            throw new Error("Không tìm thấy Polygon của phường");
+            throw new Error("Không tìm thấy đường bao relation 13470501");
         }
 
-        // Xóa đường ranh cũ
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        // Vẽ đường bao vàng
         boundaryLayer = L.geoJSON(features, {
             style: {
                 color: "#ffdf00",
@@ -501,21 +532,20 @@ async function loadWardBoundary() {
         boundaryLayer.bringToFront();
 
         if (status) {
-            status.textContent =
-                "Đã tải đường viền ranh giới Lái Thiêu";
+            status.textContent = "Đã tải ranh giới Lái Thiêu";
         }
 
     } catch (error) {
         console.error("Lỗi ranh giới:", error);
 
         if (status) {
-            status.textContent =
-                "Lỗi tải ranh giới: " + error.message;
+            status.textContent = "Không tải được ranh giới: " + error.message;
         }
     }
 }
 
 loadWardBoundary();
+
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
