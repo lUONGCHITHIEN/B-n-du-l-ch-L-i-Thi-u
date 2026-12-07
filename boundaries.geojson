@@ -1,23 +1,4 @@
-window.boundaryLayer = L.geoJSON(boundaryData, {
-    style: {
-        color: "#ffdf00",
-        weight: 3,
-        opacity: 1,
-        fillColor: "#ffdf00",
-        fillOpacity: 0.025
-    },
-    interactive: false
-}).addTo(map);
-
-const wardBounds = window.boundaryLayer.getBounds();
-
-if (wardBounds.isValid()) {
-    map.fitBounds(wardBounds, {
-        padding: [25, 25]
-    });
-}
-
-window.boundaryLayer.bringToFront();
-
-document.getElementById("mapStatus").textContent =
-    "Đã tải dữ liệu ranh giới 15 khu phố";
+{
+  "type": "FeatureCollection",
+  "name": "Ranh phân vùng tham khảo 15 khu phố Lái Thiêu",
+  "features": [
