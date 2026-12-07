@@ -421,31 +421,22 @@ function setBase(type){
  if(boundaryLayer) boundaryLayer.bringToFront();
 }
 
-/* TẢI RANH GIỚI ĐỊA BÀN LÁI THIÊU TỪ FILE RIÊNG */
+/* TẢI RANH GIỚI TỪ FILE ward-outline.geojson */
 let boundaryLayer = null;
 let wardBounds = null;
 
 fetch("./ward-outline.geojson", { cache: "no-store" })
 .then(response => {
-    if (!response.ok) {
-        throw new Error("HTTP " + response.status);
-    }
+    if (!response.ok) throw new Error("HTTP " + response.status);
     return response.json();
 })
 .then(data => {
-    if (!data.features || !data.features.length) {
-        throw new Error("File GeoJSON không có dữ liệu");
-    }
-
     boundaryLayer = L.geoJSON(data, {
         style: {
             color: "#ffdf00",
             weight: 4,
             opacity: 1,
-            fillColor: "#ffdf00",
-            fillOpacity: 0.025,
-            lineJoin: "round",
-            lineCap: "round"
+            fillOpacity: 0
         },
         interactive: false
     }).addTo(map);
@@ -453,24 +444,19 @@ fetch("./ward-outline.geojson", { cache: "no-store" })
     wardBounds = boundaryLayer.getBounds();
 
     if (wardBounds.isValid()) {
-        map.fitBounds(wardBounds, {
-            padding: [25, 25]
-        });
+        map.fitBounds(wardBounds, { padding: [25, 25] });
     }
 
     boundaryLayer.bringToFront();
 
     document.getElementById("mapStatus").textContent =
-        "Đã tải ranh giới tham khảo Lái Thiêu";
+        "Đã tải ranh giới Lái Thiêu";
 })
 .catch(error => {
-    console.error("Lỗi tải ranh giới:", error);
-
+    console.error(error);
     document.getElementById("mapStatus").textContent =
-        "Lỗi tải ward-outline.geojson: " + error.message;
+        "Lỗi tải ranh giới: " + error.message;
 });
-
-
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
  const html=`
