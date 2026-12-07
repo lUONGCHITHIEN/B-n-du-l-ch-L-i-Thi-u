@@ -427,7 +427,9 @@ function setBase(type){
 
 
 
-/* RANH GIỚI PHƯỜNG LÁI THIÊU CŨ */
+
+/* ===== TẢI RANH GIỚI PHƯỜNG LÁI THIÊU ===== */
+
 let boundaryLayer = null;
 let wardBounds = null;
 
@@ -443,51 +445,85 @@ async function loadWardBoundary() {
         );
 
         if (!response.ok) {
-            throw new Error("Không tìm thấy ward-outline.geojson: HTTP " + response.status);
+            throw new Error("HTTP " + response.status);
         }
 
-        const geojson = await response.json();
+        const data = await response.json();
 
-        if (
-            geojson.type !== "FeatureCollection" ||
-            !Array.isArray(geojson.features) ||
-            geojson.features.length === 0
+        let geojson;
+
+        // Trường hợp 1: GeoJSON dạng FeatureCollection
+        if (data.type === "FeatureCollection") {
+            geojson = data;
+        }
+
+        // Trường hợp 2: GeoJSON dạng Feature
+        else if (data.type === "Feature") {
+            geojson = {
+                type: "FeatureCollection",
+                features: [data]
+            };
+        }
+
+        // Trường hợp 3: GeoJSON dạng Polygon hoặc MultiPolygon
+        else if (
+            data.type === "Polygon" ||
+            data.type === "MultiPolygon"
         ) {
-            throw new Error("File ranh giới không có Feature hợp lệ");
+            geojson = {
+                type: "FeatureCollection",
+                features: [{
+                    type: "Feature",
+                    properties: {
+                        name: "Ranh giới phường Lái Thiêu"
+                    },
+                    geometry: data
+                }]
+            };
+        } else {
+            throw new Error("Kiểu GeoJSON không được hỗ trợ: " + data.type);
         }
 
+        if (!geojson.features || geojson.features.length === 0) {
+            throw new Error("GeoJSON không có dữ liệu");
+        }
+
+        // Kiểm tra hình học
         const validFeatures = geojson.features.filter(feature =>
             feature.geometry &&
-            ["Polygon", "MultiPolygon"].includes(feature.geometry.type) &&
-            Array.isArray(feature.geometry.coordinates)
+            (
+                feature.geometry.type === "Polygon" ||
+                feature.geometry.type === "MultiPolygon"
+            ) &&
+            Array.isArray(feature.geometry.coordinates) &&
+            feature.geometry.coordinates.length > 0
         );
 
         if (validFeatures.length === 0) {
-            throw new Error("Không có Polygon hoặc MultiPolygon trong file");
+            throw new Error("Không tìm thấy Polygon hoặc MultiPolygon hợp lệ");
         }
 
+        // Xóa đường ranh cũ nếu có
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        boundaryLayer = L.geoJSON(
-            {
-                type: "FeatureCollection",
-                features: validFeatures
+        // Vẽ đường viền vàng theo đúng tọa độ ranh giới
+        boundaryLayer = L.geoJSON({
+            type: "FeatureCollection",
+            features: validFeatures
+        }, {
+            style: {
+                color: "#ffdf00",
+                weight: 4,
+                opacity: 1,
+                fill: false,
+                fillOpacity: 0,
+                lineJoin: "round",
+                lineCap: "round"
             },
-            {
-                style: {
-                    color: "#ffdf00",
-                    weight: 4,
-                    opacity: 1,
-                    fill: false,
-                    fillOpacity: 0,
-                    lineJoin: "round",
-                    lineCap: "round"
-                },
-                interactive: false
-            }
-        ).addTo(map);
+            interactive: false
+        }).addTo(map);
 
         wardBounds = boundaryLayer.getBounds();
 
@@ -505,8 +541,10 @@ async function loadWardBoundary() {
         status.textContent = "Đã tải ranh giới phường Lái Thiêu";
 
     } catch (error) {
-        console.error("Lỗi tải ranh giới:", error);
-        status.textContent = "Lỗi ranh giới: " + error.message;
+        console.error("Lỗi ranh giới:", error);
+
+        status.textContent =
+            "Lỗi tải ranh giới: " + error.message;
     }
 }
 
