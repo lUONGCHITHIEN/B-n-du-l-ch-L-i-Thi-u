@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -423,63 +422,43 @@ function setBase(type){
 }
 
 
-/* =========================================
-   VIỀN NGOÀI ĐỊA BÀN LÁI THIÊU
-   GỘP 15 KHU PHỐ - CHỈ VẼ ĐƯỜNG BAO NGOÀI
-   ========================================= */
+
+/* =====================================
+   VIỀN VÀNG ĐƯỜNG RANH PHƯỜNG LÁI THIÊU
+   Chỉ vẽ đường bao ngoài
+   ===================================== */
 
 let boundaryLayer = null;
 let wardBounds = null;
 
-async function loadWardBoundary() {
+async function loadWardOutline() {
     const status = document.getElementById("mapStatus");
 
     try {
-        status.textContent = "Đang tải ranh giới 15 khu phố...";
+        status.textContent = "Đang tải đường ranh phường Lái Thiêu...";
 
-        const response = await fetch("./boundaries.geojson", {
+        const response = await fetch("./ward-outline.geojson", {
             cache: "no-store"
         });
 
         if (!response.ok) {
-            throw new Error("Không tải được boundaries.geojson: HTTP " + response.status);
+            throw new Error("HTTP " + response.status);
         }
 
-        const data = await response.json();
+        const geojson = await response.json();
 
-        if (!data.features || data.features.length === 0) {
-            throw new Error("File GeoJSON không có dữ liệu khu phố");
+        if (
+            !geojson.features ||
+            geojson.features.length === 0
+        ) {
+            throw new Error("File GeoJSON không có dữ liệu");
         }
 
-        // Chỉ lấy các vùng Polygon hợp lệ
-        const validFeatures = data.features.filter(feature =>
-            feature.geometry &&
-            (
-                feature.geometry.type === "Polygon" ||
-                feature.geometry.type === "MultiPolygon"
-            )
-        );
-
-        if (validFeatures.length === 0) {
-            throw new Error("Không tìm thấy Polygon hợp lệ");
-        }
-
-        // Gộp các khu phố thành một vùng địa lý
-        const merged = turf.union(
-            turf.featureCollection(validFeatures)
-        );
-
-        if (!merged || !merged.geometry) {
-            throw new Error("Không thể gộp ranh giới các khu phố");
-        }
-
-        // Xóa lớp ranh giới cũ
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        // Chỉ hiển thị đường bao ngoài
-        boundaryLayer = L.geoJSON(merged, {
+        boundaryLayer = L.geoJSON(geojson, {
             style: {
                 color: "#ffdf00",
                 weight: 4,
@@ -496,14 +475,14 @@ async function loadWardBoundary() {
 
         if (wardBounds.isValid()) {
             map.fitBounds(wardBounds, {
-                padding: [25, 25]
+                padding: [20, 20]
             });
         }
 
         boundaryLayer.bringToFront();
 
         status.textContent =
-            "Đã hiển thị đường viền ngoài địa bàn Lái Thiêu";
+            "Đã hiển thị đường viền vàng địa giới phường Lái Thiêu";
 
     } catch (error) {
         console.error("Lỗi ranh giới:", error);
@@ -513,7 +492,7 @@ async function loadWardBoundary() {
     }
 }
 
-loadWardBoundary();
+loadWardOutline();
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
