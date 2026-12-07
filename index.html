@@ -424,77 +424,76 @@ function setBase(type){
 
 
 
-/* RANH GIỚI BAO NGOÀI 15 KHU PHỐ LÁI THIÊU */
+
+/* TẢI DỮ LIỆU RANH GIỚI 15 KHU PHỐ */
 let boundaryLayer = null;
-let boundaryCasing = null;
 let wardBounds = null;
 
-fetch("./boundaries.geojson", {
-    cache: "no-store"
-})
-.then(response => {
-    if (!response.ok) {
-        throw new Error("Không tải được boundaries.geojson");
-    }
-    return response.json();
-})
-.then(data => {
-    if (!data.features || !data.features.length) {
-        throw new Error("GeoJSON không có dữ liệu");
-    }
+async function loadWardBoundary() {
+    const status = document.getElementById("mapStatus");
 
-    // Tạo lớp dữ liệu các khu phố
-    const allAreas = L.geoJSON(data);
+    try {
+        const response = await fetch(
+            "/boundaries.geojson?v=" + Date.now(),
+            { cache: "no-store" }
+        );
 
-    // Lấy phạm vi bao ngoài toàn bộ 15 khu phố
-    wardBounds = allAreas.getBounds();
-
-    if (!wardBounds.isValid()) {
-        throw new Error("Tọa độ ranh giới không hợp lệ");
-    }
-
-    // Tạo lớp viền tối bên ngoài
-    boundaryCasing = L.geoJSON(data, {
-        filter: function(feature) {
-            return false;
-        },
-        style: {
-            color: "#302500",
-            weight: 8,
-            opacity: 0.95
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
         }
-    });
 
-    // Tạo đường bao ngoài bằng phạm vi tọa độ
-    const southWest = wardBounds.getSouthWest();
-    const northEast = wardBounds.getNorthEast();
+        const data = await response.json();
 
-    const outline = L.rectangle(
-        wardBounds,
-        {
-            color: "#ffdf00",
-            weight: 4,
-            opacity: 1,
-            fill: false,
+        if (
+            data.type !== "FeatureCollection" ||
+            !Array.isArray(data.features) ||
+            data.features.length === 0
+        ) {
+            throw new Error("GeoJSON không có dữ liệu hợp lệ");
+        }
+
+        // Xóa lớp cũ nếu có
+        if (boundaryLayer) {
+            map.removeLayer(boundaryLayer);
+        }
+
+        // Hiển thị 15 khu phố
+        boundaryLayer = L.geoJSON(data, {
+            style: {
+                color: "#ffdf00",
+                weight: 3,
+                opacity: 1,
+                fillColor: "#ffdf00",
+                fillOpacity: 0.025,
+                lineJoin: "round"
+            },
             interactive: false
+        }).addTo(map);
+
+        wardBounds = boundaryLayer.getBounds();
+
+        if (wardBounds.isValid()) {
+            map.fitBounds(wardBounds, {
+                padding: [25, 25]
+            });
         }
-    ).addTo(map);
 
-    boundaryLayer = outline;
+        boundaryLayer.bringToFront();
 
-    map.fitBounds(wardBounds, {
-        padding: [25, 25]
-    });
+        status.textContent =
+            "Đã tải dữ liệu 15 khu phố Lái Thiêu";
 
-    document.getElementById("mapStatus").textContent =
-        "Đã tải phạm vi 15 khu phố Lái Thiêu";
-})
-.catch(error => {
-    console.error("Lỗi ranh giới:", error);
+        console.log("Đã tải GeoJSON:", data);
 
-    document.getElementById("mapStatus").textContent =
-        "Không tải được dữ liệu ranh giới";
-});
+    } catch (error) {
+        console.error("Lỗi tải ranh giới:", error);
+
+        status.textContent =
+            "Lỗi tải boundaries.geojson: " + error.message;
+    }
+}
+
+loadWardBoundary();
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
