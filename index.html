@@ -297,10 +297,10 @@ html,body{
 
 </main>
 </div>
-
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/osmtogeojson@3.0.0/osmtogeojson.js"></script>
 <script>
 "use strict";
 
@@ -420,8 +420,6 @@ function setBase(type){
 
  if(boundaryLayer) boundaryLayer.bringToFront();
 }
-
-
 
 
 /* ==========================================
