@@ -426,8 +426,8 @@ function setBase(type){
 
 
 
-/* RANH GIỚI PHƯỜNG LÁI THIÊU - ĐỌC FILE GITHUB */
 
+/* RANH GIỚI PHƯỜNG LÁI THIÊU CŨ */
 let boundaryLayer = null;
 let wardBounds = null;
 
@@ -435,61 +435,78 @@ async function loadWardBoundary() {
     const status = document.getElementById("mapStatus");
 
     try {
-        if (status) {
-            status.textContent = "Đang tải ranh giới...";
-        }
+        status.textContent = "Đang tải ranh giới phường Lái Thiêu...";
 
         const response = await fetch(
-            "./ward-outline.geojson?v=" + Date.now()
+            "./ward-outline.geojson?v=" + Date.now(),
+            { cache: "no-store" }
         );
 
         if (!response.ok) {
-            throw new Error("Không đọc được file: HTTP " + response.status);
+            throw new Error("Không tìm thấy ward-outline.geojson: HTTP " + response.status);
         }
 
         const geojson = await response.json();
 
-        if (!geojson.features || !geojson.features.length) {
-            throw new Error("File GeoJSON không có dữ liệu");
+        if (
+            geojson.type !== "FeatureCollection" ||
+            !Array.isArray(geojson.features) ||
+            geojson.features.length === 0
+        ) {
+            throw new Error("File ranh giới không có Feature hợp lệ");
+        }
+
+        const validFeatures = geojson.features.filter(feature =>
+            feature.geometry &&
+            ["Polygon", "MultiPolygon"].includes(feature.geometry.type) &&
+            Array.isArray(feature.geometry.coordinates)
+        );
+
+        if (validFeatures.length === 0) {
+            throw new Error("Không có Polygon hoặc MultiPolygon trong file");
         }
 
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        boundaryLayer = L.geoJSON(geojson, {
-            style: {
-                color: "#ffdf00",
-                weight: 4,
-                opacity: 1,
-                fill: false,
-                fillOpacity: 0,
-                lineJoin: "round",
-                lineCap: "round"
+        boundaryLayer = L.geoJSON(
+            {
+                type: "FeatureCollection",
+                features: validFeatures
             },
-            interactive: false
-        }).addTo(map);
+            {
+                style: {
+                    color: "#ffdf00",
+                    weight: 4,
+                    opacity: 1,
+                    fill: false,
+                    fillOpacity: 0,
+                    lineJoin: "round",
+                    lineCap: "round"
+                },
+                interactive: false
+            }
+        ).addTo(map);
 
         wardBounds = boundaryLayer.getBounds();
 
-        if (wardBounds.isValid()) {
-            map.fitBounds(wardBounds, {
-                padding: [20, 20]
-            });
+        if (!wardBounds.isValid()) {
+            throw new Error("Tọa độ ranh giới không hợp lệ");
         }
+
+        map.fitBounds(wardBounds, {
+            padding: [25, 25],
+            maxZoom: 15
+        });
 
         boundaryLayer.bringToFront();
 
-        if (status) {
-            status.textContent = "Đã tải ranh giới phường Lái Thiêu";
-        }
+        status.textContent = "Đã tải ranh giới phường Lái Thiêu";
 
     } catch (error) {
-        console.error("Lỗi ranh giới:", error);
-
-        if (status) {
-            status.textContent = "Lỗi ranh giới: " + error.message;
-        }
+        console.error("Lỗi tải ranh giới:", error);
+        status.textContent = "Lỗi ranh giới: " + error.message;
     }
 }
 
