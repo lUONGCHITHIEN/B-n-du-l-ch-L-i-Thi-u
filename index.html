@@ -298,9 +298,6 @@ html,body{
 </main>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@6.5.0/turf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/osmtogeojson@3.0.0/osmtogeojson.js"></script>
 <script>
 "use strict";
 
@@ -310,9 +307,15 @@ const WEBSITE_URL =
 
 document.getElementById("websiteLink").href=WEBSITE_URL;
 document.getElementById("qrLink").href=WEBSITE_URL;
-document.getElementById("qrImage").src=
-"https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data="+
-encodeURIComponent(WEBSITE_URL);
+const qrImage = document.getElementById("qrImage");
+qrImage.src =
+ "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=" +
+ encodeURIComponent(WEBSITE_URL);
+qrImage.onerror = function () {
+ this.onerror = null;
+ this.src = "https://quickchart.io/qr?size=400&margin=2&text=" +
+  encodeURIComponent(WEBSITE_URL);
+};
 
 /* ẢNH ĐỊA DANH
    Các ảnh được lấy từ hình ảnh công khai về đúng địa danh/làng nghề.
@@ -423,7 +426,6 @@ function setBase(type){
 
 
 
-/
 /* RANH GIỚI PHƯỜNG LÁI THIÊU - ĐỌC FILE GITHUB */
 
 let boundaryLayer = null;
@@ -575,8 +577,12 @@ window.addEventListener("resize",()=>{
 });
 
 setTimeout(()=>{
- map.invalidateSize();
+ map.invalidateSize(true);
 },500);
+
+window.addEventListener("load",()=>{
+ setTimeout(()=>map.invalidateSize(true),250);
+});
 </script>
 </body>
 </html>
