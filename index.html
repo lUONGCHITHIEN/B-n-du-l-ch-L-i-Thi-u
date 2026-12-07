@@ -423,7 +423,8 @@ function setBase(type){
 
 
 
-/* TẢI RANH GIỚI LÁI THIÊU - CÓ MÁY CHỦ DỰ PHÒNG */
+/
+/* RANH GIỚI PHƯỜNG LÁI THIÊU - ĐỌC FILE GITHUB */
 
 let boundaryLayer = null;
 let wardBounds = null;
@@ -431,84 +432,30 @@ let wardBounds = null;
 async function loadWardBoundary() {
     const status = document.getElementById("mapStatus");
 
-    const query =
-        '[out:json][timeout:45];relation(13470501);out geom;';
-
-    const servers = [
-        "https://overpass-api.de/api/interpreter",
-        "https://overpass.kumi.systems/api/interpreter"
-    ];
-
     try {
         if (status) {
-            status.textContent = "Đang tải ranh giới phường Lái Thiêu...";
+            status.textContent = "Đang tải ranh giới...";
         }
 
-        let osmData = null;
-        let lastError = null;
-
-        for (const server of servers) {
-            try {
-                const controller = new AbortController();
-                const timeout = setTimeout(
-                    () => controller.abort(),
-                    20000
-                );
-
-                const response = await fetch(server, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: "data=" + encodeURIComponent(query),
-                    signal: controller.signal
-                });
-
-                clearTimeout(timeout);
-
-                if (!response.ok) {
-                    throw new Error("HTTP " + response.status);
-                }
-
-                osmData = await response.json();
-
-                if (osmData.elements && osmData.elements.length) {
-                    break;
-                }
-
-                throw new Error("Máy chủ không trả dữ liệu");
-
-            } catch (error) {
-                lastError = error;
-                console.warn("Máy chủ lỗi:", server, error);
-            }
-        }
-
-        if (!osmData || !osmData.elements || !osmData.elements.length) {
-            throw lastError || new Error("Không có dữ liệu ranh giới");
-        }
-
-        if (typeof osmtogeojson !== "function") {
-            throw new Error("Chưa tải được thư viện osmtogeojson");
-        }
-
-        const geojson = osmtogeojson(osmData);
-
-        const features = geojson.features.filter(feature =>
-            feature.properties &&
-            feature.properties.type === "relation" &&
-            Number(feature.properties.id) === 13470501
+        const response = await fetch(
+            "./ward-outline.geojson?v=" + Date.now()
         );
 
-        if (!features.length) {
-            throw new Error("Không tìm thấy đường bao relation 13470501");
+        if (!response.ok) {
+            throw new Error("Không đọc được file: HTTP " + response.status);
+        }
+
+        const geojson = await response.json();
+
+        if (!geojson.features || !geojson.features.length) {
+            throw new Error("File GeoJSON không có dữ liệu");
         }
 
         if (boundaryLayer) {
             map.removeLayer(boundaryLayer);
         }
 
-        boundaryLayer = L.geoJSON(features, {
+        boundaryLayer = L.geoJSON(geojson, {
             style: {
                 color: "#ffdf00",
                 weight: 4,
@@ -532,20 +479,19 @@ async function loadWardBoundary() {
         boundaryLayer.bringToFront();
 
         if (status) {
-            status.textContent = "Đã tải ranh giới Lái Thiêu";
+            status.textContent = "Đã tải ranh giới phường Lái Thiêu";
         }
 
     } catch (error) {
         console.error("Lỗi ranh giới:", error);
 
         if (status) {
-            status.textContent = "Không tải được ranh giới: " + error.message;
+            status.textContent = "Lỗi ranh giới: " + error.message;
         }
     }
 }
 
 loadWardBoundary();
-
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
