@@ -425,54 +425,50 @@ function setBase(type){
 
 
 
-/* TẢI RANH GIỚI 15 KHU PHỐ */
+/* CHỈ VẼ VIỀN NGOÀI ĐỊA BÀN LÁI THIÊU */
 let boundaryLayer = null;
-let wardBounds = null;
 
-fetch("./boundaries.geojson", {
-    cache: "no-store"
-})
-.then(response => {
-    if (!response.ok) {
-        throw new Error("HTTP " + response.status);
+const outerBoundary = {
+    "type": "Feature",
+    "properties": {
+        "name": "Địa bàn Lái Thiêu - ranh tham khảo"
+    },
+    "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+            [106.69612008718514, 10.876407136323156],
+            [106.68535404001115, 10.925924886793004],
+            [106.69985178855553, 10.934938506778733],
+            [106.71109283788044, 10.918472457880995],
+            [106.7083366614026, 10.907390927850985],
+            [106.69612008718514, 10.876407136323156]
+        ]]
     }
-    return response.json();
-})
-.then(data => {
-    if (!data.features || !data.features.length) {
-        throw new Error("GeoJSON không có dữ liệu");
-    }
+};
 
-    boundaryLayer = L.geoJSON(data, {
-        style: {
-            color: "#ffdf00",
-            weight: 3,
-            opacity: 1,
-            fillColor: "#ffdf00",
-            fillOpacity: 0.025
-        },
-        interactive: false
-    }).addTo(map);
+boundaryLayer = L.geoJSON(outerBoundary, {
+    style: {
+        color: "#ffdf00",
+        weight: 4,
+        opacity: 1,
+        fillOpacity: 0,
+        lineJoin: "round"
+    },
+    interactive: false
+}).addTo(map);
 
-    wardBounds = boundaryLayer.getBounds();
+const wardBounds = boundaryLayer.getBounds();
 
-    if (wardBounds.isValid()) {
-        map.fitBounds(wardBounds, {
-            padding: [25, 25]
-        });
-    }
+if (wardBounds.isValid()) {
+    map.fitBounds(wardBounds, {
+        padding: [25, 25]
+    });
+}
 
-    boundaryLayer.bringToFront();
+boundaryLayer.bringToFront();
 
-    document.getElementById("mapStatus").textContent =
-        "Đã tải ranh giới 15 khu phố Lái Thiêu";
-})
-.catch(error => {
-    console.error("Lỗi ranh giới:", error);
-
-    document.getElementById("mapStatus").textContent =
-        "Lỗi tải ranh giới: " + error.message;
-});
+document.getElementById("mapStatus").textContent =
+    "Ranh giới bao quanh địa bàn Lái Thiêu";
 
 /* TẠO GHIM ẢNH TRÒN */
 function createPhotoIcon(place){
